@@ -150,3 +150,19 @@ uv sync
 uv run python channel/tools/render_mpt_config.py      # writes channel/.mpt/config.toml
 MPT_HOME=channel/.mpt uv run python cli.py --video-script "Test line." --stop-at subtitle
 ```
+
+## Stage 6 without stock-video APIs: `tools/compose_video.py`
+
+When no Pexels/Pixabay key is available, MPT is used for the voiceover and captions only
+(`--stop-at subtitle`), and `tools/compose_video.py` builds the picture: each scene in the video
+folder's `scenes.json` is an original chart/card or a photo fetched from Openverse (CC0, Public Domain
+Mark or CC BY only), shown from the moment its anchor phrase is spoken (timed from `captions.srt`)
+with a slow zoom or pan. It writes `final.mp4`, `scene_timings.json`, `assets_licenses.md` and
+`review/contact_sheet.jpg`.
+
+```sh
+cp <mpt task dir>/audio.mp3 channel/videos/<folder>/voice.mp3
+cp <mpt task dir>/subtitle.srt channel/videos/<folder>/captions.srt
+uv run python channel/tools/compose_video.py channel/videos/<folder>            # full 1080p
+uv run python channel/tools/compose_video.py channel/videos/<folder> --preview  # quick 540p check
+```
