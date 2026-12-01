@@ -5,6 +5,11 @@ nine-stage pipeline. MPT's own code under `app/`, `webui/` and `cli.py` stays
 untouched so upstream updates from `harry0703/MoneyPrinterTurbo` merge cleanly.
 Everything channel-specific lives here.
 
+> **Two repos now.** `kartikaykaushik/youtube-automation-agent` is also attached.
+> Per-stage winners are in [stage-picks.md](stage-picks.md): MPT renders
+> (stages 5–6); the agent owns topics, thumbnails/metadata, upload and analytics
+> (2, 7–9). Where the tables below disagree, stage-picks.md wins.
+
 ## What MPT is
 
 MPT is a topic-to-MP4 generator: LLM script → search terms → TTS voiceover →
