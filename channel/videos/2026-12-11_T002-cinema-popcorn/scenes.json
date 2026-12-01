@@ -1,0 +1,210 @@
+{
+  "note": "Scene list for compose_video.py. Each scene starts when its anchor phrase is spoken (from captions.srt) and runs until the next scene. type: chart|card = local PNG; photo = fetched from Openverse (CC0 / Public Domain Mark / CC BY only) by query.",
+  "scenes": [
+    {
+      "anchor": "At a premium multiplex",
+      "type": "photo",
+      "query": "popcorn bucket"
+    },
+    {
+      "anchor": "The average ticket at India's biggest",
+      "type": "chart",
+      "file": "charts/c1_hook_popcorn_vs_ticket.png"
+    },
+    {
+      "anchor": "And that's not an accident",
+      "type": "card",
+      "file": "cards/k01_business_model.png"
+    },
+    {
+      "anchor": "In July 2023, a moviegoer",
+      "type": "card",
+      "file": "cards/k02_receipt.png"
+    },
+    {
+      "anchor": "It went viral",
+      "type": "card",
+      "file": "cards/k03_offers_2023.png"
+    },
+    {
+      "anchor": "To be fair, 400 rupees",
+      "type": "chart",
+      "file": "charts/c2_price_ladder.png"
+    },
+    {
+      "anchor": "But even 159 rupees",
+      "type": "photo",
+      "query": "popcorn machine"
+    },
+    {
+      "anchor": "you have to follow the money",
+      "type": "card",
+      "file": "cards/k04_two_counters.png"
+    },
+    {
+      "anchor": "Start with a ticket",
+      "type": "photo",
+      "query": "cinema ticket"
+    },
+    {
+      "anchor": "First, the government takes its share",
+      "type": "card",
+      "file": "cards/k05_gst_tickets.png"
+    },
+    {
+      "anchor": "What's left is ticket revenue",
+      "type": "photo",
+      "query": "film projector"
+    },
+    {
+      "anchor": "A big share goes to the film's distributor",
+      "type": "photo",
+      "query": "film reel"
+    },
+    {
+      "anchor": "For big Hindi releases",
+      "type": "chart",
+      "file": "charts/c3_ticket_split.png"
+    },
+    {
+      "anchor": "Across all its films",
+      "type": "card",
+      "file": "cards/k21_film_hire.png"
+    },
+    {
+      "anchor": "In America it's steeper",
+      "type": "card",
+      "file": "cards/k06_us_70.png"
+    },
+    {
+      "anchor": "And out of whatever is left",
+      "type": "photo",
+      "query": "cinema auditorium seats"
+    },
+    {
+      "anchor": "Now the snack counter",
+      "type": "photo",
+      "query": "popcorn"
+    },
+    {
+      "anchor": "Food sold inside a cinema carries",
+      "type": "card",
+      "file": "cards/k07_gst_food.png"
+    },
+    {
+      "anchor": "After tax, no distributor",
+      "type": "card",
+      "file": "cards/k08_no_cut.png"
+    },
+    {
+      "anchor": "And popcorn is cheap to make",
+      "type": "photo",
+      "query": "corn kernels"
+    },
+    {
+      "anchor": "In its April-to-June 2026 results presentation",
+      "type": "card",
+      "file": "cards/k22_cogs.png"
+    },
+    {
+      "anchor": "So roughly 21 rupees",
+      "type": "chart",
+      "file": "charts/c4_snack_split.png"
+    },
+    {
+      "anchor": "Popcorn and Pepsi alone",
+      "type": "card",
+      "file": "cards/k09_60_85.png"
+    },
+    {
+      "anchor": "And snack spending is growing fast",
+      "type": "card",
+      "file": "cards/k10_700cr.png"
+    },
+    {
+      "anchor": "Put the two counters side by side",
+      "type": "card",
+      "file": "cards/k11_837_558.png"
+    },
+    {
+      "anchor": "Now take off what each counter",
+      "type": "chart",
+      "file": "charts/c5_revenue_vs_left.png"
+    },
+    {
+      "anchor": "It's the same story in America",
+      "type": "card",
+      "file": "cards/k12_us_concessions.png"
+    },
+    {
+      "anchor": "Cinemark's 2018 figures show why",
+      "type": "photo",
+      "query": "movie theater concession stand"
+    },
+    {
+      "anchor": "So why not raise ticket prices",
+      "type": "photo",
+      "query": "empty movie theater"
+    },
+    {
+      "anchor": "The first is empty seats",
+      "type": "chart",
+      "file": "charts/c6_empty_seats.png"
+    },
+    {
+      "anchor": "A cinema needs people in seats",
+      "type": "card",
+      "file": "cards/k13_offers_2026.png"
+    },
+    {
+      "anchor": "The second reason is subtler",
+      "type": "card",
+      "file": "cards/k14_metering.png"
+    },
+    {
+      "anchor": "Think of a phone plan",
+      "type": "photo",
+      "query": "smartphone"
+    },
+    {
+      "anchor": "A student who just wants the film",
+      "type": "card",
+      "file": "cards/k15_two_bills.png"
+    },
+    {
+      "anchor": "And to be clear, tickets",
+      "type": "card",
+      "file": "cards/k16_atp_up.png"
+    },
+    {
+      "anchor": "Metering is one explanation",
+      "type": "card",
+      "file": "cards/k17_india_vs_west.png"
+    },
+    {
+      "anchor": "So can you just bring your own food",
+      "type": "photo",
+      "query": "water bottle"
+    },
+    {
+      "anchor": "In January 2023, the Supreme Court",
+      "type": "card",
+      "file": "cards/k18_supreme_court.png"
+    },
+    {
+      "anchor": "So the next time a tub",
+      "type": "card",
+      "file": "cards/k19_recap.png"
+    },
+    {
+      "anchor": "A little of it is corn",
+      "type": "photo",
+      "query": "popcorn cinema"
+    },
+    {
+      "anchor": "This channel explains",
+      "type": "card",
+      "file": "cards/k20_next.png"
+    }
+  ]
+}
