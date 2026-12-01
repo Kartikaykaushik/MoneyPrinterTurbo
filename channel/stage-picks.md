@@ -55,8 +55,32 @@ and analytics (2, 7–9). The bridge lives in the YAA fork:
 and `claims` (`claims[].sourceUrls` link to `sources[].url`; mark sources
 `verified` and claims `supported` only once checked).
 
+## Third repo: Open Generative AI (added 2026-12-01)
+
+`kartikaykaushik/open-generative-ai` (fork of Anil-matcha/Open-Generative-AI, MIT)
+is a Next.js / Electron **GUI studio** in front of the MuAPI gateway: 600+
+image, video, audio, lip-sync and "influencer" models, pay-per-generation with
+one MuAPI key kept in browser localStorage. The desktop app can also run some
+image models locally (sd.cpp) or video models on your own GPU (Wan2GP). The repo
+has **no SKILL.md and no CLI**; headless access is MuAPI's own
+`muapi-cli` / MCP server (`https://api.muapi.ai/mcp`), which live in other
+repos.
+
+| # | Stage | Verdict | Why |
+|---|---|---|---|
+| 6 | Visuals | **Adds, doesn't win** | Best for a few hand-made hero shots: text- or image-to-video (Seedance, Kling, Veo, Hailuo) for the hook and key beats, saved as files and passed to MPT with `--video-source local`. MPT already calls MuAPI for automated clips (`--video-source muapi`), but its default is 480p; raise `muapi_resolution` for 1080p output. |
+| 6 | Background music | **Adds, fills a gap** | Text-to-music (Suno, MiniMax Music) can replace MPT's bundled songs, whose license is unclear. Check each model's commercial-use terms before publishing and record them in `assets_licenses.md`. |
+| 7 | Thumbnails | **Adds (manual)** | Stronger base art than YAA's designer, including models good at rendering text (Ideogram 3/4, Nano Banana 2, Seedream 5). Make `thumb_a.png` / `thumb_b.png` here at your thumbnail checkpoint and drop them in the video folder; the import route picks them up and YAA's feed simulator checks legibility. YAA stays the automated fallback. |
+| 1–5, 8, 9 | — | No coverage | |
+
+**Do not use:** Lip Sync, AI Influencer, Body Swap/Recast, or the "spicy" model
+modes. They conflict with the faceless-channel, no-deepfake and
+monetization rules. Any realistic AI footage it produces needs
+`containsSyntheticMedia: true` in `metadata.json`.
+
 ## Registry row
 
 | Repo | Skill | Stage(s) | Inputs → Outputs | Keys needed | Notes |
 |------|-------|----------|------------------|-------------|-------|
-| kartikaykaushik/youtube-automation-agent | `youtube-automation-agent` (`skills/youtube-automation-agent/SKILL.md`) + MCP server `mcp/server.js` + dashboard/API | 2, 7, 8, 9 (picked); 3 (fact-check gate only); 4–6 (available, not picked) | topic / URL / approved opportunity → SQLite production with script, scenes, narration, MP4, `.srt`/`.ass`, 2 thumbnails, SEO metadata → scheduled YouTube upload → analytics snapshots and learnings | One text provider (`OPENROUTER_API_KEY` for Claude, or `GEMINI_API_KEY` / `OPENAI_API_KEY`); `PEXELS_API_KEY` / `PIXABAY_API_KEY`; TTS `ELEVENLABS_API_KEY` + `ELEVENLABS_VOICE_ID` or `EDGE_TTS_VOICE`; images via `OPENAI_API_KEY` or billed `GEMINI_API_KEY`; YouTube OAuth Desktop client at `config/credentials.json`; `DEFAULT_PRIVACY_STATUS=private`; `API_KEY` if the dashboard is exposed beyond localhost | Node 18.17+, Playwright Chromium. Scheduler uses server local time (run it in IST). Claude only through OpenRouter. Telemetry is off unless configured. Can't import an external MP4 yet (see above). |
+| kartikaykaushik/youtube-automation-agent | `youtube-automation-agent` (`skills/youtube-automation-agent/SKILL.md`) + MCP server `mcp/server.js` + dashboard/API | 2, 7, 8, 9 (picked); 3 (fact-check gate only); 4–6 (available, not picked) | topic / URL / approved opportunity → SQLite production with script, scenes, narration, MP4, `.srt`/`.ass`, 2 thumbnails, SEO metadata → scheduled YouTube upload → analytics snapshots and learnings | One text provider (`OPENROUTER_API_KEY` for Claude, or `GEMINI_API_KEY` / `OPENAI_API_KEY`); `PEXELS_API_KEY` / `PIXABAY_API_KEY`; TTS `ELEVENLABS_API_KEY` + `ELEVENLABS_VOICE_ID` or `EDGE_TTS_VOICE`; images via `OPENAI_API_KEY` or billed `GEMINI_API_KEY`; YouTube OAuth Desktop client at `config/credentials.json`; `DEFAULT_PRIVACY_STATUS=private`; `API_KEY` if the dashboard is exposed beyond localhost | Node 18.17+, Playwright Chromium. Scheduler uses server local time (run it in IST). Claude only through OpenRouter. Telemetry is off unless configured. Fork PR #1: uploads a day early as private + `publishAt`, defers on `quotaExceeded`, logs to `UPLOAD_LOG_PATH`. Fork PR #2: `POST /api/content/import` for MPT folders under `IMPORT_ROOT`. |
+| kartikaykaushik/open-generative-ai | none (GUI app; headless use via MuAPI's separate `muapi-cli` / MCP) | 6 (hero AI clips, music), 7 (thumbnail art); manual, human-in-the-loop | prompt / reference images → images, short video clips, music files saved locally, then dropped into `channel/videos/<slug>/` (`thumb_a/b.png`) or passed to MPT as local materials | `MUAPI_API_KEY` (entered in the app UI, stored in browser localStorage; same key MPT's `muapi` source uses) | Pay per generation via MuAPI. Desktop app can run some models locally. No SKILL.md. Avoid lip-sync, influencer, body-swap and "spicy" modes. Check music/model commercial terms per asset. |
