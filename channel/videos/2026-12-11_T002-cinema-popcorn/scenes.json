@@ -1,5 +1,5 @@
 {
-  "note": "Scene list for compose_video.py. Each scene starts when its anchor phrase is spoken (from captions.srt) and runs until the next scene. type: chart|card = local PNG; photo = fetched from Openverse (CC0 / Public Domain Mark / CC BY only) by query.",
+  "note": "Scene list for compose_video.py. Each scene starts when its anchor phrase is spoken (from captions.srt) and runs until the next scene. type: chart|card = local PNG; photo = fetched from Openverse (CC0 / Public Domain Mark / CC BY only) by query. Photo scenes: keep any photo_id pins chosen during review.",
   "scenes": [
     {
       "anchor": "At a premium multiplex",
@@ -29,6 +29,16 @@
     {
       "anchor": "To be fair, 400 rupees",
       "type": "chart",
+      "file": "charts/c2_price_ladder_r1.png"
+    },
+    {
+      "anchor": "The company's managing director says",
+      "type": "chart",
+      "file": "charts/c2_price_ladder_r2.png"
+    },
+    {
+      "anchor": "In 2023, smaller multiplexes",
+      "type": "chart",
       "file": "charts/c2_price_ladder.png"
     },
     {
@@ -49,6 +59,11 @@
     {
       "anchor": "First, the government takes its share",
       "type": "card",
+      "file": "cards/k05_gst_tickets_r1.png"
+    },
+    {
+      "anchor": "Tickets of 100 rupees or less",
+      "type": "card",
       "file": "cards/k05_gst_tickets.png"
     },
     {
@@ -64,12 +79,17 @@
     {
       "anchor": "For big Hindi releases",
       "type": "chart",
-      "file": "charts/c3_ticket_split.png"
+      "file": "charts/c3a_weekly_share.png"
     },
     {
       "anchor": "Across all its films",
       "type": "card",
       "file": "cards/k21_film_hire.png"
+    },
+    {
+      "anchor": "Round it off",
+      "type": "chart",
+      "file": "charts/c3_ticket_split.png"
     },
     {
       "anchor": "In America it's steeper",
@@ -104,6 +124,11 @@
     {
       "anchor": "In its April-to-June 2026 results presentation",
       "type": "card",
+      "file": "cards/k22_cogs_r1.png"
+    },
+    {
+      "anchor": "Analysts on its earnings call",
+      "type": "card",
       "file": "cards/k22_cogs.png"
     },
     {
@@ -114,10 +139,25 @@
     {
       "anchor": "Popcorn and Pepsi alone",
       "type": "card",
+      "file": "cards/k09_60_85_r1.png"
+    },
+    {
+      "anchor": "And according to the company, close to 85",
+      "type": "card",
       "file": "cards/k09_60_85.png"
     },
     {
       "anchor": "And snack spending is growing fast",
+      "type": "card",
+      "file": "cards/k10_700cr_r1.png"
+    },
+    {
+      "anchor": "That quarter brought in",
+      "type": "card",
+      "file": "cards/k10_700cr_r2.png"
+    },
+    {
+      "anchor": "By our calculation, that's roughly 700",
       "type": "card",
       "file": "cards/k10_700cr.png"
     },
@@ -132,14 +172,19 @@
       "file": "charts/c5_revenue_vs_left.png"
     },
     {
+      "anchor": "So food is a third of the revenue",
+      "type": "card",
+      "file": "cards/k23_third_half.png"
+    },
+    {
       "anchor": "It's the same story in America",
       "type": "card",
-      "file": "cards/k12_us_concessions.png"
+      "file": "cards/k12_us_concessions_r2.png"
     },
     {
       "anchor": "Cinemark's 2018 figures show why",
-      "type": "photo",
-      "query": "movie theater concession stand"
+      "type": "card",
+      "file": "cards/k12_us_concessions.png"
     },
     {
       "anchor": "So why not raise ticket prices",
@@ -150,6 +195,11 @@
       "anchor": "The first is empty seats",
       "type": "chart",
       "file": "charts/c6_empty_seats.png"
+    },
+    {
+      "anchor": "Meanwhile, rent alone",
+      "type": "card",
+      "file": "cards/k24_rent.png"
     },
     {
       "anchor": "A cinema needs people in seats",
@@ -169,6 +219,11 @@
     {
       "anchor": "A student who just wants the film",
       "type": "card",
+      "file": "cards/k15_two_bills_r1.png"
+    },
+    {
+      "anchor": "A family on a Saturday night",
+      "type": "card",
       "file": "cards/k15_two_bills.png"
     },
     {
@@ -179,6 +234,16 @@
     {
       "anchor": "Metering is one explanation",
       "type": "card",
+      "file": "cards/k14_metering.png"
+    },
+    {
+      "anchor": "In India, people spend",
+      "type": "card",
+      "file": "cards/k17_india_vs_west_r1.png"
+    },
+    {
+      "anchor": "In mature Western markets",
+      "type": "card",
       "file": "cards/k17_india_vs_west.png"
     },
     {
@@ -188,6 +253,16 @@
     },
     {
       "anchor": "In January 2023, the Supreme Court",
+      "type": "card",
+      "file": "cards/k18_supreme_court_r1.png"
+    },
+    {
+      "anchor": "hygienic drinking water, free of charge",
+      "type": "card",
+      "file": "cards/k18_supreme_court_r2.png"
+    },
+    {
+      "anchor": "a reasonable amount of food for infants",
       "type": "card",
       "file": "cards/k18_supreme_court.png"
     },
