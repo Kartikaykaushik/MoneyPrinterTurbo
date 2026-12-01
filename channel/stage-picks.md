@@ -22,7 +22,7 @@ media rights, approval) that autonomy cannot skip.
 | 5 | Voiceover | **MPT** | Native Edge TTS (incl. `en-IN` / `hi-IN` voices), Azure, ElevenLabs, Gemini and more, with captions from TTS word timestamps or Whisper. YAA's TTS list is similar but Edge needs an external CLI. | Nothing major. Borrow YAA's rule that a video without good narration can't be approved. |
 | 6 | Visuals & edit | **MPT** | Real stock **video** montage (Pexels, Pixabay, Coverr) matched to script terms, transitions, clip length/speed, many AI clip sources, scene re-render. YAA's default is a Chromium slideshow of images/gradients with Ken Burns motion; stock B-roll is an add-on. | Per-video variation rules; licensed music (see the MPT README in this folder). YAA's auto-ducked music mixing is worth copying. |
 | 7 | Thumbnail & metadata | **YAA** | Two A/B thumbnail variants (AI image + Sharp text overlay), Feed Simulator mobile/desktop legibility check, SEO agent, metadata validator, synthetic-media toggle. MPT has no thumbnails and Shorts-style metadata only. | YAA's chapters are **estimated** (fixed 20 s intro, 60 s per section). Rebuild chapters from `captions.srt` timestamps. |
-| 8 | Schedule & upload | **YAA** | `videos.insert` with `privacyStatus=private` + `publishAt`, `containsSyntheticMedia`, `selfDeclaredMadeForKids`, `thumbnails.set`, `captions.insert`, and reconciliation so an ambiguous upload is never duplicated. MPT's Upload-Post can't schedule and defaults public. | No `quotaExceeded` handling (must queue for the next day). If the publish time is under a minute away it uploads with `DEFAULT_PRIVACY_STATUS` and no `publishAt`, so keep that `private` and always schedule ahead. No `uploads.csv` log. It can't take an MP4 made elsewhere. |
+| 8 | Schedule & upload | **YAA** | `videos.insert` with `containsSyntheticMedia`, `selfDeclaredMadeForKids`, `thumbnails.set`, `captions.insert`, and reconciliation so an ambiguous upload is never duplicated. MPT's Upload-Post can't schedule and defaults public. | Upstream only uploads once the publish time has passed, so `publishAt` is never sent and the video stays private. Fixed in youtube-automation-agent PR #1 (uploads a day early as private + `publishAt`, defers on `quotaExceeded` to the Pacific-midnight reset, writes `uploads.csv`). Importing MPT videos is PR #2. |
 | 9 | Analytics loop | **YAA** | YouTube Analytics API v2, 24 h / 7 d snapshots, per-scene retention, learning recommendations you approve, controlled title/thumbnail experiments, outcome/ROI view. | `weekly_report.md` and re-ranking `topics.csv`. |
 
 **Overlaps resolved:** stage 4 (YAA script vs MPT script → Claude), stage 5 TTS
@@ -33,23 +33,27 @@ YouTube API → YAA).
 a research-grounded script (4), accurate chapters (7), quota-aware queueing (8),
 and the weekly report file (9).
 
-## The one integration gap that matters
+## How the two repos connect (decided 2026-12-01: combine both)
 
-The best picks split across the two repos: MPT renders the video (5–6), YAA owns
-review, thumbnails, metadata, publishing and analytics (2, 7–9). YAA can't
-import a finished MP4 today. It only accepts a replacement asset for a single scene
-(`PUT /api/content/:productionId/scenes/:sceneId/asset`).
+MPT renders the video (5–6); YAA owns review, thumbnails/metadata, publishing
+and analytics (2, 7–9). The bridge lives in the YAA fork:
 
-**Default plan:** add one small route to the YAA fork,
-`POST /api/content/import`. It takes `final.mp4`, `captions.srt`, `script.md`,
-`metadata.json`, the asset license notes and the synthetic-media flag. It creates
-a production that goes through the normal Review Studio gates and publishing
-queue. In the same change, add `quotaExceeded` → reschedule for the next day,
-and append each upload to `channel/logs/uploads.csv`.
+- **PR #2 `POST /api/content/import`** takes a `channel/videos/YYYY-MM-DD_slug/`
+  folder (`metadata.json`, `final.mp4`, `voice.mp3`, `script.md`, optional
+  `captions.srt`, `thumb_a/b.png`, `assets_licenses.md`) from under `IMPORT_ROOT`
+  and creates a production that goes through Review Studio, the Evidence Desk and
+  approval like any generated one.
+- **PR #1 publishing queue** uploads approved videos `UPLOAD_LEAD_MINUTES` early
+  (default one day) as private with `publishAt`, waits for the quota reset on
+  `quotaExceeded`, and appends to `UPLOAD_LOG_PATH` (point it at
+  `channel/logs/uploads.csv`).
 
-The other option is to skip MPT and let YAA render too. That means fewer moving
-parts, but its slideshow-style visuals are a weaker fit for the "distinct,
-non-template" monetization rule.
+`metadata.json` for an import: `title`, `description` (with chapters),
+`tags`, `publishAt` (future ISO time, e.g. `2026-12-05T18:00:00+05:30`),
+`containsSyntheticMedia` (required boolean), optional `topic`, `angle`, `slug`,
+`categoryId`, `defaultLanguage`, `voiceProvider`, `durationSeconds`, `sources`
+and `claims` (`claims[].sourceUrls` link to `sources[].url`; mark sources
+`verified` and claims `supported` only once checked).
 
 ## Registry row
 
