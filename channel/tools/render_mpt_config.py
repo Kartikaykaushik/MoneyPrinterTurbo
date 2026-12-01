@@ -93,6 +93,15 @@ def build_config(base: dict, env: dict[str, str]) -> tuple[dict, list[str]]:
                 "config.example.toml; check app/models/llm_provider.py for valid ids"
             )
         put("app", "llm_provider", provider)
+        # When MPT talks to the OmniRoute gateway, reuse its key instead of
+        # asking for the same secret twice in .env.
+        if (
+            not env.get("MPT_LLM_API_KEY", "").strip()
+            and env.get("OMNIROUTE_API_KEY_CHEAP", "").strip()
+            and env.get("MPT_LLM_BASE_URL", "").strip().rstrip("/")
+            == env.get("OMNIROUTE_BASE_URL", "").strip().rstrip("/")
+        ):
+            env = {**env, "MPT_LLM_API_KEY": env["OMNIROUTE_API_KEY_CHEAP"]}
         for env_name, suffix in (
             ("MPT_LLM_API_KEY", "api_key"),
             ("MPT_LLM_MODEL_NAME", "model_name"),

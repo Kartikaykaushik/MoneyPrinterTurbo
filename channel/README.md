@@ -9,6 +9,9 @@ Everything channel-specific lives here.
 > Per-stage winners are in [stage-picks.md](stage-picks.md): MPT renders
 > (stages 5–6); the agent owns topics, thumbnails/metadata, upload and analytics
 > (2, 7–9). Where the tables below disagree, stage-picks.md wins.
+>
+> **LLM calls go through OmniRoute** (with FreeLLMAPI as its free-tier pool) to
+> save credits. See [llm-routing.md](llm-routing.md).
 
 ## What MPT is
 

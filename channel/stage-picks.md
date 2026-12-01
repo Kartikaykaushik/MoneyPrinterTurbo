@@ -78,9 +78,20 @@ modes. They conflict with the faceless-channel, no-deepfake and
 monetization rules. Any realistic AI footage it produces needs
 `containsSyntheticMedia: true` in `metadata.json`.
 
+## LLM layer: OmniRoute + FreeLLMAPI (added 2026-12-01)
+
+For credit savings every LLM call goes through a local **OmniRoute** gateway.
+**FreeLLMAPI** is plugged into it as the free-tier pool. Bulk, low-stakes calls
+(MPT search terms; the agent's radar, comments and SEO drafts) use the free
+`yt-cheap` combo. Research, scripts, final metadata and the weekly report use
+`yt-quality` (Claude, compression off, no free fallback). Neither repo wins a
+stage. Setup, rules and registry rows: [llm-routing.md](llm-routing.md).
+The agent needs youtube-automation-agent PR #3 (`AI_TEXT_PROVIDER`) so an
+`OPENAI_API_KEY` kept for images doesn't take over text.
+
 ## Registry row
 
 | Repo | Skill | Stage(s) | Inputs → Outputs | Keys needed | Notes |
 |------|-------|----------|------------------|-------------|-------|
-| kartikaykaushik/youtube-automation-agent | `youtube-automation-agent` (`skills/youtube-automation-agent/SKILL.md`) + MCP server `mcp/server.js` + dashboard/API | 2, 7, 8, 9 (picked); 3 (fact-check gate only); 4–6 (available, not picked) | topic / URL / approved opportunity → SQLite production with script, scenes, narration, MP4, `.srt`/`.ass`, 2 thumbnails, SEO metadata → scheduled YouTube upload → analytics snapshots and learnings | One text provider (`OPENROUTER_API_KEY` for Claude, or `GEMINI_API_KEY` / `OPENAI_API_KEY`); `PEXELS_API_KEY` / `PIXABAY_API_KEY`; TTS `ELEVENLABS_API_KEY` + `ELEVENLABS_VOICE_ID` or `EDGE_TTS_VOICE`; images via `OPENAI_API_KEY` or billed `GEMINI_API_KEY`; YouTube OAuth Desktop client at `config/credentials.json`; `DEFAULT_PRIVACY_STATUS=private`; `API_KEY` if the dashboard is exposed beyond localhost | Node 18.17+, Playwright Chromium. Scheduler uses server local time (run it in IST). Claude only through OpenRouter. Telemetry is off unless configured. Fork PR #1: uploads a day early as private + `publishAt`, defers on `quotaExceeded`, logs to `UPLOAD_LOG_PATH`. Fork PR #2: `POST /api/content/import` for MPT folders under `IMPORT_ROOT`. |
+| kartikaykaushik/youtube-automation-agent | `youtube-automation-agent` (`skills/youtube-automation-agent/SKILL.md`) + MCP server `mcp/server.js` + dashboard/API | 2, 7, 8, 9 (picked); 3 (fact-check gate only); 4–6 (available, not picked) | topic / URL / approved opportunity → SQLite production with script, scenes, narration, MP4, `.srt`/`.ass`, 2 thumbnails, SEO metadata → scheduled YouTube upload → analytics snapshots and learnings | One text provider (`OPENROUTER_API_KEY` for Claude, or `GEMINI_API_KEY` / `OPENAI_API_KEY`); `PEXELS_API_KEY` / `PIXABAY_API_KEY`; TTS `ELEVENLABS_API_KEY` + `ELEVENLABS_VOICE_ID` or `EDGE_TTS_VOICE`; images via `OPENAI_API_KEY` or billed `GEMINI_API_KEY`; YouTube OAuth Desktop client at `config/credentials.json`; `DEFAULT_PRIVACY_STATUS=private`; `API_KEY` if the dashboard is exposed beyond localhost | Node 18.17+, Playwright Chromium. Scheduler uses server local time (run it in IST). Text via OmniRoute (`AI_TEXT_PROVIDER=local_llm`, fork PR #3). Telemetry is off unless configured. Fork PR #1: uploads a day early as private + `publishAt`, defers on `quotaExceeded`, logs to `UPLOAD_LOG_PATH`. Fork PR #2: `POST /api/content/import` for MPT folders under `IMPORT_ROOT`. |
 | kartikaykaushik/open-generative-ai | none (GUI app; headless use via MuAPI's separate `muapi-cli` / MCP) | 6 (hero AI clips, music), 7 (thumbnail art); manual, human-in-the-loop | prompt / reference images → images, short video clips, music files saved locally, then dropped into `channel/videos/<slug>/` (`thumb_a/b.png`) or passed to MPT as local materials | `MUAPI_API_KEY` (entered in the app UI, stored in browser localStorage; same key MPT's `muapi` source uses) | Pay per generation via MuAPI. Desktop app can run some models locally. No SKILL.md. Avoid lip-sync, influencer, body-swap and "spicy" modes. Check music/model commercial terms per asset. |
