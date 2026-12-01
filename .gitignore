@@ -46,3 +46,15 @@ htmlcov/
 
 # Claude Code 订阅令牌（docker compose 自动读取），禁止提交
 .env
+
+# Channel pipeline (channel/README.md): runtime config, OAuth files and media stay local
+/channel/.mpt/
+/channel/config/client_secret*.json
+/channel/config/youtube_token*.json
+!/channel/logs/
+/channel/logs/errors.log
+/channel/videos/**/*.mp4
+/channel/videos/**/*.mp3
+/channel/videos/**/*.wav
+/channel/videos/**/*.png
+/channel/videos/**/*.jpg
