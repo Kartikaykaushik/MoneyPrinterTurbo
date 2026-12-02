@@ -44,26 +44,33 @@ for x, val, label, color in [(360, 400, "Premium popcorn tub\n(with refills)", S
     ax.text(x + 200, 825, label, color=FG, fontsize=26, ha="center", va="top")
 save(fig, "c1_hook_popcorn_vs_ticket")
 
-# 2. Price ladder (C2, C3)
-fig, ax = canvas("How much is cinema popcorn?", "Single screens/smaller multiplexes, Bengaluru: The News Minute, Jul 2023 · PVR INOX prices: company MD, Business Today, Dec 2025")
-rungs = [("₹70–250", "Smaller multiplexes & single screens, Bengaluru (2023)", 0.35), ("from ₹159", "PVR INOX starting price (2025)", 0.55), ("₹400", "Premium cinemas, unlimited refills (2025)", 1.0)]
-for i, (p, d, frac) in enumerate(rungs):
-    y = 300 + i * 210
-    ax.add_patch(FancyBboxPatch((120, y), 1680 * frac, 150, boxstyle="round,pad=0,rounding_size=16", color=SNACK if i == 2 else "#8a6a2a", lw=0))
-    ax.text(150, y + 75, p, color=FG if i < 2 else BG, fontsize=54, fontweight="bold", va="center")
-    ax.text(150 + 1680 * frac + 30 if frac < 1 else 1770, y + 75, d, color=FG if frac < 1 else BG, fontsize=26, va="center", ha="left" if frac < 1 else "right")
-save(fig, "c2_price_ladder")
+# 2. Price ladder (C2, C3), with build-up steps from the top price down
+def c2(name, show):
+    fig, ax = canvas("How much is cinema popcorn?", "Single screens/smaller multiplexes, Bengaluru: The News Minute, Jul 2023 · PVR INOX prices: company MD, Business Today, Dec 2025")
+    rungs = [("₹70–250", "Smaller multiplexes & single screens, Bengaluru (2023)", 0.35), ("from ₹159", "PVR INOX starting price (2025)", 0.55), ("₹400", "Premium cinemas, unlimited refills (2025)", 1.0)]
+    for i, (p, d, frac) in enumerate(rungs):
+        if i < 3 - show: continue
+        y = 300 + i * 210
+        ax.add_patch(FancyBboxPatch((120, y), 1680 * frac, 150, boxstyle="round,pad=0,rounding_size=16", color=SNACK if i == 2 else "#8a6a2a", lw=0))
+        ax.text(150, y + 75, p, color=FG if i < 2 else BG, fontsize=54, fontweight="bold", va="center")
+        ax.text(150 + 1680 * frac + 30 if frac < 1 else 1770, y + 75, d, color=FG if frac < 1 else BG, fontsize=26, va="center", ha="left" if frac < 1 else "right")
+    save(fig, name)
+c2("c2_price_ladder_r1", 1); c2("c2_price_ladder_r2", 2); c2("c2_price_ladder", 3)
 
-# 3. Ticket split + weekly distributor share (C9, C12)
-fig, ax = canvas("Where ₹100 of ticket revenue goes", "Film hire cost 43.9%: PVR INOX Q1 FY27 investor presentation (Apr–Jun 2026) · Weekly shares: Sacnilk / M9 News, Oct 2026 (typical big Hindi releases)")
-hbar(ax, 250, 260, [(44, DIST, "~₹44", "to the film's distributors"), (56, TICKET, "~₹56", "stays with the cinema")])
-ax.text(120, 600, "Distributor's typical share for a big Hindi release", color=FG, fontsize=30, fontweight="bold")
-for i, (wk, pct) in enumerate([("Week 1", 52.5), ("Week 2", 45), ("Week 3", 37.5)]):
-    y = 670 + i * 100
-    ax.text(120, y + 35, wk, color=MUTED, fontsize=28, va="center")
-    ax.add_patch(Rectangle((330, y), 1300 * pct / 60, 70, color=DIST, lw=0))
-    ax.text(330 + 1300 * pct / 60 + 20, y + 35, f"{pct:g}%", color=FG, fontsize=34, fontweight="bold", va="center")
-save(fig, "c3_ticket_split")
+# 3. Ticket split + weekly distributor share (C9, C12); c3a = weekly bars only
+def c3(name, with_split):
+    fig, ax = canvas("Where ₹100 of ticket revenue goes" if with_split else "The distributor's share, week by week", "Film hire cost 43.9%: PVR INOX Q1 FY27 investor presentation (Apr–Jun 2026) · Weekly shares: Sacnilk / M9 News, Oct 2026 (typical big Hindi releases)")
+    top = 560 if with_split else 330
+    if with_split:
+        hbar(ax, 230, 240, [(44, DIST, "~₹44", "to the film's distributors"), (56, TICKET, "~₹56", "stays with the cinema")])
+    ax.text(120, top, "Distributor's typical share for a big Hindi release", color=FG, fontsize=30, fontweight="bold")
+    for i, (wk, pct) in enumerate([("Week 1", 52.5), ("Week 2", 45), ("Week 3", 37.5)]):
+        y = top + 60 + i * 95
+        ax.text(120, y + 35, wk, color=MUTED, fontsize=28, va="center")
+        ax.add_patch(Rectangle((330, y), 1300 * pct / 60, 66, color=DIST if with_split else TICKET, lw=0))
+        ax.text(330 + 1300 * pct / 60 + 20, y + 33, f"{pct:g}%", color=FG, fontsize=34, fontweight="bold", va="center")
+    save(fig, name)
+c3("c3a_weekly_share", False); c3("c3_ticket_split", True)
 
 # 4. Snack split (C10)
 fig, ax = canvas("Where ₹100 of snack sales goes", "Cost of goods 21.2%: PVR INOX Q1 FY27 investor presentation (Apr–Jun 2026); analysts on the Q2 FY27 call: F&B gross margin ~77–78%")

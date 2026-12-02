@@ -136,25 +136,29 @@ def anchor_times(scenes, cues, narration: str, duration: float) -> list[tuple[fl
 
 # ---------- photos ----------
 
-def fetch_photo(query: str, dest_dir: Path, used: set[str], offline: bool) -> dict:
+def fetch_photo(query: str, dest_dir: Path, used: set[str], offline: bool, photo_id: str | None = None) -> dict:
     dest_dir.mkdir(parents=True, exist_ok=True)
     meta_path = dest_dir / f"{slug(query)}.json"
     if meta_path.exists():
         meta = json.loads(meta_path.read_text())
-        if Path(meta["file"]).exists():
+        meta["file"] = str(dest_dir / Path(meta["file"]).name)  # survives moving the project folder
+        if Path(meta["file"]).exists() and photo_id in (None, meta.get("id")):
             used.add(meta.get("id", ""))
             return meta
     if offline:
         return {"placeholder": True, "query": query}
     params = urllib.parse.urlencode({
         "q": query, "license": ALLOWED_LICENSES, "mature": "false",
-        "aspect_ratio": "wide", "page_size": 20,
+        "aspect_ratio": "wide", "size": "large", "page_size": 20,
     })
-    req = urllib.request.Request(f"{OPENVERSE}?{params}", headers={"User-Agent": USER_AGENT})
+    # a reviewed photo can be pinned with "photo_id" in scenes.json
+    url = f"{OPENVERSE}{urllib.parse.quote(photo_id)}/" if photo_id else f"{OPENVERSE}?{params}"
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
-                results = json.load(r).get("results", [])
+                data = json.load(r)
+                results = [data] if photo_id else data.get("results", [])
             break
         except Exception as e:  # network or rate limit: back off
             if attempt == 2:
@@ -162,6 +166,8 @@ def fetch_photo(query: str, dest_dir: Path, used: set[str], offline: bool) -> di
                 return {"placeholder": True, "query": query}
             time.sleep(3 * (attempt + 1))
     for res in results:
+        if res.get("license") not in ALLOWED_LICENSES.split(","):
+            continue
         if res.get("id") in used or (res.get("width") or 0) < 1280:
             continue
         ext = Path(urllib.parse.urlparse(res["url"]).path).suffix.lower()
@@ -172,7 +178,9 @@ def fetch_photo(query: str, dest_dir: Path, used: set[str], offline: bool) -> di
             img_req = urllib.request.Request(res["url"], headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(img_req, timeout=60) as r, open(target, "wb") as fh:
                 fh.write(r.read())
-        except Exception:
+        except Exception as e:
+            print(f"  ! download failed for {query!r} ({res.get('source')}): {e}")
+            target.unlink(missing_ok=True)
             continue
         meta = {
             "file": str(target), "id": res.get("id"), "query": query,
@@ -216,14 +224,24 @@ MOVES = [  # (zoom expression end, x expr, y expr) — varied per photo scene
 ]
 
 
-def render_scene(still: Path, seconds: float, kind: str, idx: int, out: Path, w: int, h: int, fps: int) -> None:
+def build_group(sc: dict) -> str | None:
+    """Build-up steps of one card share a group: k05_gst_tickets_r1.png, k05_gst_tickets.png."""
+    return re.sub(r"_r\d+$", "", Path(sc["file"]).stem) if sc.get("file") else None
+
+
+def render_scene(still: Path, seconds: float, kind: str, idx: int, out: Path, w: int, h: int, fps: int,
+                 joins_prev: bool = False, joins_next: bool = False) -> None:
     frames = max(1, round(seconds * fps))
     amount = 0.10 if kind == "photo" else 0.03  # charts and cards barely move: text stays readable
     direction, x, y = MOVES[idx % len(MOVES)] if kind == "photo" else ("in", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)")
     z = f"1+{amount}*on/{frames}" if direction == "in" else f"{1 + amount}-{amount}*on/{frames}"
+    if joins_prev or joins_next:  # build-up steps: same framing, no blink between them
+        z = "1"
     fade = min(6, frames // 4)
+    fades = ([] if joins_prev else [f"fade=t=in:st=0:n={fade}"]) + (
+        [] if joins_next else [f"fade=t=out:s={max(0, frames - fade)}:n={fade}"])
     vf = (f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={w}x{h}:fps={fps},"
-          f"fade=t=in:st=0:n={fade},fade=t=out:s={max(0, frames - fade)}:n={fade},format=yuv420p")
+          + "".join(f"{f}," for f in fades) + "format=yuv420p")
     run(["-i", str(still), "-vf", vf, "-frames:v", str(frames), "-r", str(fps),
          "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", str(out)])
 
@@ -262,9 +280,10 @@ def main() -> None:
         for i, sc in enumerate(scenes):
             start = starts[i][0]
             end = starts[i + 1][0] if i + 1 < len(scenes) else duration + end_pad
-            seconds = end - start
+            # frame-accurate: rounding from absolute times cannot drift across scenes
+            seconds = (round(end * fps) - round(start * fps)) / fps
             if sc["type"] == "photo":
-                meta = fetch_photo(sc["query"], vd / "photos", used_ids, args.offline)
+                meta = fetch_photo(sc["query"], vd / "photos", used_ids, args.offline, sc.get("photo_id"))
                 src = None if meta.get("placeholder") else Path(meta["file"])
                 if src is not None:
                     licences.append(meta)
@@ -275,7 +294,11 @@ def main() -> None:
             still = tmp / f"s{i:03d}.png"
             prepare_still(src, still, w, h, sc.get("query", ""))
             clip = tmp / f"c{i:03d}.mp4"
-            render_scene(still, seconds, sc["type"], i, clip, w, h, fps)
+            grp = build_group(sc)
+            prev_grp = build_group(scenes[i - 1]) if i else None
+            next_grp = build_group(scenes[i + 1]) if i + 1 < len(scenes) else None
+            render_scene(still, seconds, sc["type"], i, clip, w, h, fps,
+                         grp is not None and grp == prev_grp, grp is not None and grp == next_grp)
             clips.append(clip)
             timings.append({"scene": i + 1, "type": sc["type"], "start": round(start, 2), "end": round(end, 2),
                             "anchor": sc["anchor"], "timing": starts[i][1],
