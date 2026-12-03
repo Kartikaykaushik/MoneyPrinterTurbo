@@ -1,0 +1,81 @@
+{
+  "video_file": "final.mp4",
+  "title": "Why Cinema Popcorn Costs More Than Your Ticket",
+  "title_alternatives": [
+    "Why Is Movie Popcorn So Expensive in India?",
+    "₹400 Popcorn, ₹298 Ticket: The Cinema Business Model"
+  ],
+  "description": "A tub of popcorn at a premium multiplex can cost ₹400. The average ticket at India's biggest cinema chain is ₹298. We follow the money through the ticket counter and the snack counter to show why the snack costs more than the movie, using PVR INOX's own results.\n\nChapters\n0:00 Popcorn that costs more than the movie\n0:15 The ₹400 tub\n1:13 The ticket counter\n2:30 The snack counter\n3:54 Side by side\n5:00 Why not charge more for tickets?\n6:36 Can you bring your own food?\n6:59 What you're really paying for\n\nKey sources\n• PVR INOX investor presentation, Q1 FY27 (Apr–Jun 2026): https://nsearchives.nseindia.com/corporate/PVRINOXLTD_23072026131326_PVRINOXInvestorPresentation23072026.pdf\n• PVR INOX earnings call transcript, Q2 FY27 (Jul–Sep 2026): https://nsearchives.nseindia.com/corporate/PVRINOXLTD_03112026181747_PVRINOXEarningsCallTranscript28102026.pdf\n• PVR INOX MD on popcorn prices (Business Today, Dec 2025): https://www.businesstoday.in/industry/story/do-your-homework-were-not-costly-pvr-md-hits-back-at-critics-defends-ticket-and-popcorn-prices-508101-2025-12-24\n• GST on cinema tickets (Sep 2025): https://filminformation.com/featured/gst-rate-for-cinema-tickets-reduced-5-september-2025/\n• GST on cinema food (Jul 2023): https://theprint.in/india/movie-munching-gets-cheaper-pvr-lowers-food-prices-in-cue-with-govts-reduced-gst-for-cinemas/1668328\n• Supreme Court on outside food (Jan 2023): https://www.livelaw.in/top-stories/cinema-theatres-can-prohibit-outside-food-articles-but-hygienic-drinking-water-must-be-provided-free-supreme-court-217976\n• US concessions data (The Hustle, from AMC and Cinemark annual reports): https://thehustle.co/why-is-movie-theater-popcorn-so-outrageously-expensive\n• Gil and Hartmann on \"metering\": https://www.gsb.stanford.edu/insights/why-does-movie-popcorn-cost-so-much\nFigures marked \"our calculation\" are our own arithmetic from these sources.\n\nPhoto credits\n• \"Popcorn bucket\" by Broccoletto, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), via Sketchfab\n• \"Popcorn Machine\" by Rennett Stowe, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons\n• \"Film projectors\" by Blondinrikard Fröberg, CC BY 2.0, via Wikimedia Commons\n• \"Empty Movie Theater\" by Eden, Janine and Jim, CC BY 2.0, via Wikimedia Commons\nPhotos are cropped and animated. Other photos are CC0. Charts and cards are our own. Narration uses a synthetic voice.\n\n#popcorn #cinema #economics",
+  "tags": [
+    "cinema popcorn price",
+    "why is popcorn so expensive",
+    "movie theater popcorn",
+    "PVR INOX",
+    "multiplex economics",
+    "cinema business model",
+    "GST on popcorn",
+    "film distributor share",
+    "box office economics",
+    "India",
+    "economics explained"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; no realistic AI visuals, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2026-12-04T19:30:00+05:30",
+  "chapters": [
+    {
+      "start": "0:00",
+      "seconds": 0.0,
+      "title": "Popcorn that costs more than the movie"
+    },
+    {
+      "start": "0:15",
+      "seconds": 15.88,
+      "title": "The ₹400 tub"
+    },
+    {
+      "start": "1:13",
+      "seconds": 73.78,
+      "title": "The ticket counter"
+    },
+    {
+      "start": "2:30",
+      "seconds": 150.03,
+      "title": "The snack counter"
+    },
+    {
+      "start": "3:54",
+      "seconds": 234.35,
+      "title": "Side by side"
+    },
+    {
+      "start": "5:00",
+      "seconds": 300.2,
+      "title": "Why not charge more for tickets?"
+    },
+    {
+      "start": "6:36",
+      "seconds": 396.36,
+      "title": "Can you bring your own food?"
+    },
+    {
+      "start": "6:59",
+      "seconds": 419.5,
+      "title": "What you're really paying for"
+    }
+  ]
+}
