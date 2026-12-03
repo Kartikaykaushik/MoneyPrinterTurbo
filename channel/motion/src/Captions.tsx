@@ -33,7 +33,7 @@ export const Captions: React.FC<{cues: Cue[]; group?: number}> = ({cues, group =
   const chunk = words.slice(g0, Math.min(g0 + group, cur + 1));
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 54, display: 'flex', justifyContent: 'center'}}>
-      <div style={{display: 'flex', gap: 22, background: 'rgba(10,11,15,.72)', padding: '14px 34px', borderRadius: 22}}>
+      <div style={{display: 'flex', gap: 22, background: C.capBg, padding: '14px 34px', borderRadius: 22}}>
       {chunk.map((w, i) => {
         const idx = g0 + i;
         const shown = idx <= cur;
@@ -42,9 +42,9 @@ export const Captions: React.FC<{cues: Cue[]; group?: number}> = ({cues, group =
         return (
           <span key={idx} style={{
             fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: -1,
-            color: hot ? C.snack : C.fg, opacity: shown ? 1 : 0.0,
+            color: hot ? C.snack : C.capFg, opacity: shown ? 1 : 0.0,
             transform: `translateY(${(1 - pop) * 14}px) scale(${0.9 + 0.1 * pop})`,
-            textShadow: '0 4px 18px rgba(0,0,0,.65)', WebkitTextStroke: '2px rgba(0,0,0,.35)',
+            textShadow: '0 3px 10px rgba(0,0,0,.35)',
           }}>{w.w}</span>
         );
       })}

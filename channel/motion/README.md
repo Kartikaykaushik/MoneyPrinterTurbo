@@ -8,9 +8,9 @@ cd channel/motion
 npm ci
 # optional: put the narration and audio here (all git-ignored)
 cp ../videos/2026-12-11_T002-cinema-popcorn/voice.mp3 public/voice.mp3
-#   public/music.mp3          licensed background track (log it in the video's assets_licenses.md)
+#   (no background music: kk found it distracting, 2026-12-03)
 #   public/sfx/{whoosh,pop,ding,thud,print,stamp}.mp3   CC0 sound effects
-npx remotion render src/index.ts T002Hook out/t002_hook_sample.mp4
+npx remotion render src/index.ts T002Hook out/t002_hook_sample.mp4 --props='{"theme":"sunny"}'   # themes: sunny, ocean, candy, night
 ```
 
 With `public/voice.mp3` present, Tik's mouth follows the voice's loudness; without it, it moves while captions are on.

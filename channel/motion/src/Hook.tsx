@@ -44,7 +44,6 @@ const Sfx: React.FC = () => {
     <Sequence key={i} from={f(x.at)}><Audio src={staticFile(x.file)} volume={x.vol ?? 0.35} /></Sequence>
   ))}</>;
 };
-const hasMusic = () => getStaticFiles().some((s) => s.name === 'music.mp3');
 
 /** Whip transition: the scene slides in from the right with motion blur. */
 const Whip: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
@@ -97,9 +96,9 @@ const S1Tub: React.FC = () => {
       {/* swinging price tag */}
       <div style={{position: 'absolute', left: 1240, top: 230, transformOrigin: '0 -120px',
         transform: `rotate(${(1 - tag) * 40 + Math.sin(frame / 9) * 3 * tag}deg) scale(${tag})`}}>
-        <div style={{width: 2, height: 120, background: C.fg, position: 'absolute', left: 0, top: -120}} />
+        <div style={{width: 2, height: 120, background: C.limb, position: 'absolute', left: 0, top: -120}} />
         <div style={{background: C.snack, borderRadius: 26, padding: '26px 48px', marginLeft: -40}}>
-          <Big color={C.bg} size={170}><CountUp to={400} a={2.4} b={3.6} prefix="₹" /></Big>
+          <Big color={C.ink} size={170}><CountUp to={400} a={2.4} b={3.6} prefix="₹" /></Big>
         </div>
       </div>
     </AbsoluteFill>
@@ -117,12 +116,12 @@ const S2Scale: React.FC = () => {
       {/* beam */}
       <div style={{position: 'absolute', left: 950, top: 430, width: 20, height: 420, background: C.muted, borderRadius: 10}} />
       <div style={{position: 'absolute', left: 840, top: 840, width: 240, height: 24, background: C.muted, borderRadius: 12}} />
-      <div style={{position: 'absolute', left: 540, top: 420, width: 840, height: 18, background: C.fg, borderRadius: 9, transform: `rotate(${ang}deg)`}} />
+      <div style={{position: 'absolute', left: 540, top: 420, width: 840, height: 18, background: C.limb, borderRadius: 9, transform: `rotate(${ang}deg)`}} />
       <div style={{position: 'absolute', left: 940, top: 410, width: 40, height: 40, background: C.snack, borderRadius: 20}} />
       {/* pans */}
       {[{p: L, side: 'L'}, {p: R, side: 'R'}].map(({p, side}) => (
         <div key={side} style={{position: 'absolute', left: p.x - 170, top: p.y}}>
-          <svg width={340} height={240} viewBox="0 0 340 240"><path d="M170 0 L20 200 M170 0 L320 200" stroke={C.muted} strokeWidth={4} /><rect x={0} y={200} width={340} height={22} rx={10} fill={C.fg} /></svg>
+          <svg width={340} height={240} viewBox="0 0 340 240"><path d="M170 0 L20 200 M170 0 L320 200" stroke={C.muted} strokeWidth={4} /><rect x={0} y={200} width={340} height={22} rx={10} fill={C.limb} /></svg>
           <div style={{position: 'absolute', left: side === 'L' ? 70 : 20, top: side === 'L' ? -40 : 105}}>
             {side === 'L' ? <Tub size={180} /> : <div style={{transform: `scale(${tick})`}}><Ticket w={300} /></div>}
           </div>
@@ -153,8 +152,8 @@ const Line: React.FC<{at: number; label: string; price: string; total?: boolean}
   const p = useSpringAt(at);
   return (
     <div style={{display: 'flex', justifyContent: 'space-between', opacity: p, transform: `translateX(${(1 - p) * -40}px)`,
-      fontFamily: 'Inter', fontWeight: total ? 800 : 700, fontSize: total ? 60 : 38, color: C.bg, marginTop: total ? 24 : 18}}>
-      <span>{label}</span><span style={{color: total ? C.cost : C.bg}}>{price}</span>
+      fontFamily: 'Inter', fontWeight: total ? 800 : 700, fontSize: total ? 60 : 38, color: C.ink, marginTop: total ? 24 : 18}}>
+      <span>{label}</span><span style={{color: total ? C.cost : C.ink}}>{price}</span>
     </div>
   );
 };
@@ -173,10 +172,10 @@ const S4Receipt: React.FC = () => {
       </div>
       {/* printer slot + paper */}
       <div style={{position: 'absolute', left: 560, top: 90, width: 800, height: 40, background: C.panel, borderRadius: 14}} />
-      <div style={{position: 'absolute', left: 600, top: 110, width: 720, height: 700 * print, overflow: 'hidden', background: C.fg,
+      <div style={{position: 'absolute', left: 600, top: 110, width: 720, height: 700 * print, overflow: 'hidden', background: C.paper, boxShadow: '0 20px 50px rgba(0,0,0,.18)',
         clipPath: 'polygon(0 0,100% 0,100% 100%,95% 98%,90% 100%,85% 98%,80% 100%,75% 98%,70% 100%,65% 98%,60% 100%,55% 98%,50% 100%,45% 98%,40% 100%,35% 98%,30% 100%,25% 98%,20% 100%,15% 98%,10% 100%,5% 98%,0 100%)'}}>
         <div style={{padding: '50px 50px'}}>
-          <Big size={42} color={C.bg} style={{textAlign: 'center'}}>CINEMA SNACK BAR</Big>
+          <Big size={42} color={C.ink} style={{textAlign: 'center'}}>CINEMA SNACK BAR</Big>
           <div style={{borderTop: `4px dashed ${C.muted}`, margin: '30px 0 10px'}} />
           <Line at={20.7} label="Cheese popcorn, 55 g" price="₹460" />
           <Line at={24.7} label="Pepsi, 600 ml" price="₹360" />
@@ -206,7 +205,7 @@ const S5Viral: React.FC = () => {
         <div style={{width: 380, height: 700, borderRadius: 54, background: '#2b303b', padding: 22}}>
           <div style={{width: '100%', height: '100%', borderRadius: 36, background: C.panel, overflow: 'hidden', position: 'relative'}}>
             <div style={{margin: 30, height: 34, width: 200, background: C.muted, borderRadius: 10, opacity: 0.6}} />
-            <div style={{margin: 30, height: 230, background: C.fg, borderRadius: 20}} />
+            <div style={{margin: 30, height: 230, background: C.snack, borderRadius: 20}} />
             <Big size={56} color={C.cost} style={{textAlign: 'center'}}>₹820?!</Big>
           </div>
         </div>
@@ -225,10 +224,10 @@ const S5Viral: React.FC = () => {
         <Big size={44} color={C.muted} style={{marginTop: 20, opacity: useEase(33.0, 33.5)}}>Two weeks later, the chain announced:</Big>
         <div style={{display: 'flex', gap: 30, marginTop: 40}}>
           <div style={{background: C.ticket, borderRadius: 26, padding: '26px 36px', transform: `scale(${b1})`}}>
-            <Big size={90}>₹99</Big><Big size={36} style={{marginTop: 8}}>weekday combos</Big>
+            <Big size={90} color="#ffffff">₹99</Big><Big size={36} color="#ffffff" style={{marginTop: 8}}>weekday combos</Big>
           </div>
           <div style={{background: C.snack, borderRadius: 26, padding: '26px 36px', transform: `scale(${b2})`}}>
-            <Big size={90} color={C.bg}>Bottomless</Big><Big size={36} color={C.bg} style={{marginTop: 8}}>popcorn on weekends</Big>
+            <Big size={90} color={C.ink}>Bottomless</Big><Big size={36} color={C.ink} style={{marginTop: 8}}>popcorn on weekends</Big>
           </div>
         </div>
       </div>
@@ -266,7 +265,7 @@ const Mascot: React.FC<{withAudio: boolean}> = ({withAudio}) => {
 export const Hook: React.FC = () => {
   const voice = hasVoice();
   return (
-    <AbsoluteFill style={{background: `radial-gradient(1200px 800px at 30% 40%, ${C.bg2}, ${C.bg})`, fontFamily: 'Inter'}}>
+    <AbsoluteFill style={{background: `radial-gradient(1400px 900px at 30% 35%, ${C.bg2}, ${C.bg})`, fontFamily: 'Inter'}}>
       <style>{fontFaces}</style>
       <DriftField />
       <Show a={0} b={4.9}><S1Tub /></Show>
@@ -277,7 +276,6 @@ export const Hook: React.FC = () => {
       <Mascot withAudio={voice} />
       <Captions cues={CUES} />
       {voice && <Audio src={staticFile('voice.mp3')} endAt={f(HOOK_SECONDS)} />}
-      {hasMusic() && <Audio src={staticFile('music.mp3')} volume={0.1} loop />}
       <Sfx />
     </AbsoluteFill>
   );
