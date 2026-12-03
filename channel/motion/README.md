@@ -15,3 +15,5 @@ npx remotion render src/index.ts T002Hook out/t002_hook_sample.mp4
 
 With `public/voice.mp3` present, Tik's mouth follows the voice's loudness; without it, it moves while captions are on.
 Missing music or sound-effect files are skipped.
+
+Fonts: Inter (Rasmus Andersson), SIL Open Font License 1.1.
