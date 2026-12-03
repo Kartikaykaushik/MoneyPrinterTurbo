@@ -24,14 +24,14 @@ export const CUES: Cue[] = [
 export const HOOK_SECONDS = 39.3;
 
 /** Shows children between a and b seconds; children keep using absolute time. */
-const Show: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, children}) => {
+export const Show: React.FC<{a: number; b: number; children: React.ReactNode}> = ({a, b, children}) => {
   const t = useCurrentFrame() / 30;
   return t >= a && t < b ? <>{children}</> : null;
 };
 
-const hasVoice = () => getStaticFiles().some((s) => s.name === 'voice.mp3');
+export const hasVoice = () => getStaticFiles().some((s) => s.name === 'voice.mp3');
 const sfxFiles = () => getStaticFiles().map((s) => s.name);
-const SFX: {at: number; file: string; vol?: number}[] = [
+export const SFX: {at: number; file: string; vol?: number}[] = [
   {at: 0.1, file: 'sfx/whoosh.mp3'}, {at: 1.7, file: 'sfx/pop.mp3'}, {at: 2.4, file: 'sfx/ding.mp3', vol: 0.5},
   {at: 4.9, file: 'sfx/whoosh.mp3'}, {at: 10.9, file: 'sfx/thud.mp3'}, {at: 12.9, file: 'sfx/whoosh.mp3'},
   {at: 14.4, file: 'sfx/thud.mp3'}, {at: 15.9, file: 'sfx/whoosh.mp3'}, {at: 16.0, file: 'sfx/print.mp3', vol: 0.4},
@@ -46,7 +46,7 @@ const Sfx: React.FC = () => {
 };
 
 /** Whip transition: the scene slides in from the right with motion blur. */
-const Whip: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
+export const Whip: React.FC<{at: number; children: React.ReactNode}> = ({at, children}) => {
   const p = useEase(at, at + 0.35);
   return (
     <AbsoluteFill style={{transform: `translateX(${(1 - p) * 1920}px)`, filter: `blur(${(1 - p) * 24}px)`}}>
@@ -83,7 +83,7 @@ const Big: React.FC<{children: React.ReactNode; color?: string; size?: number; s
 
 // ---------- scenes (times are absolute seconds) ----------
 
-const S1Tub: React.FC = () => {
+export const S1Tub: React.FC = () => {
   const drop = useSpringAt(0.1, {damping: 10});
   const tag = useSpringAt(2.4, {damping: 8});
   const frame = useCurrentFrame();
@@ -105,7 +105,7 @@ const S1Tub: React.FC = () => {
   );
 };
 
-const S2Scale: React.FC = () => {
+export const S2Scale: React.FC = () => {
   const tick = useSpringAt(5.0);
   const tilt = useSpringAt(10.9, {damping: 7});
   const ang = -14 * tilt;
@@ -135,7 +135,7 @@ const S2Scale: React.FC = () => {
   );
 };
 
-const S3Slam: React.FC = () => {
+export const S3Slam: React.FC = () => {
   const a = useSpringAt(12.9, {damping: 12});
   const b = useSpringAt(14.4, {damping: 9, stiffness: 180});
   const line = useEase(14.6, 15.3);
@@ -158,7 +158,7 @@ const Line: React.FC<{at: number; label: string; price: string; total?: boolean}
   );
 };
 
-const S4Receipt: React.FC = () => {
+export const S4Receipt: React.FC = () => {
   const print = useEase(16.0, 18.5);
   const pin = useSpringAt(15.9, {damping: 9});
   const stamp = useSpringAt(28.4, {damping: 8, stiffness: 200});
@@ -193,7 +193,7 @@ const S4Receipt: React.FC = () => {
   );
 };
 
-const S5Viral: React.FC = () => {
+export const S5Viral: React.FC = () => {
   const frame = useCurrentFrame();
   const phone = useSpringAt(31.3);
   const b1 = useSpringAt(35.6, {damping: 9});
@@ -236,7 +236,7 @@ const S5Viral: React.FC = () => {
 };
 
 // ---------- mascot choreography ----------
-const TIK: {at: number; x: number; y: number; s: number; pose: Pose; look: number}[] = [
+export const TIK: {at: number; x: number; y: number; s: number; pose: Pose; look: number}[] = [
   {at: 0, x: 300, y: 720, s: 0.9, pose: 'idle', look: 1},
   {at: 1.7, x: 300, y: 720, s: 0.9, pose: 'shock', look: 1},
   {at: 4.9, x: 1560, y: 760, s: 0.75, pose: 'point', look: -1},
