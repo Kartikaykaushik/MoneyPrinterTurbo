@@ -240,14 +240,14 @@ const S5Viral: React.FC = () => {
 const TIK: {at: number; x: number; y: number; s: number; pose: Pose; look: number}[] = [
   {at: 0, x: 300, y: 720, s: 0.9, pose: 'idle', look: 1},
   {at: 1.7, x: 300, y: 720, s: 0.9, pose: 'shock', look: 1},
-  {at: 4.9, x: 1680, y: 760, s: 0.75, pose: 'point', look: -1},
-  {at: 10.8, x: 1680, y: 760, s: 0.75, pose: 'shock', look: -1},
-  {at: 12.9, x: 1620, y: 780, s: 0.7, pose: 'think', look: -1},
-  {at: 14.4, x: 1620, y: 780, s: 0.7, pose: 'cheer', look: 0},
+  {at: 4.9, x: 1560, y: 760, s: 0.75, pose: 'point', look: -1},
+  {at: 10.8, x: 1560, y: 760, s: 0.75, pose: 'shock', look: -1},
+  {at: 12.9, x: 1540, y: 780, s: 0.7, pose: 'think', look: -1},
+  {at: 14.4, x: 1540, y: 780, s: 0.7, pose: 'cheer', look: 0},
   {at: 15.9, x: 280, y: 760, s: 0.8, pose: 'point', look: 1},
   {at: 28.2, x: 280, y: 760, s: 0.8, pose: 'shock', look: 1},
-  {at: 31.3, x: 1700, y: 800, s: 0.65, pose: 'cheer', look: -1},
-  {at: 35.5, x: 1700, y: 800, s: 0.65, pose: 'point', look: -1},
+  {at: 31.3, x: 1590, y: 800, s: 0.65, pose: 'cheer', look: -1},
+  {at: 35.5, x: 1590, y: 800, s: 0.65, pose: 'point', look: -1},
 ];
 
 const Mascot: React.FC<{withAudio: boolean}> = ({withAudio}) => {
