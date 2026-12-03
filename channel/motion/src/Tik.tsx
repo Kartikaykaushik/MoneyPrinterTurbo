@@ -67,7 +67,7 @@ export const Tik: React.FC<{
             </g>
           </g>
           {/* tag body: notched top like a price tag */}
-          <path d="M-100 -150 L0 -230 L100 -150 Q140 -150 140 -110 L140 130 Q140 170 100 170 L-100 170 Q-140 170 -140 130 L-140 -110 Q-140 -150 -100 -150 Z" fill={C.snack} />
+          <path d="M-100 -150 L0 -230 L100 -150 Q140 -150 140 -110 L140 130 Q140 170 100 170 L-100 170 Q-140 170 -140 130 L-140 -110 Q-140 -150 -100 -150 Z" fill={C.snack} stroke={C.limb} strokeWidth={7} strokeLinejoin="round" />
           <path d="M-100 -150 L0 -230 L100 -150 Q140 -150 140 -110 L140 -96 L-140 -96 L-140 -110 Q-140 -150 -100 -150 Z" fill="#e0a020" />
           <circle cx={0} cy={-185} r={15} fill={C.bg2} stroke="#c98a10" strokeWidth={5} />
           {/* ₹ badge on belly */}
