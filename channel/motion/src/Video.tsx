@@ -18,15 +18,28 @@ const KEYS = [
   ...BODY_TIK.map(({anchor, ...k}) => ({...k, at: at(anchor)})),
 ].sort((a, b) => a.at - b.at);
 
-const ALL_SFX = [
+// Sound design: soft accents that sit well under the voice (kk, 2026-12-08: "should not overpower the
+// narration at all"). Every effect is quiet, and quieter still (DUCK) while a caption line is being spoken.
+const MIX = 0.45; // overall effects level relative to the original hook values
+const DUCK = 0.55; // extra cut while the narrator is talking
+const BODY_STARTS = new Set(STARTS.map((s) => s.toFixed(2)));
+const ALL_SFX: {at: number; file: string; vol?: number}[] = [
   ...HOOK_SFX,
-  ...STARTS.map((s) => ({at: s, file: 'sfx/whoosh.mp3', vol: 0.25})),
+  ...STARTS.map((s) => ({at: s, file: 'sfx/whoosh.mp3', vol: 0.22})),
+  // a soft pop when Tik reacts mid-scene, a light chime when Tik cheers
+  ...BODY_TIK.filter((k) => !BODY_STARTS.has(at(k.anchor).toFixed(2))).map((k) => ({
+    at: at(k.anchor), file: k.pose === 'cheer' ? 'sfx/ding.mp3' : 'sfx/pop.mp3', vol: k.pose === 'cheer' ? 0.18 : 0.22,
+  })),
 ];
+
+const speaking = (t: number) => CUES.some((c) => t >= c.start && t <= c.end);
 
 const Sfx: React.FC = () => {
   const have = new Set(getStaticFiles().map((s) => s.name));
   return <>{ALL_SFX.filter((x) => have.has(x.file)).map((x, i) => (
-    <Sequence key={i} from={f(x.at)} durationInFrames={f(3)}><Audio src={staticFile(x.file)} volume={x.vol ?? 0.35} /></Sequence>
+    <Sequence key={i} from={f(x.at)} durationInFrames={f(3)}>
+      <Audio src={staticFile(x.file)} volume={(fr) => (x.vol ?? 0.35) * MIX * (speaking(x.at + fr / 30) ? DUCK : 1)} />
+    </Sequence>
   ))}</>;
 };
 
