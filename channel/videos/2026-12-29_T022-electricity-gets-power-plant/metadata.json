@@ -1,0 +1,87 @@
+{
+  "video_file": "final.mp4",
+  "title": "How Electricity Gets From a Power Plant to Your Plug",
+  "title_alternatives": [
+    "Why Power Lines Run at 765,000 Volts",
+    "The Night 600 Million Indians Lost Power, Explained"
+  ],
+  "description": "On 31 July 2012, more than 600 million people in India lost power at almost the same moment. To see how one overloaded line could do that, we follow one unit of electricity from a power plant to the plug behind your fan: the generator that sets the 50 hertz beat, the transformer that pushes it up to 765,000 volts so the wires waste less, the national grid that ties every generator together, the two steps back down to 230 volts, and the balancing act that has to hold every second. Then the leaks: how much power is lost or never paid for.\n\nChapters\n0:00 The night the grid went dark\n0:38 Inside the generator\n1:16 Why the voltage goes up\n2:23 One grid for the country\n3:20 Stepping down to 230 volts\n3:55 The balancing act\n4:50 What went wrong in 2012\n5:33 The leaks\n5:57 Plug in\n\nKey sources\n• Wikipedia: 2012 India blackouts: https://en.wikipedia.org/wiki/2012_India_blackouts\n• CSTEP: decoding the journey of electricity (Jul 2020): https://cstep.in/drupal/sites/default/files/2020-08/Decoding%20the%20Journey%20of%20Electricity%20_%20by%20Center%20for%20Study%20of%20Science,%20Technology%20and%20Policy%20_%20Jul,%202020%20_%20Medium.pdf\n• CERC: explanatory memorandum, draft grid code (Oct 2022): https://cercind.gov.in/2022/draft_reg/EM-GRid-code_091022.pdf\n• Wikipedia: electric power transmission: https://en.wikipedia.org/wiki/Electric_power_transmission\n• Ministry of Power: creation of the national grid: https://powermin.gov.in/en/content/creation-national-grid\n• Angel One (Ministry of Power via PIB): 5 lakh circuit km (Jan 2026): https://www.angelone.in/news/economy/india-hits-5-lakh-circuit-km-milestone-in-power-transmission-lines\n• Wikipedia: utility frequency: https://en.wikipedia.org/wiki/Utility_frequency\n• News On Air: record peak demand of over 256 GW (Apr 2026): https://newsonair.gov.in/india-meets-record-peak-power-demand-of-over-256-gigawatts/\n• Powerline: PFC report on discom performance 2023-24 (Jul 2025): https://powerline.net.in/2025/07/08/widening-losses-key-highlights-of-pfcs-report-on-discom-performance/\n• PIB: AT&C losses 2020-21 and 2021-22 (Aug 2023): https://pib.gov.in/PressReleasePage.aspx?PRID=1947709\nFigures marked \"our calculation\" (times around the Earth, the hundredfold drop in heat, the 3,000-fold voltage drop, one unit in six) are our own arithmetic from these sources.\n\nCredits\nAll animation and the mascot Tik are our own. Sound effects are CC0. Narration uses a synthetic voice.\n\n#electricity #powergrid #howitworks",
+  "tags": [
+    "how electricity reaches home",
+    "power grid explained",
+    "electricity transmission",
+    "why high voltage transmission",
+    "transformer",
+    "50 hz frequency",
+    "india power grid",
+    "2012 india blackout",
+    "national grid",
+    "electricity distribution",
+    "India"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; animation is clearly non-realistic, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2026-12-29T19:30:00+05:30",
+  "chapters": [
+    {
+      "start": "0:00",
+      "seconds": 0.0,
+      "title": "The night the grid went dark"
+    },
+    {
+      "start": "0:38",
+      "seconds": 38.43,
+      "title": "Inside the generator"
+    },
+    {
+      "start": "1:16",
+      "seconds": 76.85,
+      "title": "Why the voltage goes up"
+    },
+    {
+      "start": "2:23",
+      "seconds": 143.6,
+      "title": "One grid for the country"
+    },
+    {
+      "start": "3:20",
+      "seconds": 200.9,
+      "title": "Stepping down to 230 volts"
+    },
+    {
+      "start": "3:55",
+      "seconds": 235.62,
+      "title": "The balancing act"
+    },
+    {
+      "start": "4:50",
+      "seconds": 290.22,
+      "title": "What went wrong in 2012"
+    },
+    {
+      "start": "5:33",
+      "seconds": 333.37,
+      "title": "The leaks"
+    },
+    {
+      "start": "5:57",
+      "seconds": 357.98,
+      "title": "Plug in"
+    }
+  ],
+  "_note": "Chapter times are estimates until the voice is rendered; the runner's metadata step re-times them from captions.srt."
+}
