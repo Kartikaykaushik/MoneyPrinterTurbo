@@ -100,7 +100,9 @@ export const Ticket: React.FC<{w: number; color?: string; label?: string}> = ({w
 );
 
 /** Slowly drifting popcorn in the background, for depth. */
-export const DriftField: React.FC<{count?: number; opacity?: number}> = ({count = 14, opacity = C.drift}) => {
+export const DriftField: React.FC<{count?: number; opacity?: number; item?: (i: number, size: number) => React.ReactNode}> = ({
+  count = 14, opacity = C.drift, item = (_i, s) => <Kernel size={s} />,
+}) => {
   const frame = useCurrentFrame();
   return (
     <>
@@ -111,7 +113,7 @@ export const DriftField: React.FC<{count?: number; opacity?: number}> = ({count 
         const s = 40 + (i % 4) * 18;
         return (
           <div key={i} style={{position: 'absolute', left: x, top: y, opacity, transform: `rotate(${frame * (i % 2 ? 0.6 : -0.6) + i * 40}deg)`}}>
-            <Kernel size={s} />
+            {item(i, s)}
           </div>
         );
       })}

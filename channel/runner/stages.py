@@ -224,6 +224,18 @@ def thumbnails(ctx: Ctx, v: Video) -> str:
 
 def metadata(ctx: Ctx, v: Video) -> str:
     inputs = ["script.md", "research.md", "captions.srt"]
+    if (v.has("metadata.json", "chapters.json", "captions.srt")
+            and "metadata" not in v.load_state().get("built", {})):
+        # written by hand (or by a Claude thread) before the voice existed: re-time its chapters once from the
+        # real captions, then treat it like a drafted one (later script/caption changes ask again).
+        if ctx.dry:
+            return "would re-time chapters from captions.srt"
+        meta = tu.retime_metadata(json.loads(v.f("metadata.json").read_text()),
+                                  json.loads(v.f("chapters.json").read_text()),
+                                  tu.srt_cues(v.f("captions.srt").read_text()))
+        v.f("metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
+        _record(v, "metadata", inputs)
+        return "chapters re-timed from captions.srt"
     if _current(v, "metadata", inputs, ["metadata.json"]):
         return "skip"
     if v.has("metadata.json"):

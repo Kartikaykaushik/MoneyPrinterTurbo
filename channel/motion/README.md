@@ -17,7 +17,24 @@ npx remotion render src/index.ts T002Full out/t002_full_sunny.mp4 --props='{"the
 With `public/voice.mp3` present, Tik's mouth follows the voice's loudness; without it, it moves while captions are on.
 Missing music or sound-effect files are skipped.
 
-Timing is caption-driven: `data/cues.tsv` / `src/cues.json` hold all caption lines, and `at('phrase')` in
-`src/timing.ts` returns when a phrase is spoken, so every scene and reveal lands on its words (a typo fails the build).
+Timing is caption-driven: `at('phrase')` returns when a phrase is spoken, so every scene and reveal lands on its
+words (a typo fails the build). Video 1 (T002) keeps its captions in `src/cues.json`.
+
+## One folder per video (from T003 on)
+
+`src/<ID>/` holds a video's `cues.json`, `scenes.tsx` (scenes, Tik moves, sound accents), `art.tsx`, `Video.tsx` and
+`Thumbs.tsx`; `src/episode.tsx` is the shared shell (scenes, Tik, captions, voice, ducked effects). Register
+`<ID>Full`, `<ID>ThumbA`, `<ID>ThumbB` in `src/Root.tsx`.
+
+```bash
+# before the voice exists: stand-in timings, to build and preview scenes silently
+python3 scripts/cues.py estimate ../videos/<folder>/narration.txt src/T003/cues.json
+# after the voice render (the runner does this before every render)
+python3 scripts/cues.py from-srt ../videos/<folder>/captions.srt src/T003/cues.json
+npx remotion render src/index.ts T003Full out/t003.mp4 --props='{"theme":"sunny"}'
+```
+
+Anchor phrases must sit inside one clause of the script (no comma or full stop inside them), so they survive
+any caption split.
 
 Fonts: Inter (Rasmus Andersson), SIL Open Font License 1.1.

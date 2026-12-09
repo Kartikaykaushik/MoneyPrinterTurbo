@@ -21,7 +21,7 @@ const toWords = (cues: Cue[]): Word[][] =>
 
 const HIGHLIGHT = /^(₹?\d[\d.,]*|rupees?|percent|ticket|popcorn|snack|business|model|viral|bill|movie)$/i;
 
-export const Captions: React.FC<{cues: Cue[]; group?: number}> = ({cues, group = 3}) => {
+export const Captions: React.FC<{cues: Cue[]; group?: number; highlight?: RegExp}> = ({cues, group = 3, highlight = HIGHLIGHT}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const lines = toWords(cues);
@@ -38,7 +38,7 @@ export const Captions: React.FC<{cues: Cue[]; group?: number}> = ({cues, group =
         const idx = g0 + i;
         const shown = idx <= cur;
         const pop = Math.min(1, Math.max(0, (t - w.t) * 8));
-        const hot = HIGHLIGHT.test(w.w.replace(/[^\w₹.]/g, ''));
+        const hot = highlight.test(w.w.replace(/[^\w₹.]/g, ''));
         return (
           <span key={idx} style={{
             fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: -1,

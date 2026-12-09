@@ -1,0 +1,86 @@
+{
+  "video_file": "final.mp4",
+  "title": "Why Your Pressure Cooker Whistles: The Physics Inside",
+  "title_alternatives": [
+    "What Really Happens Inside a Pressure Cooker",
+    "How 20 Extra Degrees Halve Your Cooking Time"
+  ],
+  "description": "Turn the flame as high as you like: water in an open pot stops at about 100 °C. Seal the lid and it reaches about 120 °C. We open up a pressure cooker to show how one extra atmosphere of trapped steam does that, why the little weight on top whistles, why 20 degrees can roughly halve cooking time, and the backups that take over if the vent gets blocked.\n\nChapters\n0:00 The 100-degree ceiling\n0:35 Why water stops at 100 °C\n1:39 One extra atmosphere\n2:38 The ring that holds it\n3:16 A weight on a hole: the whistle\n4:48 Twenty degrees, half the time\n5:52 When the weight can't do its job\n7:07 The mark on the box\n7:43 The whole machine\n\nKey sources\n• Britannica: boiling point: https://britannica.com/science/boiling-point\n• Saturated steam table (Engineering ToolBox): https://engineeringtoolbox.com/saturated-steam-properties-d_457.html\n• Boiling point vs altitude (Engineering ToolBox): https://www.engineeringtoolbox.com/boiling-points-water-altitude-d_1344.html\n• Hawkins: benefits of pressure cooking: https://hawkinscookers.com/1.2.pc_benefits.html\n• Hawkins FAQ (whistles, timing, 53% less time): https://www.buyhawkins.in/FAQ.aspx\n• TTK Prestige instruction manual (weight valve, safety plug, gasket release): https://m.media-amazon.com/images/I/A1IL5qKpGML.pdf\n• IS 2347:2006, Indian Standard for domestic pressure cookers: https://law.resource.org/pub/in/bis/S10/is.2347.2006.pdf\n• Chemguide: temperature and reaction rates: https://chemguide.co.uk/14to16/rates/temperature.html\n• Britannica: Denis Papin: https://www.britannica.com/print/article/442131\n• PIB: Domestic Pressure Cooker Quality Control Order: https://www.pib.gov.in/PressReleasePage.aspx?PRID=1773998\n• PIB: CCPA order on 2,265 pressure cookers (Aug 2022): https://pib.gov.in/PressReleasePage.aspx?PRID=1848370\nFigures marked \"our calculation\" are our own arithmetic from these sources. Brands are named only as sources, not as endorsements.\n\nCredits\nAll animation, diagrams and the mascot Tik are our own. Sound effects are CC0. Narration uses a synthetic voice.\n\n#pressurecooker #physics #kitchenscience",
+  "tags": [
+    "pressure cooker",
+    "how a pressure cooker works",
+    "pressure cooker whistle",
+    "why pressure cooker whistles",
+    "boiling point and pressure",
+    "pressure cooker safety valve",
+    "pressure cooker gasket",
+    "kitchen science",
+    "physics of cooking",
+    "India"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; animation is clearly non-realistic, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2026-12-15T19:30:00+05:30",
+  "chapters": [
+    {
+      "start": "0:00",
+      "seconds": 0.0,
+      "title": "The 100-degree ceiling"
+    },
+    {
+      "start": "0:35",
+      "seconds": 35.19,
+      "title": "Why water stops at 100 °C"
+    },
+    {
+      "start": "1:39",
+      "seconds": 99.16,
+      "title": "One extra atmosphere"
+    },
+    {
+      "start": "2:38",
+      "seconds": 158.41,
+      "title": "The ring that holds it"
+    },
+    {
+      "start": "3:16",
+      "seconds": 196.47,
+      "title": "A weight on a hole: the whistle"
+    },
+    {
+      "start": "4:48",
+      "seconds": 288.24,
+      "title": "Twenty degrees, half the time"
+    },
+    {
+      "start": "5:52",
+      "seconds": 352.81,
+      "title": "When the weight can't do its job"
+    },
+    {
+      "start": "7:07",
+      "seconds": 427.94,
+      "title": "The mark on the box"
+    },
+    {
+      "start": "7:43",
+      "seconds": 463.57,
+      "title": "The whole machine"
+    }
+  ],
+  "_note": "Chapter times are estimates until the voice is rendered; run channel/tools/rebuild_chapters.py on this folder after the voice step."
+}
