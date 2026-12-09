@@ -118,7 +118,8 @@ def script(ctx: Ctx, v: Video) -> str:
         others.append(f"- {p.name}: sections {tu.script_sections(s)}; hook: {hook[:200]}")
     system = (PROMPTS / "script.md").read_text().replace("{format}", v.topic.get("format", ""))
     user = (f"Topic: {v.topic.get('title_idea')}\nAngle: {v.topic.get('angle')}\nFormat: {v.topic.get('format')}\n"
-            f"India hook: {v.topic.get('india_hook')}\n\nEarlier videos (don't repeat their hooks or structure):\n"
+            f"India hook: {v.topic.get('india_hook')}\n\nOur earlier videos (don't repeat their hooks or structure; "
+            "Tik's break may name one of them):\n"
             + ("\n".join(others) or "- none") + "\n\nresearch.md:\n" + v.f("research.md").read_text())
     text = llm_quality(ctx.cfg, system, user).strip()
     text = re.sub(r"^```(?:markdown|md)?\s*|\s*```$", "", text)
