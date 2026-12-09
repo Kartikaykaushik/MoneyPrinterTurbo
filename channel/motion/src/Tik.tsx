@@ -26,8 +26,8 @@ const useTalk = (cues: Cue[], withAudio: boolean): number => {
 };
 
 export const Tik: React.FC<{
-  x: number; y: number; scale?: number; pose?: Pose; lookX?: number; cues: Cue[]; withAudio: boolean; enter?: number;
-}> = ({x, y, scale = 1, pose = 'idle', lookX = 0, cues, withAudio, enter = 1}) => {
+  x: number; y: number; scale?: number; pose?: Pose; lookX?: number; cues: Cue[]; withAudio: boolean; enter?: number; smile?: boolean;
+}> = ({x, y, scale = 1, pose = 'idle', lookX = 0, cues, withAudio, enter = 1, smile = false}) => {
   const frame = useCurrentFrame();
   const talk = useTalk(cues, withAudio);
   const t = frame / FPS;
@@ -87,10 +87,12 @@ export const Tik: React.FC<{
           <ellipse cx={-92} cy={22} rx={18} ry={10} fill={C.cost} opacity={0.45} />
           <ellipse cx={92} cy={22} rx={18} ry={10} fill={C.cost} opacity={0.45} />
           {/* mouth */}
-          <g transform="translate(0,40)">
+          {smile ? (
+            <path d="M-40 30 Q0 78 40 30 Z" fill={C.ink} stroke={C.ink} strokeWidth={8} strokeLinejoin="round" />
+          ) : <g transform="translate(0,40)">
             <rect x={-34} y={-mouthH / 2} width={68} height={mouthH} rx={Math.min(30, mouthH / 2)} fill={C.ink} />
             {mouthH > 18 && <ellipse cx={0} cy={mouthH / 2 - 9} rx={20} ry={Math.min(9, mouthH / 4)} fill={C.cost} />}
-          </g>
+          </g>}
         </g>
       </svg>
     </div>
