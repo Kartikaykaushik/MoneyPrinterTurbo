@@ -113,34 +113,11 @@ root. Media files under `channel/videos/` are git-ignored; the text files
 (research, script, metadata, licenses) are committed so every decision has
 history.
 
-## Runner design (proposed, not built yet)
+## Runner
 
-`channel/run.py --next N` runs stages 2–8 for the next N rows of
-`topics.csv` with `status` not `done`:
-
-1. **Idempotency.** Each stage declares its output file(s). If they exist and
-   are newer than their inputs, skip. The MPT task id is
-   `uuid5(NAMESPACE_URL, "channel/" + slug)`, so a re-run of a video always
-   reuses the same `storage/tasks/<id>/` directory.
-2. **Checkpoints.** Stage 4 stops at `script.md` until `script.approved`
-   exists in the folder; stage 7 stops until `metadata.approved` exists.
-   The runner moves on to the next topic instead of blocking.
-3. **Stages 5–6 call MPT once:**
-   ```
-   MPT_HOME=channel/.mpt uv run python cli.py \
-     --task-id <uuid> --video-script "<narration>" --video-terms "<b-roll cues>" \
-     --video-language en-US --video-aspect 16:9 --voice-name en-IN-PrabhatNeural-Male \
-     --bgm-type none --font-name BeVietnamPro-Bold.ttf \
-     --match-materials-to-script --video-source pexels --stop-at video
-   ```
-   then copies `audio.mp3`, `subtitle.srt`, `final-1.mp4`, `script.json`
-   into the video folder and writes `assets_licenses.md`. Exit code 1 means
-   retry once; still failing goes to `logs/errors.log`.
-4. **Retries.** Network stages retry 3 times with exponential backoff.
-   `quotaExceeded` from YouTube is not retried; the video is queued for the
-   next day (quota resets at midnight Pacific, 13:30 IST).
-5. **Logging.** One line per stage per video in `logs/errors.log` on failure;
-   one row per upload in `logs/uploads.csv`.
+Built: `python channel/run.py` runs stages 2–8 for the next N topics, stops at the human checkpoints, runs the
+policy and monetization gate before every upload, and cleans up after scheduling. See
+[runner/README.md](runner/README.md) and [runner/POLICY.md](runner/POLICY.md).
 
 ## Setup
 

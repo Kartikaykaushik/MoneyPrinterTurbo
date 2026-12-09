@@ -58,3 +58,11 @@ htmlcov/
 /channel/videos/**/*.wav
 /channel/videos/**/*.png
 /channel/videos/**/*.jpg
+# Pipeline runner (channel/run.py): local logs, lock, bin and upload staging
+/channel/.bin/
+/channel/logs/.runner.lock
+/channel/logs/runner.log
+/channel/logs/runner_status.md
+/channel/logs/bin_manifest.csv
+/channel/videos/**/upload/
+/channel/videos/**/runner_commands.log
