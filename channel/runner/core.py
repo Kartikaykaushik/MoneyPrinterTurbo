@@ -123,7 +123,31 @@ def retry(fn, attempts: int, backoff: float, on_retry=None):
             time.sleep(backoff * 2 ** (i - 1))
 
 
-def run_commands(templates: list[str], values: dict, log_file: Path) -> None:
+def work_dir(cfg: "Config", key: str) -> Path:
+    """A folder from runner.json (relative to the repo root) that must stay inside the project folder
+    (the repo's parent, "YT Automation" on the Mac): Claude may only use its own folder there."""
+    root = REPO.parent.resolve()
+    path = (REPO / cfg[key]).resolve()
+    if path != root and root not in path.parents:
+        raise SystemExit(f"{key} {path} is outside {root}; keep it inside the project folder")
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def workspace_env(cfg: "Config") -> dict:
+    """Environment for child commands: temp files and tool caches (npm, uv, pip, Remotion's temp) go to
+    cache_dir inside the project folder instead of the home folder or /tmp."""
+    cache = work_dir(cfg, "cache_dir")
+    tmp = cache / "tmp"
+    tmp.mkdir(exist_ok=True)
+    env = dict(os.environ)
+    env.update({"TMPDIR": str(tmp), "TMP": str(tmp), "TEMP": str(tmp), "XDG_CACHE_HOME": str(cache),
+                "npm_config_cache": str(cache / "npm"), "UV_CACHE_DIR": str(cache / "uv"),
+                "PIP_CACHE_DIR": str(cache / "pip")})
+    return env
+
+
+def run_commands(templates: list[str], values: dict, log_file: Path, env: dict | None = None) -> None:
     """Run shell command templates in order; values are shell-quoted (paths may contain spaces)."""
     quoted = {k: shlex.quote(str(v)) for k, v in values.items()}
     for tpl in templates:
@@ -131,7 +155,7 @@ def run_commands(templates: list[str], values: dict, log_file: Path) -> None:
         with open(log_file, "a", encoding="utf-8") as out:
             out.write(f"\n$ {cmd}\n")
             out.flush()
-            proc = subprocess.run(cmd, shell=True, stdout=out, stderr=subprocess.STDOUT, cwd=REPO)
+            proc = subprocess.run(cmd, shell=True, stdout=out, stderr=subprocess.STDOUT, cwd=REPO, env=env)
         if proc.returncode != 0:
             raise RuntimeError(f"command failed ({proc.returncode}): {tpl.split()[0]}… see {log_file.name}")
 
