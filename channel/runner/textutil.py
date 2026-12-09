@@ -186,6 +186,18 @@ def chapters_from_captions(spec: list[dict], cues: list[tuple[float, float, str]
     return out
 
 
+def retime_metadata(meta: dict, spec: list[dict], cues: list[tuple[float, float, str]]) -> dict:
+    """metadata.json with its chapters (and the description's Chapters block) re-timed from real captions."""
+    chapters = chapters_from_captions(spec, cues)
+    block = "Chapters\n" + "\n".join(f"{c['start']} {c['title']}" for c in chapters)
+    desc, n = re.subn(r"Chapters\n(?:(?:\d+:)?\d{1,2}:\d{2} .*\n?)+", lambda _m: block + "\n", meta.get("description", ""))
+    if n != 1:
+        raise ValueError("no Chapters block in the description")
+    out = {k: v for k, v in meta.items() if k != "_note"}
+    out["description"], out["chapters"] = desc.strip(), chapters
+    return out
+
+
 def description_chapters(description: str) -> list[tuple[str, str]]:
     return re.findall(r"^\s*((?:\d+:)?\d{1,2}:\d{2})\s+(.+?)\s*$", description, re.M)
 

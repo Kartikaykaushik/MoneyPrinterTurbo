@@ -1,0 +1,20 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import {Hook, HOOK_SECONDS} from './Hook';
+import {Video, VIDEO_SECONDS} from './Video';
+import {FPS} from './kit';
+import {ThumbA, ThumbB} from './Thumbs';
+import {T003Video, SECONDS as T003_SECONDS} from './T003/Video';
+import {T003ThumbA, T003ThumbB} from './T003/Thumbs';
+
+export const Root: React.FC = () => (
+  <>
+    <Composition id="T002Hook" component={Hook} durationInFrames={Math.round(HOOK_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="T002Full" component={Video} durationInFrames={Math.round(VIDEO_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="T002ThumbA" component={ThumbA} durationInFrames={30} fps={FPS} width={1280} height={720} />
+    <Composition id="T002ThumbB" component={ThumbB} durationInFrames={30} fps={FPS} width={1280} height={720} />
+    <Composition id="T003Full" component={T003Video} durationInFrames={Math.round(T003_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="T003ThumbA" component={T003ThumbA} durationInFrames={30} fps={FPS} width={1280} height={720} />
+    <Composition id="T003ThumbB" component={T003ThumbB} durationInFrames={30} fps={FPS} width={1280} height={720} />
+  </>
+);

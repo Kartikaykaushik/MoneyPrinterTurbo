@@ -62,8 +62,9 @@ under `cleanup` in `config/runner.json`.
 
 - Research (stage 3) and scene design (stage 6) are done by a Claude thread or by hand; the runner says so
   and waits. `commands.research` can point at any command that writes `research.md`.
-- `channel/motion` still reads one video's captions (`src/cues.json`); per-video cue files are a follow-up
-  before the second animated video renders.
+- Each animated video has its own `channel/motion/src/<ID>/cues.json`; the visuals step rewrites it from
+  `captions.srt` before rendering. Metadata written by hand before the voice exists (with `chapters.json`) gets
+  its chapters re-timed from the real captions once, at the metadata step.
 
 ## Tests
 

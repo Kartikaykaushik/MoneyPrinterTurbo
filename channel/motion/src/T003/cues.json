@@ -1,0 +1,842 @@
+[
+{
+"start": 0.1,
+"end": 4.029,
+"text": "Put a pot of water on the biggest flame in your kitchen"
+},
+{
+"start": 4.429,
+"end": 6.5,
+"text": "It boils at about 100 degrees"
+},
+{
+"start": 6.9,
+"end": 8.757,
+"text": "and then it stops climbing"
+},
+{
+"start": 9.157,
+"end": 10.657,
+"text": "Turn the flame higher"
+},
+{
+"start": 11.057,
+"end": 11.657,
+"text": "Nothing"
+},
+{
+"start": 12.057,
+"end": 14.414,
+"text": "Seal a heavy lid on that same pot"
+},
+{
+"start": 14.814,
+"end": 17.1,
+"text": "and the water reaches about 120."
+},
+{
+"start": 18.0,
+"end": 23.714,
+"text": "Those 20 extra degrees are why a pressure cooker can cook in about half the time"
+},
+{
+"start": 24.114,
+"end": 25.043,
+"text": "In this video"
+},
+{
+"start": 25.443,
+"end": 26.443,
+"text": "we open one up"
+},
+{
+"start": 26.843,
+"end": 28.557,
+"text": "why water hits a ceiling"
+},
+{
+"start": 28.957,
+"end": 33.386,
+"text": "how a lid and a rubber ring hold one extra atmosphere of steam"
+},
+{
+"start": 33.786,
+"end": 37.714,
+"text": "what the little weight on top is doing when it whistles"
+},
+{
+"start": 38.114,
+"end": 41.971,
+"text": "and the backups that take over if something goes wrong"
+},
+{
+"start": 42.871,
+"end": 44.871,
+"text": "Here's why there's a ceiling"
+},
+{
+"start": 45.271,
+"end": 49.7,
+"text": "Water molecules are always escaping from the surface as vapour"
+},
+{
+"start": 50.1,
+"end": 53.314,
+"text": "and the air above is always pushing back down"
+},
+{
+"start": 53.714,
+"end": 58.071,
+"text": "Boiling starts when the vapour pushes as hard as the air does"
+},
+{
+"start": 58.471,
+"end": 59.329,
+"text": "From then on"
+},
+{
+"start": 59.729,
+"end": 62.871,
+"text": "extra heat doesn't make the water any hotter"
+},
+{
+"start": 63.271,
+"end": 64.986,
+"text": "It just makes more steam"
+},
+{
+"start": 65.386,
+"end": 65.986,
+"text": "faster"
+},
+{
+"start": 66.886,
+"end": 69.243,
+"text": "So the ceiling depends on the air"
+},
+{
+"start": 69.643,
+"end": 70.243,
+"text": "In Leh"
+},
+{
+"start": 70.643,
+"end": 72.143,
+"text": "about 3,500 metres up"
+},
+{
+"start": 72.543,
+"end": 74.757,
+"text": "there is less air pressing down"
+},
+{
+"start": 75.157,
+"end": 77.657,
+"text": "and water boils at about 88 degrees"
+},
+{
+"start": 78.057,
+"end": 81.629,
+"text": "Everything in the pot cooks at a lower temperature"
+},
+{
+"start": 82.029,
+"end": 83.671,
+"text": "so it cooks more slowly"
+},
+{
+"start": 84.571,
+"end": 86.786,
+"text": "Which flips the question around"
+},
+{
+"start": 87.186,
+"end": 89.686,
+"text": "If less pressure lowers the ceiling"
+},
+{
+"start": 90.086,
+"end": 92.157,
+"text": "more pressure should raise it"
+},
+{
+"start": 92.557,
+"end": 95.557,
+"text": "That's the whole idea of a pressure cooker"
+},
+{
+"start": 95.957,
+"end": 97.814,
+"text": "You don't pump anything in"
+},
+{
+"start": 98.214,
+"end": 101.0,
+"text": "You let the water make its own pressure"
+},
+{
+"start": 101.4,
+"end": 102.4,
+"text": "trap the steam"
+},
+{
+"start": 102.8,
+"end": 105.943,
+"text": "and it builds until the water can get hotter"
+},
+{
+"start": 106.843,
+"end": 108.057,
+"text": "How much pressure"
+},
+{
+"start": 108.457,
+"end": 115.957,
+"text": "India's standard for home pressure cookers is built around 1 kilogram of force on every square centimetre"
+},
+{
+"start": 116.357,
+"end": 118.857,
+"text": "Manufacturers quote the same figure"
+},
+{
+"start": 119.257,
+"end": 121.471,
+"text": "about 15 pounds per square inch"
+},
+{
+"start": 121.871,
+"end": 123.443,
+"text": "and 121 degrees inside"
+},
+{
+"start": 124.343,
+"end": 126.914,
+"text": "That's close to one extra atmosphere"
+},
+{
+"start": 127.314,
+"end": 130.029,
+"text": "on top of the air that's already there"
+},
+{
+"start": 130.429,
+"end": 133.929,
+"text": "So inside a cooker the pressure is roughly double"
+},
+{
+"start": 134.329,
+"end": 137.829,
+"text": "and by our calculation from standard steam tables"
+},
+{
+"start": 138.229,
+"end": 143.943,
+"text": "water boils at about 120 degrees instead of 100. That matches the makers' number"
+},
+{
+"start": 144.843,
+"end": 149.057,
+"text": "One kilogram on a square centimetre doesn't sound like much"
+},
+{
+"start": 149.457,
+"end": 153.171,
+"text": "But add it up across a lid about 20 centimetres wide"
+},
+{
+"start": 153.571,
+"end": 158.286,
+"text": "and the steam is pushing on it with roughly 314 kilograms of force"
+},
+{
+"start": 158.686,
+"end": 161.829,
+"text": "That's about four adults standing on the lid"
+},
+{
+"start": 162.229,
+"end": 163.3,
+"text": "from the inside"
+},
+{
+"start": 163.7,
+"end": 165.2,
+"text": "Our calculation again"
+},
+{
+"start": 166.1,
+"end": 169.6,
+"text": "Holding all that in is the job of the rubber ring"
+},
+{
+"start": 170.0,
+"end": 170.714,
+"text": "the gasket"
+},
+{
+"start": 171.114,
+"end": 173.543,
+"text": "Steam is very good at finding gaps"
+},
+{
+"start": 173.943,
+"end": 180.086,
+"text": "and a worn or damaged ring is one of the first things that stops a cooker from sealing"
+},
+{
+"start": 180.986,
+"end": 186.129,
+"text": "The lid is also built so that it won't come off while the pressure is up"
+},
+{
+"start": 186.529,
+"end": 189.029,
+"text": "India's standard tests exactly that"
+},
+{
+"start": 189.429,
+"end": 199.0,
+"text": "a pull of 12 kilograms of force must not open the lid until the pressure inside has dropped below 0.18 kilograms per square centimetre"
+},
+{
+"start": 199.4,
+"end": 203.257,
+"text": "That's why the lid fights you until the steam has gone"
+},
+{
+"start": 204.157,
+"end": 206.3,
+"text": "Quick pause before the whistle"
+},
+{
+"start": 206.7,
+"end": 207.3,
+"text": "I'm Tik"
+},
+{
+"start": 207.7,
+"end": 211.914,
+"text": "and this channel takes apart the everyday things around you"
+},
+{
+"start": 212.314,
+"end": 213.457,
+"text": "how they're made"
+},
+{
+"start": 213.857,
+"end": 214.786,
+"text": "how they move"
+},
+{
+"start": 215.186,
+"end": 217.329,
+"text": "and why they cost what they do"
+},
+{
+"start": 217.729,
+"end": 223.729,
+"text": "If you've ever wondered why a tub of cinema popcorn costs more than the movie ticket"
+},
+{
+"start": 224.129,
+"end": 226.2,
+"text": "we have a whole video on that"
+},
+{
+"start": 226.6,
+"end": 229.029,
+"text": "And if you'd like the next one too"
+},
+{
+"start": 229.429,
+"end": 230.357,
+"text": "tap subscribe"
+},
+{
+"start": 230.757,
+"end": 231.357,
+"text": "Right"
+},
+{
+"start": 231.757,
+"end": 233.043,
+"text": "back to the cooker"
+},
+{
+"start": 233.943,
+"end": 235.871,
+"text": "Now the part everyone knows"
+},
+{
+"start": 236.271,
+"end": 237.057,
+"text": "the whistle"
+},
+{
+"start": 237.457,
+"end": 240.243,
+"text": "On top of the lid is a narrow vent pipe"
+},
+{
+"start": 240.643,
+"end": 243.643,
+"text": "and sitting on that pipe is a small weight"
+},
+{
+"start": 244.043,
+"end": 244.686,
+"text": "That's it"
+},
+{
+"start": 245.086,
+"end": 245.8,
+"text": "No springs"
+},
+{
+"start": 246.2,
+"end": 247.2,
+"text": "no electronics"
+},
+{
+"start": 248.1,
+"end": 249.886,
+"text": "While the pressure is low"
+},
+{
+"start": 250.286,
+"end": 253.5,
+"text": "the weight just sits there and seals the hole"
+},
+{
+"start": 253.9,
+"end": 255.471,
+"text": "As the pressure builds"
+},
+{
+"start": 255.871,
+"end": 259.014,
+"text": "the steam pushes up on the weight from below"
+},
+{
+"start": 259.414,
+"end": 262.7,
+"text": "The moment that push is bigger than the weight"
+},
+{
+"start": 263.1,
+"end": 263.7,
+"text": "it lifts"
+},
+{
+"start": 264.1,
+"end": 265.671,
+"text": "a jet of steam escapes"
+},
+{
+"start": 266.071,
+"end": 268.0,
+"text": "the pressure drops a little"
+},
+{
+"start": 268.4,
+"end": 270.543,
+"text": "and the weight falls back down"
+},
+{
+"start": 270.943,
+"end": 273.586,
+"text": "That rattle and shriek is the whistle"
+},
+{
+"start": 274.486,
+"end": 276.486,
+"text": "And because the hole is tiny"
+},
+{
+"start": 276.886,
+"end": 279.386,
+"text": "the weight doesn't need to be heavy"
+},
+{
+"start": 279.786,
+"end": 282.0,
+"text": "For a hole 3 millimetres across"
+},
+{
+"start": 282.4,
+"end": 288.971,
+"text": "about 70 grams is enough to hold back the same pressure that pushes 314 kilograms on the lid"
+},
+{
+"start": 289.371,
+"end": 290.3,
+"text": "Same pressure"
+},
+{
+"start": 290.7,
+"end": 292.129,
+"text": "very different areas"
+},
+{
+"start": 292.529,
+"end": 295.529,
+"text": "That's our calculation for an example hole"
+},
+{
+"start": 295.929,
+"end": 297.143,
+"text": "not any one brand"
+},
+{
+"start": 298.043,
+"end": 300.043,
+"text": "So the whistle isn't a timer"
+},
+{
+"start": 300.443,
+"end": 302.014,
+"text": "It's a pressure relief"
+},
+{
+"start": 302.414,
+"end": 304.343,
+"text": "the cooker saying \"I'm full"
+},
+{
+"start": 304.743,
+"end": 312.029,
+"text": "The maker of one of India's best-known cookers says that counting whistles may give you the wrong time"
+},
+{
+"start": 312.429,
+"end": 313.571,
+"text": "Its instructions"
+},
+{
+"start": 313.971,
+"end": 317.543,
+"text": "start timing when the cooker reaches full pressure"
+},
+{
+"start": 317.943,
+"end": 319.586,
+"text": "then turn the heat down"
+},
+{
+"start": 319.986,
+"end": 322.914,
+"text": "If it whistles more than 4 times a minute"
+},
+{
+"start": 323.314,
+"end": 324.814,
+"text": "the flame is too high"
+},
+{
+"start": 325.714,
+"end": 328.357,
+"text": "So why do 20 degrees matter this much"
+},
+{
+"start": 328.757,
+"end": 330.757,
+"text": "Because cooking is chemistry"
+},
+{
+"start": 331.157,
+"end": 332.943,
+"text": "When dal or rajma softens"
+},
+{
+"start": 333.343,
+"end": 336.129,
+"text": "that's a chemical change driven by heat"
+},
+{
+"start": 336.529,
+"end": 341.671,
+"text": "and food scientists model it the same way chemists model other reactions"
+},
+{
+"start": 342.071,
+"end": 343.429,
+"text": "hotter means faster"
+},
+{
+"start": 344.329,
+"end": 349.186,
+"text": "A rough rule of thumb in chemistry says that every 10 degrees hotter"
+},
+{
+"start": 349.586,
+"end": 352.086,
+"text": "a reaction runs about twice as fast"
+},
+{
+"start": 352.486,
+"end": 354.129,
+"text": "It's only a rough guide"
+},
+{
+"start": 354.529,
+"end": 357.243,
+"text": "and it doesn't hold for every reaction"
+},
+{
+"start": 358.143,
+"end": 360.786,
+"text": "From 100 to 120 is two of those steps"
+},
+{
+"start": 361.186,
+"end": 362.257,
+"text": "So in principle"
+},
+{
+"start": 362.657,
+"end": 366.657,
+"text": "some of that softening could run up to four times faster"
+},
+{
+"start": 367.057,
+"end": 370.271,
+"text": "That's our calculation from the rule of thumb"
+},
+{
+"start": 371.171,
+"end": 374.814,
+"text": "In a real kitchen you don't get the full four times"
+},
+{
+"start": 375.214,
+"end": 378.0,
+"text": "because the cooker still has to heat up"
+},
+{
+"start": 378.4,
+"end": 380.829,
+"text": "build pressure and cool down again"
+},
+{
+"start": 381.229,
+"end": 382.943,
+"text": "In the maker's own tests"
+},
+{
+"start": 383.343,
+"end": 387.129,
+"text": "pressure cooking took 53 percent less time on average"
+},
+{
+"start": 387.529,
+"end": 388.386,
+"text": "Roughly half"
+},
+{
+"start": 389.286,
+"end": 389.886,
+"text": "Now"
+},
+{
+"start": 390.286,
+"end": 392.714,
+"text": "what if the vent pipe gets blocked"
+},
+{
+"start": 393.114,
+"end": 394.971,
+"text": "Then the weight can't lift"
+},
+{
+"start": 395.371,
+"end": 397.443,
+"text": "and the pressure keeps rising"
+},
+{
+"start": 397.843,
+"end": 402.557,
+"text": "People have worried about this from the very first pressure cooker"
+},
+{
+"start": 403.457,
+"end": 411.1,
+"text": "When Denis Papin built his steam digester in 1679, a sealed pot that trapped steam to cook at high pressure"
+},
+{
+"start": 411.5,
+"end": 415.286,
+"text": "he fitted it with a safety valve of his own invention"
+},
+{
+"start": 416.186,
+"end": 419.043,
+"text": "A modern cooker has more than one backup"
+},
+{
+"start": 419.443,
+"end": 423.014,
+"text": "Many have a safety plug made of a metal that melts"
+},
+{
+"start": 423.414,
+"end": 430.7,
+"text": "India's standard says it has to give way before the pressure reaches 3 kilograms per square centimetre"
+},
+{
+"start": 431.1,
+"end": 433.1,
+"text": "three times the normal level"
+},
+{
+"start": 433.5,
+"end": 436.929,
+"text": "and the steam escapes through the hole it leaves"
+},
+{
+"start": 437.829,
+"end": 440.043,
+"text": "Some cookers add one more layer"
+},
+{
+"start": 440.443,
+"end": 442.657,
+"text": "If the pressure climbs too high"
+},
+{
+"start": 443.057,
+"end": 447.7,
+"text": "part of the rubber gasket is pushed out through a slot in the lid"
+},
+{
+"start": 448.1,
+"end": 450.6,
+"text": "and the steam escapes there instead"
+},
+{
+"start": 451.5,
+"end": 456.571,
+"text": "And the body itself is tested far beyond anything it should see at home"
+},
+{
+"start": 456.971,
+"end": 458.543,
+"text": "Under India's standard"
+},
+{
+"start": 458.943,
+"end": 464.514,
+"text": "a cooker has to survive a bursting test at 6 times its normal cooking pressure"
+},
+{
+"start": 465.414,
+"end": 470.129,
+"text": "Those tests only help if a cooker is actually made to the standard"
+},
+{
+"start": 470.529,
+"end": 478.957,
+"text": "Since August 2020, domestic pressure cookers sold in India have had to meet the Indian Standard and carry the BIS mark"
+},
+{
+"start": 479.357,
+"end": 480.214,
+"text": "the ISI mark"
+},
+{
+"start": 481.114,
+"end": 491.543,
+"text": "In 2022, India's consumer protection authority ordered Amazon to tell the buyers of 2,265 pressure cookers that didn't meet the mandatory standard"
+},
+{
+"start": 491.943,
+"end": 492.729,
+"text": "recall them"
+},
+{
+"start": 493.129,
+"end": 494.343,
+"text": "refund the buyers"
+},
+{
+"start": 494.743,
+"end": 497.171,
+"text": "and pay a penalty of 1 lakh rupees"
+},
+{
+"start": 497.571,
+"end": 500.143,
+"text": "Amazon challenged the order in court"
+},
+{
+"start": 501.043,
+"end": 502.971,
+"text": "So that's the whole machine"
+},
+{
+"start": 503.371,
+"end": 503.971,
+"text": "A pot"
+},
+{
+"start": 504.371,
+"end": 505.3,
+"text": "a rubber ring"
+},
+{
+"start": 505.7,
+"end": 507.7,
+"text": "and a small weight on a hole"
+},
+{
+"start": 508.1,
+"end": 511.1,
+"text": "holding back one extra atmosphere of steam"
+},
+{
+"start": 511.5,
+"end": 518.786,
+"text": "That pushes water from 100 degrees to about 120, and that's enough to cut cooking time roughly in half"
+},
+{
+"start": 519.186,
+"end": 523.543,
+"text": "The whistle is just the weight letting off what it can't hold"
+},
+{
+"start": 524.443,
+"end": 528.086,
+"text": "If you like knowing how ordinary things really work"
+},
+{
+"start": 528.486,
+"end": 530.843,
+"text": "that's what this channel is about"
+},
+{
+"start": 531.243,
+"end": 531.886,
+"text": "Next time"
+},
+{
+"start": 532.286,
+"end": 536.0,
+"text": "the long trip an Indian mango takes to reach America"
+},
+{
+"start": 536.4,
+"end": 539.043,
+"text": "and why it gets irradiated on the way"
+},
+{
+"start": 539.443,
+"end": 540.086,
+"text": "Subscribe"
+},
+{
+"start": 540.486,
+"end": 542.129,
+"text": "and we'll see you there"
+}
+]

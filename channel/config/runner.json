@@ -32,6 +32,7 @@
     ],
     "visuals": [
       "cp {video_dir}/voice.mp3 {motion_dir}/public/voice.mp3",
+      "if [ -d {motion_dir}/src/{id} ]; then cd {repo} && uv run python {motion_dir}/scripts/cues.py from-srt {video_dir}/captions.srt {motion_dir}/src/{id}/cues.json; fi",
       "cd {motion_dir} && npx remotion render src/index.ts {id}Full {video_dir}/final.mp4 --props='{{\"theme\":\"{theme}\"}}'"
     ],
     "thumbnails": [
