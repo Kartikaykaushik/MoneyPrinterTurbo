@@ -1,0 +1,89 @@
+{
+  "_note": "Settings for channel/run.py. Paths are relative to the repo root. Secrets go in channel/config/.env, never here.",
+
+  "exclude_ids": ["T002"],
+  "_exclude_ids_note": "T002 (video 1, popcorn) is finished and uploaded by hand from its upload_sheet.md.",
+  "done_statuses": ["scheduled", "uploaded", "published", "done", "rejected", "skip", "parked"],
+
+  "schedule": {
+    "days": ["Tue", "Fri"],
+    "time": "19:30",
+    "min_lead_days": 4,
+    "min_upload_lead_hours": 26
+  },
+
+  "retries": {"attempts": 3, "backoff_seconds": 20},
+
+  "llm": {
+    "_note": "OpenAI-compatible calls through OmniRoute. The model is the combo name.",
+    "base_url_env": "OMNIROUTE_BASE_URL",
+    "quality_key_env": "OMNIROUTE_API_KEY_QUALITY",
+    "quality_model_env": "LLM_COMBO_QUALITY",
+    "draft_script": true,
+    "draft_metadata": true,
+    "timeout_seconds": 600
+  },
+
+  "commands": {
+    "_note": "Shell command templates. {repo} {video_dir} {id} {slug} {mpt_task_id} {narration_file} {voice} {motion_dir} are filled in. An empty list means the stage waits for a person or a Claude thread to produce its output.",
+    "research": [],
+    "voice": [
+      "cd {repo} && MPT_HOME=channel/.mpt uv run python cli.py --task-id {mpt_task_id} --video-script \"$(cat {narration_file})\" --video-language en-US --voice-name {voice} --bgm-type none --stop-at subtitle"
+    ],
+    "visuals": [
+      "cp {video_dir}/voice.mp3 {motion_dir}/public/voice.mp3",
+      "cd {motion_dir} && npx remotion render src/index.ts {id}Full {video_dir}/final.mp4 --props='{{\"theme\":\"{theme}\"}}'"
+    ],
+    "thumbnails": [
+      "cd {motion_dir} && npx remotion still src/index.ts {id}ThumbA {video_dir}/thumb_a.png --props='{{\"theme\":\"{theme}\"}}'",
+      "cd {motion_dir} && npx remotion still src/index.ts {id}ThumbB {video_dir}/thumb_b.png --props='{{\"theme\":\"{theme}\"}}'"
+    ]
+  },
+
+  "voice": "en-US-AndrewMultilingualNeural-Male",
+  "mpt_home": "channel/.mpt",
+  "motion_dir": "channel/motion",
+  "theme": "sunny",
+
+  "visuals_engine": "motion",
+  "_visuals_engine_note": "motion = Remotion compositions {id}Full / {id}ThumbA / {id}ThumbB in channel/motion (house style since 2026-12-04). Scene design for each new video is creative work: the stage waits until the composition exists.",
+  "motion_license_note": "# Asset licences\n\n- Animation, charts, cards and the mascot Tik: original, made for this channel (channel/motion).\n- Font: Inter by Rasmus Andersson, SIL Open Font License 1.1.\n- Sound effects: CC0 (channel/motion/public/sfx).\n- Music: none.\n- Narration: synthetic voice (Edge TTS), imitates no real person.\n- No stock footage, photos, logos or third-party clips.\n",
+
+  "disclosure": {
+    "_note": "YouTube asks for the altered/synthetic flag only for realistic content (real person saying/doing something they didn't, altered real events/places, realistic scenes that didn't happen, AI music as the focus). Non-realistic animation and a synthetic narrator that imitates no one don't need it.",
+    "default_contains_synthetic_media": false,
+    "default_note": "Synthetic narration voice that imitates no real person; animation is clearly non-realistic, so YouTube's altered-content disclosure is not required."
+  },
+
+  "yaa": {
+    "_note": "youtube-automation-agent on this machine. Its IMPORT_ROOT must contain channel/videos, and its UPLOAD_LOG_PATH should be channel/logs/uploads.csv.",
+    "base_url_env": "YAA_BASE_URL",
+    "default_base_url": "http://127.0.0.1:3456",
+    "api_key_env": "YAA_API_KEY",
+    "approve_after_import": true
+  },
+
+  "cleanup": {
+    "_note": "After a video is scheduled, these paths in its folder go to the bin (~/.Trash on the Mac, else channel/.bin), plus earlier .mp4 cuts, unreferenced *_rN revisions, MPT's task copy and motion/public/voice.mp3. Everything in keep stays. Moves are listed in channel/logs/bin_manifest.csv.",
+    "keep": ["topic.json", "research.md", "script.md", "script.approved", "voice.mp3", "captions.srt", "final.mp4",
+             "thumb_a.png", "thumb_b.png", "metadata.json", "metadata.approved", "chapters.json", "assets_licenses.md",
+             "policy_report.md"],
+    "bin": ["upload", "narration.txt", "runner_commands.log", "review", "sample", "*.tmp", ".DS_Store"]
+  },
+
+  "policy": {
+    "_note": "Word lists for the policy gate (channel/runner/policy.py). Edit freely; see channel/runner/POLICY.md.",
+    "acronyms": ["GST", "INOX", "BLDC", "ISRO", "NASA", "FSSAI", "RBI", "UPI", "USA", "LED", "LPG", "CNG", "IPL"],
+    "strong_profanity": ["fuck", "fucking", "motherfucker", "cunt"],
+    "moderate_profanity": ["shit", "bitch", "bastard", "asshole", "dick", "piss"],
+    "ad_sensitive_terms": ["suicide", "self-harm", "murder", "massacre", "terrorist", "terrorism", "bomb", "gore",
+                           "rape", "porn", "cocaine", "heroin", "meth", "gun", "rifle", "firearm", "ammunition",
+                           "war crime", "genocide", "shooting", "nazi"],
+    "advice_terms": ["you should invest", "buy this stock", "guaranteed returns", "financial advice", "investment advice",
+                     "dosage", "you should take", "cure", "diagnose", "legal advice", "stop taking"],
+    "realistic_ai_terms": ["ai-generated video", "ai video clip", "ai footage", "seedance", "wavespeed", "muapi", "sora",
+                           "veo", "kling", "runway", "photorealistic", "realistic ai", "ai-generated photo"],
+    "blocked_tag_terms": ["economics explained", "wendover", "half as interesting", "johnny harris", "vox",
+                          "cleo abram", "polymatter", "dhruv rathee", "think school", "mrbeast", "kurzgesagt"]
+  }
+}
