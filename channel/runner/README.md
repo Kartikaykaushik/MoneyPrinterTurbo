@@ -46,7 +46,7 @@ summary, `logs/bin_manifest.csv` every file moved to the bin. One runner at a ti
 
 **Cleanup.** After a video is scheduled, the upload staging folder, `narration.txt`, command logs, `review/`,
 `sample/`, earlier `.mp4` cuts, unreferenced `*_rN` revisions, MPT's task copy and `motion/public/voice.mp3`
-go to `~/.Trash` (else `channel/.bin`). Deliverables, sources, approvals and licence notes stay. Edit the lists
+go to `~/.Trash` (else `channel/.bin`; or `cleanup.bin_dir` if set). Deliverables, sources, approvals and licence notes stay. Edit the lists
 under `cleanup` in `config/runner.json`.
 
 ## Setup on the Mac

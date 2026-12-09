@@ -390,7 +390,14 @@ def upload(ctx: Ctx, v: Video) -> str:
 # ------------------------------------------------------------ cleanup (after 8)
 
 def _bin_dir(ctx: Ctx) -> Path:
-    """The Mac's bin (~/.Trash) when there is one, else channel/.bin. Either way nothing is deleted outright."""
+    """Where superseded files go; nothing is deleted outright. `cleanup.bin_dir` in runner.json (relative to the repo
+    root) wins when set.
+    Without it: the Mac's ~/.Trash when writable, else channel/.bin."""
+    cfg_dir = ctx.cfg.get("cleanup", {}).get("bin_dir")
+    if cfg_dir:
+        d = (REPO / cfg_dir).resolve()
+        d.mkdir(parents=True, exist_ok=True)
+        return d
     trash = Path.home() / ".Trash"
     return trash if trash.is_dir() and os.access(trash, os.W_OK) else CHANNEL / ".bin"
 

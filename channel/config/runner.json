@@ -65,7 +65,8 @@
   },
 
   "cleanup": {
-    "_note": "After a video is scheduled, these paths in its folder go to the bin (~/.Trash on the Mac, else channel/.bin), plus earlier .mp4 cuts, unreferenced *_rN revisions, MPT's task copy and motion/public/voice.mp3. Everything in keep stays. Moves are listed in channel/logs/bin_manifest.csv.",
+    "_note": "After a video is scheduled, these paths in its folder go to the bin (~/.Trash on the Mac, else channel/.bin; or bin_dir if set), plus earlier .mp4 cuts, unreferenced *_rN revisions, MPT's task copy and motion/public/voice.mp3. Everything in keep stays. Moves are listed in channel/logs/bin_manifest.csv.",
+    "_bin_dir_note": "Optional bin_dir (relative to the repo root) overrides the bin. Unset: the Mac's ~/.Trash (kk confirmed it is fine, 2026-12-09), else channel/.bin.",
     "keep": ["topic.json", "research.md", "script.md", "script.approved", "voice.mp3", "captions.srt", "final.mp4",
              "thumb_a.png", "thumb_b.png", "metadata.json", "metadata.approved", "chapters.json", "assets_licenses.md",
              "policy_report.md"],
