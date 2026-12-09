@@ -158,7 +158,9 @@ class RunnerE2E(unittest.TestCase):
         cfg["retries"] = {"attempts": 2, "backoff_seconds": 0}
         py = sys.executable
         cfg["commands"]["voice"] = [f"{py} {{repo}}/fake_voice.py {{repo}}/channel/.mpt/storage/tasks/{{mpt_task_id}} {{narration_file}}"]
-        cfg["commands"]["visuals"] = ["printf 'fakevideo' > {video_dir}/final.mp4"]
+        cfg["commands"]["visuals"] = ["printf 'fakevideo' > {video_dir}/final.mp4",
+                                      'printf "%s" "$TMPDIR" > {repo}/tmpdir_seen.txt']
+        cfg["bin_dir"], cfg["cache_dir"] = "_bin", "_cache"  # inside the temp tree
         cfg["commands"]["thumbnails"] = ["cp {repo}/thumb_a.png {repo}/thumb_b.png {video_dir}/"]
         (ch / "config" / "runner.json").write_text(json.dumps(cfg))
         self.srv = HTTPServer(("127.0.0.1", 0), Fake)
@@ -231,6 +233,8 @@ class RunnerE2E(unittest.TestCase):
         self.assertFalse((v / "narration.txt").exists())
         self.assertTrue((v / "final.mp4").exists() and (v / "research.md").exists())
         self.assertTrue((self.ch / "logs" / "bin_manifest.csv").exists())
+        self.assertTrue(any((self.tmp / "_bin").iterdir()))  # no ~/.Trash in the test HOME → project bin
+        self.assertEqual((self.tmp / "tmpdir_seen.txt").read_text(), str((self.tmp / "_cache" / "tmp").resolve()))
         self.assertIn("nothing to do", self.run_cli())
 
     def test_policy_gate_blocks(self):

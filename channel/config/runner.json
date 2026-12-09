@@ -43,6 +43,9 @@
 
   "voice": "en-US-AndrewMultilingualNeural-Male",
   "mpt_home": "channel/.mpt",
+  "bin_dir": "../_bin",
+  "cache_dir": "../_cache",
+  "_folders_note": "Relative to the repo root, so on the Mac: YT Automation/_bin (used only when there is no ~/.Trash) and YT Automation/_cache. Both must stay inside the project folder (kk: Claude may only use /Users/kartikaykaushik/Claude, plus the Trash). Commands get TMPDIR, npm/uv/pip caches and XDG_CACHE_HOME pointed at cache_dir.",
   "motion_dir": "channel/motion",
   "theme": "sunny",
 
@@ -65,7 +68,7 @@
   },
 
   "cleanup": {
-    "_note": "After a video is scheduled, these paths in its folder go to the bin (~/.Trash on the Mac, else channel/.bin), plus earlier .mp4 cuts, unreferenced *_rN revisions, MPT's task copy and motion/public/voice.mp3. Everything in keep stays. Moves are listed in channel/logs/bin_manifest.csv.",
+    "_note": "After a video is scheduled, these paths in its folder go to the Mac's Trash (else bin_dir), plus earlier .mp4 cuts, unreferenced *_rN revisions, MPT's task copy and motion/public/voice.mp3. Everything in keep stays. Moves are listed in channel/logs/bin_manifest.csv.",
     "keep": ["topic.json", "research.md", "script.md", "script.approved", "voice.mp3", "captions.srt", "final.mp4",
              "thumb_a.png", "thumb_b.png", "metadata.json", "metadata.approved", "chapters.json", "assets_licenses.md",
              "policy_report.md"],
