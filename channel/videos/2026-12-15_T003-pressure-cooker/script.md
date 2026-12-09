@@ -1,7 +1,8 @@
 # Script: Inside a pressure cooker, the physics of the whistle
 
 - Topic T003 · Format **Made** · Target length ~7.5 min (≈1,100 words at ~150 wpm, plus pauses on diagrams)
-- Status: **draft, waiting for kk's approval** (Stage 4 checkpoint) · Written 2026-12-09 from `research.md`
+- Status: **draft, waiting for kk's approval** (Stage 4 checkpoint) · Written 2026-12-09 from `research.md`;
+  revised 2026-12-09 for kk's standing rule: intro of what's ahead, plus a Tik break between 25% and 50%
 - Voice: Edge TTS `en-US-AndrewMultilingualNeural`. VO is written the way it should be **spoken**; symbols
   (°C, kgf/cm², ₹) appear only on screen.
 - `[C#]` = claim ID in research.md. Derived numbers are labelled "our calculation" on screen and in the VO.
@@ -13,19 +14,24 @@
 
 ---
 
-## 0. Cold open: the ceiling (0:00–0:20)
+## 0. Cold open (0:00–0:15)
 
 **VO:**
 Put a pot of water on the biggest flame in your kitchen. It boils at about 100 degrees, and then it stops climbing. Turn the flame higher. Nothing. Seal a heavy lid on that same pot, and the water reaches about 120. [C1, C2, C5]
 
-Those 20 extra degrees are why a pressure cooker can cook in about half the time. And every part of it, the rubber ring, the little weight on top, even the whistle, exists to hold those degrees in, safely. [C5, C7]
-
 - **ANIM:** open pot on a flame, a big thermometer beside it. Flame grows, the mercury stops dead at "100 °C" and
   bumps against a ceiling line. Lid slams on (soft thud), mercury rises to "≈120 °C".
 - **ON-SCREEN:** "Open pot: 100 °C · Sealed: ≈120 °C". Footnote: "Sea level · steam tables; Hawkins: 121 °C at 15 psi"
-- **ANIM:** cooker cut-away labels flick on: gasket · weight · whistle. Tik pops in, holding the magnifier to the lid.
 
-## 1. Why water hits a ceiling (0:20–1:20)
+## 1. Intro: what's ahead (0:15–0:30)
+
+**VO:**
+Those 20 extra degrees are why a pressure cooker can cook in about half the time. In this video, we open one up: why water hits a ceiling, how a lid and a rubber ring hold one extra atmosphere of steam, what the little weight on top is doing when it whistles, and the backups that take over if something goes wrong. [C5, C7]
+
+- **ANIM:** "What's ahead" menu next to the cooker cut-away; four chips tick on as they're named: the ceiling ·
+  one extra atmosphere · the whistle · the backups. Tik pops in, holding the magnifier to the lid.
+
+## 2. Why water hits a ceiling (0:30–1:30)
 
 **VO:**
 Here's why there's a ceiling. Water molecules are always escaping from the surface as vapour, and the air above is always pushing back down. Boiling starts when the vapour pushes as hard as the air does. From then on, extra heat doesn't make the water any hotter. It just makes more steam, faster. [C1]
@@ -40,7 +46,7 @@ Which flips the question around. If less pressure lowers the ceiling, more press
   "Boiling point vs altitude: Engineering ToolBox · Leh elevation: Britannica"
 - **ANIM:** a lid closes over the pot, the dots bounce off it and pile up; a pressure dial needle climbs.
 
-## 2. One extra atmosphere (1:20–2:30)
+## 3. One extra atmosphere (1:30–2:40)
 
 **VO:**
 How much pressure? India's standard for home pressure cookers is built around 1 kilogram of force on every square centimetre. Manufacturers quote the same figure: about 15 pounds per square inch, and 121 degrees inside. [C13, C5, C6]
@@ -56,7 +62,7 @@ One kilogram on a square centimetre doesn't sound like much. But add it up acros
   then four simple figures (outlines, no faces) appear standing on an upside-down lid. Footnote: "Our calculation:
   20 cm lid ≈ 314 cm² × 1 kgf/cm²"
 
-## 3. The ring that holds it (2:30–3:10)
+## 4. The ring that holds it (2:40–3:20)
 
 **VO:**
 Holding all that in is the job of the rubber ring, the gasket. Steam is very good at finding gaps, and a worn or damaged ring is one of the first things that stops a cooker from sealing. [C14]
@@ -68,7 +74,17 @@ The lid is also built so that it won't come off while the pressure is up. India'
 - **ANIM:** a hand-shaped arrow tugs on the lid handle labelled "12 kgf"; a dial shows pressure falling; the lid
   only lifts once the needle passes "0.18". Footnote: "IS 2347:2006, lid-opening test"
 
-## 4. A weight on a hole (3:10–4:40)
+## 5. Tik's break (3:20–3:45)
+
+**VO:**
+Quick pause before the whistle. I'm Tik, and this channel takes apart the everyday things around you: how they're made, how they move, and why they cost what they do. If you've ever wondered why a tub of cinema popcorn costs more than the movie ticket, we have a whole video on that. And if you'd like the next one too, tap subscribe. Right, back to the cooker.
+
+- **ANIM:** Tik takes centre stage, big. Channel card "Everyday things, explained · Made · Moved · Priced";
+  a video card for "Why cinema popcorn costs more than your ticket" (tub + ticket art from video 1);
+  a subscribe button that Tik presses (soft pop). No music.
+- **YouTube card** at this point linking video 1 (set in Studio, see upload sheet).
+
+## 6. A weight on a hole (3:45–5:15)
 
 **VO:**
 Now the part everyone knows: the whistle. On top of the lid is a narrow vent pipe, and sitting on that pipe is a small weight. That's it. No springs, no electronics. [C6]
@@ -86,7 +102,7 @@ So the whistle isn't a timer. It's a pressure relief, the cooker saying "I'm ful
 - **ON-SCREEN:** "Whistle = pressure relief, not a timer". Stopwatch starts at "full pressure"; a counter of
   whistles per minute turns red above 4. Footnote: "Hawkins FAQ 5 and 15"
 
-## 5. Twenty degrees, half the time (4:40–5:50)
+## 7. Twenty degrees, half the time (5:15–6:25)
 
 **VO:**
 So why do 20 degrees matter this much? Because cooking is chemistry. When dal or rajma softens, that's a chemical change driven by heat, and food scientists model it the same way chemists model other reactions: hotter means faster. [C12]
@@ -102,7 +118,7 @@ In a real kitchen you don't get the full four times, because the cooker still ha
   Footnote: "Chemguide: 'a rough and ready guide'"
 - **ANIM:** bar: open pot 100% vs cooker 47% of the time. Footnote: "Hawkins company tests, FAQ 32"
 
-## 6. When the weight can't do its job (5:50–7:10)
+## 8. When the weight can't do its job (6:25–7:45)
 
 **VO:**
 Now, what if the vent pipe gets blocked? Then the weight can't lift, and the pressure keeps rising. People have worried about this from the very first pressure cooker. [C14]
@@ -122,7 +138,7 @@ And the body itself is tested far beyond anything it should see at home. Under I
 - **ANIM:** a pressure gauge with marks 1× normal, 2× proof test, 6× bursting test. Footnote: "IS 2347:2006"
 - No accident images, no injury talk.
 
-## 7. The mark on the box (7:10–7:50)
+## 9. The mark on the box (7:45–8:25)
 
 **VO:**
 Those tests only help if a cooker is actually made to the standard. Since August 2020, domestic pressure cookers sold in India have had to meet the Indian Standard and carry the BIS mark, the ISI mark. [C16]
@@ -134,7 +150,7 @@ In 2022, India's consumer protection authority ordered Amazon to tell the buyers
 - **ON-SCREEN:** "CCPA order, 4 Aug 2022: 2,265 cookers · recall + refund · ₹1,00,000 penalty". Footnote: "PIB"
 - No platform logos.
 
-## 8. The whole machine (7:50–8:20)
+## 10. The whole machine (8:25–8:55)
 
 **VO:**
 So that's the whole machine. A pot, a rubber ring, and a small weight on a hole, holding back one extra atmosphere of steam. That pushes water from 100 degrees to about 120, and that's enough to cut cooking time roughly in half. The whistle is just the weight letting off what it can't hold.
@@ -158,6 +174,8 @@ If you like knowing how ordinary things really work, that's what this channel is
   `containsSyntheticMedia: false`.
 - **Shorts cuts (3):** (a) "Why water can't get hotter than 100 °C" (sections 0–1); (b) "The whistle is not a
   timer" (section 4); (c) "Three backups in your pressure cooker" (section 6).
+- **Tik's break** (kk's rule, every video from T003): ~37% of the way in, before the whistle section, where the
+  story naturally pauses. Same narrator voice speaking as Tik.
 - **Chapters** (rebuilt from captions after render): Intro · Why water hits a ceiling · One extra atmosphere ·
   The ring that holds it · A weight on a hole · Twenty degrees, half the time · When the weight can't do its job ·
   The mark on the box · Recap

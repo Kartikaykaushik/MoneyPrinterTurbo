@@ -13,7 +13,8 @@ Before you start: listen to `final.mp4` once for mispronunciations (Leh, rajma, 
      person, place or event).
    - Tags: paste the `tags` list, comma-separated.
    - Language: English · Caption certification: None · Category: Education.
-7. **Video elements:** end screen with a Subscribe element over the last 12 s (the "Next" card).
+7. **Video elements:** end screen with a Subscribe element over the last 12 s (the "Next" card), and a **card**
+   linking video 1 (popcorn) where Tik says "we have a whole video on that" (about 3:35).
 8. **Subtitles:** Add language English → Subtitles: **Add → Upload file → With timing** → `captions.srt`.
 9. **Visibility:** choose **Schedule** → Tue 15 Dec 2026, 7:30 PM, time zone India (IST). It stays private until then,
    so you can still pull it.

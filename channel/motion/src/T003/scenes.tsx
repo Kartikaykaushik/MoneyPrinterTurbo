@@ -3,7 +3,7 @@
 // Figures follow script.md / research.md; "our calculation" marks derived numbers.
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
-import {C, Footnote, useEase, useSpringAt} from '../kit';
+import {C, Footnote, Tub, useEase, useSpringAt} from '../kit';
 import {at} from './timing';
 import {At, Big, Chip, Clock, Cutaway, Digester, Figure, Flame, Gauge, Lentil, Mango, Pot, Shield, Thermo, WATER} from './art';
 import type {Fx, Scene, TikMove} from '../episode';
@@ -46,17 +46,30 @@ const Ceiling: React.FC = () => {
 
 const Parts: React.FC = () => {
   const k = useA('Those 20 extra degrees');
-  const g = useA('the rubber ring'), w = useA('the little weight on top'), wh = useA('even the whistle');
   const half = useA('cook in about half the time', 0.3);
+  const menu = useA('In this video');
+  const items = [
+    {k: useA('why water hits a ceiling'), t: 'the 100° ceiling', hi: null},
+    {k: useA('how a lid and a rubber ring'), t: 'one extra atmosphere', hi: 'gasket'},
+    {k: useA('what the little weight on top'), t: 'the whistle', hi: 'weight'},
+    {k: useA('and the backups that take over'), t: 'the backups', hi: 'plug'},
+  ] as const;
+  const cur = [...items].reverse().find((x) => x.k > 0.5);
   const t = useT();
-  const lift = wh > 0.5 ? Math.max(0, Math.sin(t * 9)) * 18 : 0;
+  const lift = cur?.hi === 'weight' ? Math.max(0, Math.sin(t * 9)) * 18 : 0;
   return (
     <>
-      <At x={620} y={560} k={k}><Cutaway w={620} hi={wh > 0.5 ? 'weight' : w > 0.5 ? 'weight' : g > 0.5 ? 'gasket' : null} lift={lift} jet={wh} /></At>
-      <At x={1280} y={300} k={half}><Chip bg={C.cost} fg="#fff" size={64}>+20 °C ≈ ½ the time</Chip></At>
-      <At x={1180} y={470} k={g}><Chip>gasket (rubber ring)</Chip></At>
-      <At x={1180} y={580} k={w}><Chip>weight</Chip></At>
-      <At x={1180} y={690} k={wh}><Chip bg={C.snack}>whistle</Chip></At>
+      <At x={560} y={580} k={k}><Cutaway w={620} hi={cur?.hi ?? null} lift={lift} jet={cur?.hi === 'weight' ? 1 : 0} /></At>
+      <At x={560} y={170} k={half}><Chip bg={C.cost} fg="#fff" size={60}>+20 °C ≈ ½ the time</Chip></At>
+      <Big size={56} color={C.muted} style={{position: 'absolute', left: 1060, top: 220, opacity: menu}}>WHAT'S AHEAD</Big>
+      {items.map((x, i) => (
+        <div key={i} style={{position: 'absolute', left: 1060, top: 320 + i * 130, display: 'flex', alignItems: 'center', gap: 24,
+          opacity: Math.min(1, x.k * 1.4), transform: `translateX(${(1 - x.k) * 120}px)`}}>
+          <div style={{width: 70, height: 70, borderRadius: 35, background: [C.ticket, C.cost, C.snack, C.green][i], color: '#fff',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Inter', fontWeight: 800, fontSize: 40}}>{i + 1}</div>
+          <Big size={56}>{x.t}</Big>
+        </div>
+      ))}
       <Footnote at={at('Those 20 extra degrees')}>Hawkins: cooking times cut "by as much as half"</Footnote>
     </>
   );
@@ -268,6 +281,40 @@ const LidLock: React.FC = () => {
       </div>
       <At x={1380} y={860} k={open}><Chip bg={C.green} fg="#fff">opens only below 0.18</Chip></At>
       <Footnote at={at('India\'s standard tests exactly that')}>IS 2347:2006, lid-opening test</Footnote>
+    </>
+  );
+};
+
+// ------------------------------------------------------------------ Tik's break (kk's rule: every video, 25–50%)
+
+const TikBreak: React.FC = () => {
+  const k = useA('Quick pause before the whistle');
+  const made = useA("how they're made"), moved = useA('how they move'), priced = useA('and why they cost');
+  const card = useA("If you've ever wondered");
+  const sub = useA('tap subscribe'), press = useE('tap subscribe', 0.25, 0.9);
+  return (
+    <>
+      <div style={{position: 'absolute', left: 900, top: 120, width: 900, opacity: k, transform: `translateY(${(1 - k) * 40}px)`}}>
+        <Big size={40} color={C.muted}>THIS CHANNEL</Big>
+        <Big size={78}>Everyday things, explained</Big>
+        <div style={{display: 'flex', gap: 20, marginTop: 20}}>
+          {[{k: made, t: 'Made', c: C.ticket}, {k: moved, t: 'Moved', c: C.green}, {k: priced, t: 'Priced', c: C.snack}].map((x) => (
+            <div key={x.t} style={{opacity: x.k, transform: `scale(${0.6 + 0.4 * x.k})`}}><Chip bg={x.c} fg="#fff" size={46}>{x.t}</Chip></div>
+          ))}
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: 900, top: 470, width: 600, height: 300, background: C.panel, borderRadius: 26, overflow: 'hidden',
+        boxShadow: '0 24px 60px rgba(29,43,83,.16)', opacity: card, transform: `scale(${0.7 + 0.3 * card})`, transformOrigin: 'left center'}}>
+        <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 230, background: C.bg, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <Tub size={150} />
+        </div>
+        <Big size={26} color={C.muted} style={{position: 'absolute', left: 260, top: 36}}>WATCH NEXT</Big>
+        <Big size={42} style={{position: 'absolute', left: 260, top: 80, width: 330}}>Why cinema popcorn costs more than your ticket</Big>
+      </div>
+      <div style={{position: 'absolute', left: 900, top: 810, opacity: sub, transform: `scale(${(0.6 + 0.4 * sub) * (1 - 0.08 * Math.sin(press * Math.PI))})`, transformOrigin: 'left center'}}>
+        <div style={{background: press > 0.5 ? C.muted : C.cost, color: '#fff', borderRadius: 16, padding: '18px 30px', fontFamily: 'Inter', fontWeight: 800,
+          fontSize: 40, boxShadow: '0 10px 0 rgba(29,43,83,.85)'}}>{press > 0.5 ? 'SUBSCRIBED ✓' : 'SUBSCRIBE'}</div>
+      </div>
     </>
   );
 };
@@ -603,6 +650,7 @@ export const SCENES: Scene[] = [
   {anchor: 'One kilogram on a square centimetre', el: LidForce},
   {anchor: 'Holding all that in', el: Gasket},
   {anchor: 'The lid is also built', el: LidLock},
+  {anchor: 'Quick pause before the whistle', el: TikBreak},
   {anchor: 'Now the part everyone knows', el: Regulator},
   {anchor: 'While the pressure is low', el: Whistle},
   {anchor: 'And because the hole is tiny', el: Balance},
@@ -630,6 +678,7 @@ export const TIK: TikMove[] = [
   {anchor: 'Nothing', ...R, pose: 'shock', look: -1},
   {anchor: 'and the water reaches about 120', ...R, pose: 'cheer', look: -1},
   {anchor: 'Those 20 extra degrees', ...R, pose: 'point', look: -1},
+  {anchor: 'In this video', x: 1700, y: 860, s: 0.42, pose: 'cheer', look: -1},
   {anchor: "Here's why there's a ceiling", x: 1700, y: 860, s: 0.42, pose: 'think', look: -1},
   {anchor: 'So the ceiling depends on the air', ...L, pose: 'point', look: 1},
   {anchor: 'and water boils at about 88', ...L, pose: 'shock', look: 1},
@@ -643,6 +692,11 @@ export const TIK: TikMove[] = [
   {anchor: 'Holding all that in', ...L, pose: 'point', look: 1},
   {anchor: 'The lid is also built', ...R, pose: 'think', look: -1},
   {anchor: "That's why the lid fights you", ...R, pose: 'cheer', look: -1},
+  {anchor: 'Quick pause before the whistle', x: 470, y: 560, s: 1.0, pose: 'cheer', look: 1},
+  {anchor: 'this channel takes apart', x: 470, y: 560, s: 1.0, pose: 'point', look: 1},
+  {anchor: "If you've ever wondered", x: 470, y: 560, s: 1.0, pose: 'think', look: 1},
+  {anchor: 'tap subscribe', x: 470, y: 560, s: 1.0, pose: 'point', look: 1},
+  {anchor: 'back to the cooker', x: 470, y: 560, s: 1.0, pose: 'cheer', look: 1},
   {anchor: 'Now the part everyone knows', ...R, pose: 'cheer', look: -1},
   {anchor: 'While the pressure is low', ...R, pose: 'think', look: -1},
   {anchor: 'it lifts', ...R, pose: 'shock', look: -1},
@@ -675,6 +729,7 @@ export const FX: Fx[] = [
   {anchor: 'and the steam is pushing on it', file: 'sfx/pop.mp3', vol: 0.2},
   {anchor: "That's why the lid fights you", file: 'sfx/pop.mp3', vol: 0.2, d: 0.6},
   {anchor: 'it lifts', file: 'sfx/pop.mp3', vol: 0.22},
+  {anchor: 'tap subscribe', file: 'sfx/pop.mp3', vol: 0.22, d: 0.9},
   {anchor: 'That rattle and shriek', file: 'sfx/ding.mp3', vol: 0.16},
   {anchor: 'hotter means faster', file: 'sfx/ding.mp3', vol: 0.16},
   {anchor: 'Roughly half', file: 'sfx/ding.mp3', vol: 0.16},
