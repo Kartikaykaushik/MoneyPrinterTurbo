@@ -12,6 +12,8 @@ import {T001Video, SECONDS as T001_SECONDS} from './T001/Video';
 import {T001ThumbA, T001ThumbB} from './T001/Thumbs';
 import {T005Video, SECONDS as T005_SECONDS} from './T005/Video';
 import {T005ThumbA, T005ThumbB} from './T005/Thumbs';
+import {T022Video, SECONDS as T022_SECONDS} from './T022/Video';
+import {T022ThumbA, T022ThumbB} from './T022/Thumbs';
 
 export const Root: React.FC = () => (
   <>
@@ -31,5 +33,8 @@ export const Root: React.FC = () => (
     <Composition id="T005Full" component={T005Video} durationInFrames={Math.round(T005_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="T005ThumbA" component={T005ThumbA} durationInFrames={30} fps={FPS} width={1280} height={720} />
     <Composition id="T005ThumbB" component={T005ThumbB} durationInFrames={30} fps={FPS} width={1280} height={720} />
+    <Composition id="T022Full" component={T022Video} durationInFrames={Math.round(T022_SECONDS * FPS)} fps={FPS} width={1920} height={1080} />
+    <Composition id="T022ThumbA" component={T022ThumbA} durationInFrames={30} fps={FPS} width={1280} height={720} />
+    <Composition id="T022ThumbB" component={T022ThumbB} durationInFrames={30} fps={FPS} width={1280} height={720} />
   </>
 );

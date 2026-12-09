@@ -1,0 +1,707 @@
+[
+{
+"start": 0.1,
+"end": 6.601,
+"text": "On the thirty-first of July 2012, more than 600 million people in India lost power at almost the same moment"
+},
+{
+"start": 7.001,
+"end": 8.445,
+"text": "Trains and lifts stopped"
+},
+{
+"start": 8.845,
+"end": 9.748,
+"text": "Fans went quiet"
+},
+{
+"start": 10.148,
+"end": 12.255,
+"text": "It started with one overloaded line"
+},
+{
+"start": 12.655,
+"end": 13.257,
+"text": "To see how"
+},
+{
+"start": 13.657,
+"end": 15.403,
+"text": "follow the electricity itself"
+},
+{
+"start": 16.303,
+"end": 21.961,
+"text": "In this video we follow one unit of electricity from a power plant to the plug behind your fan"
+},
+{
+"start": 22.361,
+"end": 26.093,
+"text": "We'll see why it's pushed up to hundreds of thousands of volts"
+},
+{
+"start": 26.493,
+"end": 29.141,
+"text": "how one grid ties the whole country together"
+},
+{
+"start": 29.541,
+"end": 31.949,
+"text": "why everything on it has to spin in step"
+},
+{
+"start": 32.349,
+"end": 35.358,
+"text": "and how much of it never reaches a paying customer"
+},
+{
+"start": 36.258,
+"end": 37.583,
+"text": "Start at a power plant"
+},
+{
+"start": 37.983,
+"end": 39.006,
+"text": "Whatever the fuel"
+},
+{
+"start": 39.406,
+"end": 40.67,
+"text": "coal or water or wind"
+},
+{
+"start": 41.07,
+"end": 42.876,
+"text": "the job at the end is the same"
+},
+{
+"start": 43.276,
+"end": 45.744,
+"text": "spin a magnet inside coils of copper wire"
+},
+{
+"start": 46.144,
+"end": 50.417,
+"text": "The spinning magnet pushes electricity back and forth through the coils"
+},
+{
+"start": 50.817,
+"end": 54.128,
+"text": "In India it swings back and forth 50 times every second"
+},
+{
+"start": 54.528,
+"end": 57.297,
+"text": "That's the 50 hertz written on your appliances"
+},
+{
+"start": 57.697,
+"end": 59.864,
+"text": "The speed of the spin sets that beat"
+},
+{
+"start": 60.264,
+"end": 63.273,
+"text": "so a generator that slows down makes a slower beat"
+},
+{
+"start": 63.673,
+"end": 64.697,
+"text": "Keep that in mind"
+},
+{
+"start": 65.097,
+"end": 66.06,
+"text": "it matters later"
+},
+{
+"start": 66.96,
+"end": 73.882,
+"text": "A big generator makes its electricity at somewhere between six thousand six hundred and thirty-three thousand volts"
+},
+{
+"start": 74.282,
+"end": 75.606,
+"text": "That sounds like a lot"
+},
+{
+"start": 76.006,
+"end": 77.27,
+"text": "For the journey ahead"
+},
+{
+"start": 77.67,
+"end": 78.633,
+"text": "it's far too low"
+},
+{
+"start": 79.533,
+"end": 82.784,
+"text": "Here's the problem with sending power down a long wire"
+},
+{
+"start": 83.184,
+"end": 85.531,
+"text": "Every wire resists the current a little"
+},
+{
+"start": 85.931,
+"end": 89.483,
+"text": "and that resistance turns some of the electricity into heat"
+},
+{
+"start": 89.883,
+"end": 92.591,
+"text": "The loss grows with the square of the current"
+},
+{
+"start": 92.991,
+"end": 96.001,
+"text": "Double the current and you get four times the heat"
+},
+{
+"start": 96.901,
+"end": 97.984,
+"text": "So engineers cheat"
+},
+{
+"start": 98.384,
+"end": 102.417,
+"text": "The same amount of power can travel as a big current at low voltage"
+},
+{
+"start": 102.817,
+"end": 104.864,
+"text": "or a small current at high voltage"
+},
+{
+"start": 105.264,
+"end": 108.815,
+"text": "Raise the voltage ten times and the current drops ten times"
+},
+{
+"start": 109.215,
+"end": 111.442,
+"text": "Because the loss goes with the square"
+},
+{
+"start": 111.842,
+"end": 113.648,
+"text": "the heat drops a hundred times"
+},
+{
+"start": 114.048,
+"end": 115.372,
+"text": "That's our calculation"
+},
+{
+"start": 116.272,
+"end": 120.125,
+"text": "That's what the giant transformer next to every power plant does"
+},
+{
+"start": 120.525,
+"end": 122.932,
+"text": "It steps the voltage up to 220,000 volts"
+},
+{
+"start": 123.332,
+"end": 124.115,
+"text": "400,000 volts"
+},
+{
+"start": 124.515,
+"end": 125.899,
+"text": "or on the biggest lines"
+},
+{
+"start": 126.299,
+"end": 127.082,
+"text": "765,000 volts"
+},
+{
+"start": 127.482,
+"end": 129.408,
+"text": "Now the power is ready to travel"
+},
+{
+"start": 130.308,
+"end": 131.993,
+"text": "Quick stop at the substation"
+},
+{
+"start": 132.393,
+"end": 132.993,
+"text": "I'm Tik"
+},
+{
+"start": 133.393,
+"end": 135.861,
+"text": "and this channel opens up everyday things"
+},
+{
+"start": 136.261,
+"end": 137.224,
+"text": "how they're made"
+},
+{
+"start": 137.624,
+"end": 138.407,
+"text": "how they move"
+},
+{
+"start": 138.807,
+"end": 140.312,
+"text": "and what they really cost"
+},
+{
+"start": 140.712,
+"end": 145.286,
+"text": "We've opened up a ceiling fan to see why the new ones use so much less power"
+},
+{
+"start": 145.686,
+"end": 148.997,
+"text": "and worked out why a pencil costs less than five rupees"
+},
+{
+"start": 149.397,
+"end": 150.962,
+"text": "If you'd like the next one"
+},
+{
+"start": 151.362,
+"end": 152.144,
+"text": "tap subscribe"
+},
+{
+"start": 152.544,
+"end": 153.144,
+"text": "Right"
+},
+{
+"start": 153.544,
+"end": 154.507,
+"text": "back on the wire"
+},
+{
+"start": 155.407,
+"end": 158.658,
+"text": "The high-voltage lines are the highways of electricity"
+},
+{
+"start": 159.058,
+"end": 164.776,
+"text": "In January 2026, India's network at 220,000 volts and above passed five lakh circuit kilometres"
+},
+{
+"start": 165.176,
+"end": 166.079,
+"text": "Laid end to end"
+},
+{
+"start": 166.479,
+"end": 169.549,
+"text": "that would wrap around the Earth about twelve times"
+},
+{
+"start": 169.949,
+"end": 171.273,
+"text": "That's our calculation"
+},
+{
+"start": 172.173,
+"end": 174.701,
+"text": "For a long time India didn't have one grid"
+},
+{
+"start": 175.101,
+"end": 176.666,
+"text": "It had five regional grids"
+},
+{
+"start": 177.066,
+"end": 185.313,
+"text": "The last link that tied the south to the rest came on the thirty-first of December 2013, a 765,000 volt line between Raichur and Sholapur"
+},
+{
+"start": 185.713,
+"end": 189.023,
+"text": "Since then every generator in the country spins in step"
+},
+{
+"start": 189.423,
+"end": 191.409,
+"text": "all at the same 50 beats a second"
+},
+{
+"start": 191.809,
+"end": 192.409,
+"text": "In a way"
+},
+{
+"start": 192.809,
+"end": 197.805,
+"text": "the fan above you and a turbine in another state are now parts of one giant machine"
+},
+{
+"start": 198.705,
+"end": 202.437,
+"text": "That lets power flow from where it's made to where it's needed"
+},
+{
+"start": 202.837,
+"end": 207.894,
+"text": "The links between regions can now carry more than one lakh twenty thousand megawatts"
+},
+{
+"start": 208.294,
+"end": 210.641,
+"text": "And on the best lines the loss is small"
+},
+{
+"start": 211.041,
+"end": 217.422,
+"text": "a 765,000 volt line carrying a thousand megawatts over 160 kilometres can lose as little as half a percent"
+},
+{
+"start": 218.322,
+"end": 219.164,
+"text": "Near your city"
+},
+{
+"start": 219.564,
+"end": 221.49,
+"text": "the highway ends at a substation"
+},
+{
+"start": 221.89,
+"end": 225.321,
+"text": "Transformers there bring the voltage down to 33,000 volts"
+},
+{
+"start": 225.721,
+"end": 229.875,
+"text": "then to 11,000 volts for the feeder lines that run along your streets"
+},
+{
+"start": 230.275,
+"end": 234.127,
+"text": "Then comes the grey box on a pole or a plinth near your building"
+},
+{
+"start": 234.527,
+"end": 236.212,
+"text": "the distribution transformer"
+},
+{
+"start": 236.612,
+"end": 237.937,
+"text": "It does the final step"
+},
+{
+"start": 238.337,
+"end": 240.504,
+"text": "down to the 230 volts at your socket"
+},
+{
+"start": 240.904,
+"end": 243.131,
+"text": "Each step is the same trick as before"
+},
+{
+"start": 243.531,
+"end": 244.554,
+"text": "played in reverse"
+},
+{
+"start": 244.954,
+"end": 246.639,
+"text": "fewer volts and more current"
+},
+{
+"start": 247.039,
+"end": 248.905,
+"text": "now that the trip left is short"
+},
+{
+"start": 249.805,
+"end": 251.852,
+"text": "From the biggest line to your plug"
+},
+{
+"start": 252.252,
+"end": 255.502,
+"text": "the voltage has dropped more than three thousand times"
+},
+{
+"start": 255.902,
+"end": 257.226,
+"text": "That's our calculation"
+},
+{
+"start": 258.126,
+"end": 259.33,
+"text": "Now the strange part"
+},
+{
+"start": 259.73,
+"end": 261.717,
+"text": "The wires don't store electricity"
+},
+{
+"start": 262.117,
+"end": 265.548,
+"text": "Every unit you use this second has to be made this second"
+},
+{
+"start": 265.948,
+"end": 267.212,
+"text": "somewhere on the grid"
+},
+{
+"start": 268.112,
+"end": 271.783,
+"text": "The grid knows it's out of balance through that 50 hertz beat"
+},
+{
+"start": 272.183,
+"end": 277.059,
+"text": "Switch on more fans and air conditioners than the generators are making power for"
+},
+{
+"start": 277.459,
+"end": 280.228,
+"text": "and the load drags on every spinning generator"
+},
+{
+"start": 280.628,
+"end": 282.133,
+"text": "They slow down a tiny bit"
+},
+{
+"start": 282.533,
+"end": 283.857,
+"text": "and the frequency dips"
+},
+{
+"start": 284.257,
+"end": 285.822,
+"text": "Make too much and it rises"
+},
+{
+"start": 286.722,
+"end": 288.708,
+"text": "Big spinning generators help here"
+},
+{
+"start": 289.108,
+"end": 291.516,
+"text": "Their sheer weight resists sudden change"
+},
+{
+"start": 291.916,
+"end": 293.18,
+"text": "like a heavy flywheel"
+},
+{
+"start": 293.58,
+"end": 295.627,
+"text": "Solar panels have nothing spinning"
+},
+{
+"start": 296.027,
+"end": 298.495,
+"text": "so they join the grid through electronics"
+},
+{
+"start": 298.895,
+"end": 302.386,
+"text": "which can be programmed to follow the same 50 hertz signal"
+},
+{
+"start": 303.286,
+"end": 305.934,
+"text": "So control rooms watch the frequency all day"
+},
+{
+"start": 306.334,
+"end": 310.608,
+"text": "and generators are expected to respond on their own the moment it moves"
+},
+{
+"start": 311.008,
+"end": 318.231,
+"text": "keeping it within a hair of 50. On a hot afternoon in April 2026, India's demand hit a record of more than 256 gigawatts"
+},
+{
+"start": 318.631,
+"end": 319.654,
+"text": "and the grid held"
+},
+{
+"start": 320.554,
+"end": 323.263,
+"text": "Back to 2012. It actually began a day earlier"
+},
+{
+"start": 323.663,
+"end": 325.77,
+"text": "in the small hours of the thirtieth"
+},
+{
+"start": 326.17,
+"end": 330.504,
+"text": "One line between Bina and Gwalior was built to carry about 700 megawatts"
+},
+{
+"start": 330.904,
+"end": 333.853,
+"text": "It was carrying about 1,450. Its breakers tripped"
+},
+{
+"start": 334.253,
+"end": 337.022,
+"text": "Power rushed onto the few links that were left"
+},
+{
+"start": 337.422,
+"end": 339.95,
+"text": "the northern grid started losing frequency"
+},
+{
+"start": 340.35,
+"end": 345.466,
+"text": "and the system meant to switch off some load to save the rest didn't work as designed"
+},
+{
+"start": 345.866,
+"end": 346.95,
+"text": "The grid collapsed"
+},
+{
+"start": 347.35,
+"end": 351.322,
+"text": "It took about fifteen hours to bring back eighty percent of supply"
+},
+{
+"start": 351.722,
+"end": 353.769,
+"text": "The next day the grid failed again"
+},
+{
+"start": 354.169,
+"end": 357.419,
+"text": "and this time the dark reached 22 of India's 28 states"
+},
+{
+"start": 358.319,
+"end": 361.51,
+"text": "The enquiry that followed found weak monitoring tools"
+},
+{
+"start": 361.91,
+"end": 364.197,
+"text": "control rooms leaning on mobile phones"
+},
+{
+"start": 364.597,
+"end": 369.292,
+"text": "and generators that weren't responding to frequency the way the rules required"
+},
+{
+"start": 370.192,
+"end": 371.396,
+"text": "Even on a normal day"
+},
+{
+"start": 371.796,
+"end": 374.444,
+"text": "not every unit makes it to a paying customer"
+},
+{
+"start": 374.844,
+"end": 377.433,
+"text": "Some becomes heat in wires and transformers"
+},
+{
+"start": 377.833,
+"end": 379.638,
+"text": "Some is stolen or never billed"
+},
+{
+"start": 380.038,
+"end": 381.784,
+"text": "and some bills are never paid"
+},
+{
+"start": 382.184,
+"end": 386.217,
+"text": "Together these are called aggregate technical and commercial losses"
+},
+{
+"start": 386.617,
+"end": 388.844,
+"text": "In 2023-24 they were about 16 percent"
+},
+{
+"start": 389.244,
+"end": 390.99,
+"text": "roughly one unit in every six"
+},
+{
+"start": 391.39,
+"end": 392.473,
+"text": "by our calculation"
+},
+{
+"start": 392.873,
+"end": 397.568,
+"text": "That's down from 22 percent in 2020-21, but up from 15 percent the year before"
+},
+{
+"start": 398.468,
+"end": 399.732,
+"text": "So that's the journey"
+},
+{
+"start": 400.132,
+"end": 401.998,
+"text": "A magnet spinning inside copper"
+},
+{
+"start": 402.398,
+"end": 406.25,
+"text": "A transformer that pushes the voltage up so the wires waste less"
+},
+{
+"start": 406.65,
+"end": 410.262,
+"text": "A national highway where every generator keeps the same beat"
+},
+{
+"start": 410.662,
+"end": 412.709,
+"text": "Two steps back down to your socket"
+},
+{
+"start": 413.109,
+"end": 416.479,
+"text": "And a balance that has to hold every second of every day"
+},
+{
+"start": 416.879,
+"end": 417.479,
+"text": "Next time"
+},
+{
+"start": 417.879,
+"end": 420.648,
+"text": "we look at the light bulb on that same circuit"
+},
+{
+"start": 421.048,
+"end": 423.275,
+"text": "and why LED bulbs got so much cheaper"
+}
+]
