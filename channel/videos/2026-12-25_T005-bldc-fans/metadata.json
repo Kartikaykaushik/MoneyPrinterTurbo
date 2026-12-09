@@ -1,0 +1,86 @@
+{
+  "video_file": "final.mp4",
+  "title": "Why BLDC Fans Cost Double but Use Far Less Power",
+  "title_alternatives": [
+    "Inside a BLDC Fan: Where the Wasted Watts Go",
+    "Does a BLDC Fan Really Pay for Itself?"
+  ],
+  "description": "An ordinary ceiling fan draws about 75 watts; a BLDC fan about 30, and costs roughly twice as much. We open up both motors to show where the wasted watts go (induced rotor currents turning into heat), how a BLDC fan uses permanent magnets and a small circuit board instead, what the BEE star label measures, and the simple sum that tells you when the higher price pays back. The answer depends on how many hours your fan runs.\n\nChapters\n0:00 Two fans, one question\n0:31 Price tags and watts\n1:15 Inside the old fan\n2:26 Inside the new fan\n3:23 Why it costs more\n3:47 The stars on the box\n4:36 The payback sum\n5:14 The bigger picture\n5:26 Spin-down\n\nKey sources\n• Consumer VOICE: BLDC ceiling fans, choosing efficiency (Mar 2023): https://consumeraffairs.nic.in/sites/default/files/file-uploads/ctocpas/BLDC_Ceiling_Fans_Choosing_Efficiency.pdf\n• Digit: BLDC fans vs normal fans in India (Apr 2026): https://www.digit.in/features/general/bldc-fans-vs-normal-fans-in-india-price-difference-performance-and-which-should-you-buy.html\n• CEEW: how mandatory standards and labelling affect India's fan market (Oct 2023): https://www.ceew.in/blogs/how-mandatory-standard-and-labelling-programme-affects-indian-fan-market\n• Tribune India: star labelling for ceiling fans (Jan 2023): https://www.tribuneindia.com/news/business/ceiling-fans-get-costlier-by-8-to-20-per-cent-as-bees-revised-norms-mandate-star-labelling-468576\n• Electronic Design: how induction motors and PM synchronous motors operate: https://www.electronicdesign.com/analog/how-induction-motors-and-pm-synchronous-motors-operate\n• Wikipedia: brushless DC electric motor: https://en.wikipedia.org/wiki/Brushless_DC_electric_motor\nFigures marked \"our calculation\" (price ratio, percentage saved, 6-hour payback) are our own arithmetic from these sources. This video explains the maths; it isn't buying advice.\n\nCredits\nAll animation and the mascot Tik are our own. Sound effects are CC0. Narration uses a synthetic voice.\n\n#ceilingfan #bldc #howitworks",
+  "tags": [
+    "bldc fan",
+    "bldc ceiling fan",
+    "bldc vs normal fan",
+    "how bldc motor works",
+    "induction motor",
+    "ceiling fan star rating",
+    "bee star rating fan",
+    "energy saving fan",
+    "electricity bill",
+    "India"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; animation is clearly non-realistic, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2026-12-25T19:30:00+05:30",
+  "chapters": [
+    {
+      "start": "0:00",
+      "seconds": 0.0,
+      "title": "Two fans, one question"
+    },
+    {
+      "start": "0:31",
+      "seconds": 31.69,
+      "title": "Price tags and watts"
+    },
+    {
+      "start": "1:15",
+      "seconds": 75.84,
+      "title": "Inside the old fan"
+    },
+    {
+      "start": "2:26",
+      "seconds": 146.97,
+      "title": "Inside the new fan"
+    },
+    {
+      "start": "3:23",
+      "seconds": 203.93,
+      "title": "Why it costs more"
+    },
+    {
+      "start": "3:47",
+      "seconds": 227.87,
+      "title": "The stars on the box"
+    },
+    {
+      "start": "4:36",
+      "seconds": 276.4,
+      "title": "The payback sum"
+    },
+    {
+      "start": "5:14",
+      "seconds": 314.83,
+      "title": "The bigger picture"
+    },
+    {
+      "start": "5:26",
+      "seconds": 326.63,
+      "title": "Spin-down"
+    }
+  ],
+  "_note": "Chapter times are estimates until the voice is rendered; the runner's metadata step re-times them from captions.srt."
+}
