@@ -1,0 +1,677 @@
+[
+{
+"start": 0.1,
+"end": 4.193,
+"text": "In February 2015, India's government paid 310 rupees for an LED bulb"
+},
+{
+"start": 4.593,
+"end": 5.857,
+"text": "Eighteen months later"
+},
+{
+"start": 6.257,
+"end": 8.845,
+"text": "it paid 38 rupees for the same kind of bulb"
+},
+{
+"start": 9.245,
+"end": 11.412,
+"text": "That's about one-eighth of the price"
+},
+{
+"start": 11.812,
+"end": 12.896,
+"text": "by our calculation"
+},
+{
+"start": 13.296,
+"end": 13.898,
+"text": "Same light"
+},
+{
+"start": 14.298,
+"end": 15.201,
+"text": "So what changed"
+},
+{
+"start": 16.101,
+"end": 20.254,
+"text": "In this video we take an LED bulb apart to see what you're paying for"
+},
+{
+"start": 20.654,
+"end": 24.687,
+"text": "We'll look at the rule that has made LED light cheaper every decade"
+},
+{
+"start": 25.087,
+"end": 28.819,
+"text": "the buying trick India used to push the price down much faster"
+},
+{
+"start": 29.219,
+"end": 33.372,
+"text": "and what all those cheap bulbs did for the country's electricity bill"
+},
+{
+"start": 34.272,
+"end": 37.222,
+"text": "Start with the bulb most homes used for a century"
+},
+{
+"start": 37.622,
+"end": 42.136,
+"text": "An ordinary filament bulb makes light by heating a thin wire until it glows"
+},
+{
+"start": 42.536,
+"end": 44.643,
+"text": "That's a terrible way to make light"
+},
+{
+"start": 45.043,
+"end": 47.932,
+"text": "About 90 percent of the energy comes out as heat"
+},
+{
+"start": 48.332,
+"end": 48.932,
+"text": "not light"
+},
+{
+"start": 49.832,
+"end": 52.179,
+"text": "An LED doesn't heat anything to glowing"
+},
+{
+"start": 52.579,
+"end": 54.987,
+"text": "It turns electricity into light directly"
+},
+{
+"start": 55.387,
+"end": 56.651,
+"text": "inside a tiny crystal"
+},
+{
+"start": 57.051,
+"end": 62.589,
+"text": "A home LED bulb uses at least 75 percent less energy than a filament bulb for the same light"
+},
+{
+"start": 62.989,
+"end": 65.577,
+"text": "and a good one lasts around 30 times longer"
+},
+{
+"start": 65.977,
+"end": 69.649,
+"text": "The Nobel committee puts the best LEDs at up to 100,000 hours"
+},
+{
+"start": 70.049,
+"end": 72.396,
+"text": "against about 1,000 for a filament bulb"
+},
+{
+"start": 72.796,
+"end": 73.76,
+"text": "And this matters"
+},
+{
+"start": 74.16,
+"end": 78.313,
+"text": "because about a quarter of the world's electricity goes into lighting"
+},
+{
+"start": 79.213,
+"end": 80.176,
+"text": "So what's inside"
+},
+{
+"start": 80.576,
+"end": 83.465,
+"text": "At the heart is a chip about a millimetre across"
+},
+{
+"start": 83.865,
+"end": 85.25,
+"text": "made of gallium nitride"
+},
+{
+"start": 85.65,
+"end": 86.432,
+"text": "It glows blue"
+},
+{
+"start": 86.832,
+"end": 87.735,
+"text": "Making a bright"
+},
+{
+"start": 88.135,
+"end": 94.576,
+"text": "efficient blue LED was so hard that the three scientists who cracked it won the 2014 Nobel Prize in Physics"
+},
+{
+"start": 94.976,
+"end": 96.179,
+"text": "because without blue"
+},
+{
+"start": 96.579,
+"end": 97.663,
+"text": "there was no white"
+},
+{
+"start": 98.563,
+"end": 99.285,
+"text": "To get white"
+},
+{
+"start": 99.685,
+"end": 102.454,
+"text": "the blue chip is coated with a yellow phosphor"
+},
+{
+"start": 102.854,
+"end": 105.081,
+"text": "Some of the blue light passes through"
+},
+{
+"start": 105.481,
+"end": 106.745,
+"text": "some is turned yellow"
+},
+{
+"start": 107.145,
+"end": 109.372,
+"text": "and your eye mixes the two into white"
+},
+{
+"start": 110.272,
+"end": 112.5,
+"text": "Around the chips sits everything else"
+},
+{
+"start": 112.9,
+"end": 117.956,
+"text": "a small circuit called a driver that turns the mains supply into what the chips need"
+},
+{
+"start": 118.356,
+"end": 119.379,
+"text": "a metal heat sink"
+},
+{
+"start": 119.779,
+"end": 121.284,
+"text": "a plastic dome and a base"
+},
+{
+"start": 121.684,
+"end": 127.703,
+"text": "In a typical bulb in 2014, the LED chips themselves were only about a third of the cost of making it"
+},
+{
+"start": 128.103,
+"end": 129.548,
+"text": "No single part dominated"
+},
+{
+"start": 129.948,
+"end": 131.272,
+"text": "To make the bulb cheap"
+},
+{
+"start": 131.672,
+"end": 133.417,
+"text": "everything had to get cheaper"
+},
+{
+"start": 134.317,
+"end": 134.917,
+"text": "Hang on"
+},
+{
+"start": 135.317,
+"end": 136.702,
+"text": "let me change this bulb"
+},
+{
+"start": 137.102,
+"end": 137.702,
+"text": "I'm Tik"
+},
+{
+"start": 138.102,
+"end": 140.57,
+"text": "and this channel opens up everyday things"
+},
+{
+"start": 140.97,
+"end": 141.933,
+"text": "how they're made"
+},
+{
+"start": 142.333,
+"end": 143.115,
+"text": "how they move"
+},
+{
+"start": 143.515,
+"end": 145.02,
+"text": "and what they really cost"
+},
+{
+"start": 145.42,
+"end": 149.634,
+"text": "We've followed electricity from a power plant all the way to your plug"
+},
+{
+"start": 150.034,
+"end": 153.465,
+"text": "and found out why new ceiling fans use so much less power"
+},
+{
+"start": 153.865,
+"end": 155.43,
+"text": "If you'd like the next one"
+},
+{
+"start": 155.83,
+"end": 156.612,
+"text": "tap subscribe"
+},
+{
+"start": 157.012,
+"end": 157.612,
+"text": "Right"
+},
+{
+"start": 158.012,
+"end": 159.276,
+"text": "back to the price tag"
+},
+{
+"start": 160.176,
+"end": 163.366,
+"text": "The first force pushing the price down is the factory"
+},
+{
+"start": 163.766,
+"end": 167.197,
+"text": "In 2000, an engineer named Roland Haitz noticed a pattern"
+},
+{
+"start": 167.597,
+"end": 168.5,
+"text": "Every ten years"
+},
+{
+"start": 168.9,
+"end": 172.211,
+"text": "the cost of each unit of LED light fell about ten times"
+},
+{
+"start": 172.611,
+"end": 175.801,
+"text": "while the light from each LED rose about twenty times"
+},
+{
+"start": 176.201,
+"end": 177.826,
+"text": "It's now called Haitz's law"
+},
+{
+"start": 178.226,
+"end": 182.741,
+"text": "Brighter chips also meant each bulb needed fewer of them for the same light"
+},
+{
+"start": 183.641,
+"end": 185.386,
+"text": "You could see it in the shops"
+},
+{
+"start": 185.786,
+"end": 191.926,
+"text": "In 2010, a warm white LED bulb that gave the light of a 40 watt filament bulb cost about 55 US dollars"
+},
+{
+"start": 192.326,
+"end": 193.59,
+"text": "and drew just 7 watts"
+},
+{
+"start": 193.99,
+"end": 196.398,
+"text": "Makers were also moving to bigger wafers"
+},
+{
+"start": 196.798,
+"end": 199.025,
+"text": "the thin discs the chips are cut from"
+},
+{
+"start": 199.425,
+"end": 202.194,
+"text": "which was expected to bring costs down further"
+},
+{
+"start": 202.594,
+"end": 204.219,
+"text": "Between 2013 and 2014 alone"
+},
+{
+"start": 204.619,
+"end": 209.013,
+"text": "the cost of making a replacement LED bulb fell by an estimated 22 percent"
+},
+{
+"start": 209.913,
+"end": 211.418,
+"text": "But that's a steady slide"
+},
+{
+"start": 211.818,
+"end": 213.563,
+"text": "roughly tenfold over a decade"
+},
+{
+"start": 213.963,
+"end": 216.792,
+"text": "India's price fell eightfold in eighteen months"
+},
+{
+"start": 217.192,
+"end": 218.757,
+"text": "That needed something else"
+},
+{
+"start": 219.657,
+"end": 221.162,
+"text": "Look at India just before"
+},
+{
+"start": 221.562,
+"end": 225.956,
+"text": "In 2011, LEDs were 0.3 percent of the country's household lighting points"
+},
+{
+"start": 226.356,
+"end": 229.185,
+"text": "Out of about 990 million lights in Indian homes"
+},
+{
+"start": 229.585,
+"end": 231.331,
+"text": "that's roughly 3 million LEDs"
+},
+{
+"start": 231.731,
+"end": 232.814,
+"text": "by our calculation"
+},
+{
+"start": 233.214,
+"end": 237.488,
+"text": "Compact fluorescent lamps made up 45 percent and tube lights 40 percent"
+},
+{
+"start": 237.888,
+"end": 240.236,
+"text": "and filament bulbs still lit 14 percent"
+},
+{
+"start": 240.636,
+"end": 243.284,
+"text": "An LED bulb in a shop cost 300 to 350 rupees"
+},
+{
+"start": 243.684,
+"end": 244.707,
+"text": "For most families"
+},
+{
+"start": 245.107,
+"end": 247.154,
+"text": "that was a lot of money for a bulb"
+},
+{
+"start": 247.554,
+"end": 252.189,
+"text": "even though lighting was about a quarter of the electricity Indian homes used"
+},
+{
+"start": 253.089,
+"end": 257.784,
+"text": "On the fifth of January 2015, the government launched a programme called UJALA"
+},
+{
+"start": 258.184,
+"end": 259.508,
+"text": "A state-backed company"
+},
+{
+"start": 259.908,
+"end": 260.508,
+"text": "EESL"
+},
+{
+"start": 260.908,
+"end": 263.316,
+"text": "stopped buying bulbs the way a shop does"
+},
+{
+"start": 263.716,
+"end": 266.244,
+"text": "It added up demand from across the country"
+},
+{
+"start": 266.644,
+"end": 269.714,
+"text": "then asked manufacturers to bid for enormous orders"
+},
+{
+"start": 270.114,
+"end": 272.04,
+"text": "It paid the upfront costs itself"
+},
+{
+"start": 272.44,
+"end": 277.556,
+"text": "and handed the bulbs out to registered households through their electricity companies"
+},
+{
+"start": 277.956,
+"end": 279.22,
+"text": "The tenders were open"
+},
+{
+"start": 279.62,
+"end": 281.005,
+"text": "so many makers competed"
+},
+{
+"start": 281.405,
+"end": 284.474,
+"text": "and that helped build up manufacturing in India too"
+},
+{
+"start": 285.374,
+"end": 287.541,
+"text": "That changes the maths for a factory"
+},
+{
+"start": 287.941,
+"end": 292.035,
+"text": "One order for fifty million bulbs keeps the lines running for months"
+},
+{
+"start": 292.435,
+"end": 294.06,
+"text": "so makers bid low to win it"
+},
+{
+"start": 294.46,
+"end": 298.011,
+"text": "In one tender in 2016, the winning bid was 38 rupees a bulb"
+},
+{
+"start": 298.411,
+"end": 303.708,
+"text": "Other bidders were around 55. One executive said 50 to 55 rupees was a comfortable price"
+},
+{
+"start": 304.108,
+"end": 306.937,
+"text": "and some in the industry worried 38 was too low"
+},
+{
+"start": 307.337,
+"end": 309.986,
+"text": "Most of these bulbs used chips made in China"
+},
+{
+"start": 310.386,
+"end": 311.469,
+"text": "assembled in India"
+},
+{
+"start": 312.369,
+"end": 315.619,
+"text": "The government's purchase price had dropped 88 percent"
+},
+{
+"start": 316.019,
+"end": 320.775,
+"text": "and the minister in charge put it down to aggregating demand and buying in bulk"
+},
+{
+"start": 321.675,
+"end": 327.453,
+"text": "Families could then buy these bulbs through their electricity company for as little as 65 rupees"
+},
+{
+"start": 327.853,
+"end": 330.923,
+"text": "some even paying in instalments on their power bill"
+},
+{
+"start": 331.323,
+"end": 333.49,
+"text": "Each came with a three-year warranty"
+},
+{
+"start": 333.89,
+"end": 335.997,
+"text": "and no more than 0.3 percent failed"
+},
+{
+"start": 336.397,
+"end": 338.564,
+"text": "And the ordinary shop price fell too"
+},
+{
+"start": 338.964,
+"end": 343.297,
+"text": "from 300 to 350 rupees down to 70 to 80. That's about 77 percent cheaper"
+},
+{
+"start": 343.697,
+"end": 344.781,
+"text": "by our calculation"
+},
+{
+"start": 345.681,
+"end": 349.894,
+"text": "By 2022, more than 36 crore LED bulbs had gone out under the programme"
+},
+{
+"start": 350.294,
+"end": 355.29,
+"text": "The government estimates they save about 47,778 million units of electricity a year"
+},
+{
+"start": 355.69,
+"end": 359.603,
+"text": "and avoid more than 9,500 megawatts of demand at the evening peak"
+},
+{
+"start": 360.003,
+"end": 363.614,
+"text": "That's power the grid no longer has to find on a hot evening"
+},
+{
+"start": 364.014,
+"end": 365.88,
+"text": "Divide the savings by the bulbs"
+},
+{
+"start": 366.28,
+"end": 368.869,
+"text": "and each one saves roughly 130 units a year"
+},
+{
+"start": 369.269,
+"end": 370.593,
+"text": "That's our calculation"
+},
+{
+"start": 370.993,
+"end": 373.401,
+"text": "Most of that saving lands in the evening"
+},
+{
+"start": 373.801,
+"end": 376.57,
+"text": "when every home switches on its lights at once"
+},
+{
+"start": 377.47,
+"end": 379.155,
+"text": "So that's how the price fell"
+},
+{
+"start": 379.555,
+"end": 381.361,
+"text": "A blue chip with a yellow coat"
+},
+{
+"start": 381.761,
+"end": 385.794,
+"text": "A factory curve that makes LED light ten times cheaper every decade"
+},
+{
+"start": 386.194,
+"end": 389.865,
+"text": "And a buyer big enough to make every maker sharpen its pencil"
+},
+{
+"start": 390.265,
+"end": 392.191,
+"text": "Cheap didn't have to mean flimsy"
+},
+{
+"start": 392.591,
+"end": 393.191,
+"text": "either"
+},
+{
+"start": 393.591,
+"end": 394.191,
+"text": "Next time"
+},
+{
+"start": 394.591,
+"end": 395.675,
+"text": "we follow a letter"
+},
+{
+"start": 396.075,
+"end": 398.904,
+"text": "and find out how six digits get it to your door"
+}
+]
