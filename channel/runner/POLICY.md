@@ -77,6 +77,18 @@ links at least one research source. `house`: title 1–60 characters, descriptio
 0:00 each ≥ 10 s and matching `metadata.chapters`, made-for-kids set, privacy `private`, publish time in the
 future, two 16:9 thumbnails ≥ 1280 wide and ≤ 2 MB, captions present, the video file present, 6–14 min (⚠️).
 
+## Channel structure rule (kk, 2026-12-09)
+
+Every video from video 2 on opens with a short intro of what it explains, and has a Tik segment after the first
+quarter and before halfway that promotes the channel and our other videos and asks viewers to subscribe.
+The script prompt asks for both; the gate checks them:
+
+| Check | Fails when |
+|---|---|
+| intro | no `## … Intro` section among the first three sections, or it runs over 80 words |
+| tik_promo | no section before the outro asks viewers to subscribe, or that section (preferably headed "Tik's break") starts before 20 % or after 55 % of the narration |
+| tik_promo_videos ⚠️ | the break doesn't point to the channel or our other videos |
+
 ## Sources (read 2026-12-08/09)
 
 - YouTube channel monetization policies (inauthentic and reused content): https://support.google.com/youtube/answer/1311392

@@ -80,6 +80,20 @@ def _hits(text: str, terms: list[str]) -> list[str]:
     return sorted({t for t in terms if re.search(rf"(?<![a-z]){re.escape(t.lower())}(?![a-z])", low)})
 
 
+def _section_vo(script_md: str) -> list[tuple[str, str]]:
+    """[(section heading, its spoken text)] in order, using the same VO rules as the narration."""
+    out, head, buf = [], "", []
+    for line in script_md.splitlines():
+        if line.startswith("## "):
+            if head or buf:
+                out.append((head, " ".join(tu.vo_paragraphs("\n".join(buf)))))
+            head, buf = line[3:].strip(), []
+        else:
+            buf.append(line)
+    out.append((head, " ".join(tu.vo_paragraphs("\n".join(buf)))))
+    return [(h, t) for h, t in out if t]
+
+
 def check(cfg: Config, v: Video, videos_root: Path) -> list[Check]:
     P = cfg.get("policy", {})
     out: list[Check] = []
@@ -152,6 +166,32 @@ def check(cfg: Config, v: Video, videos_root: Path) -> list[Check]:
         dist = min(((bin(a ^ b).count("1"), name) for a in mine_th for b, name in theirs), default=(64, "-"))
         out.append(Check("distinct_thumbnail", "fail" if dist[0] <= 6 else "warn" if dist[0] <= 12 else "pass",
                          f"closest earlier thumbnail: {dist[1]} (distance {dist[0]}/64; fail ≤ 6)", "inauthentic"))
+
+    # ---- kk's structure rule (2026-12-09): intro after the hook + mid-video Tik promo with a subscribe ask ----
+    secs_vo = _section_vo(script_md)
+    total = sum(len(tu.words(t)) for _, t in secs_vo) or 1
+    intro_at = next((i for i, (h, _) in enumerate(secs_vo[:3]) if re.search(r"\bintro", h, re.I)), None)
+    intro_words = len(tu.words(secs_vo[intro_at][1])) if intro_at is not None else 0
+    add("intro", intro_at is not None and 0 < intro_words <= 80,
+        f"intro section after the hook ({intro_words} words)",
+        "needs a short '## Intro' section (≤ 80 words) in the first sections saying what the video explains"
+        if intro_at is None or not intro_words else f"intro is {intro_words} words; keep it short (≤ 80)", "house")
+    starts, pos = [], 0
+    for h, t in secs_vo:
+        starts.append(pos / total)
+        pos += len(tu.words(t))
+    asks = [i for i, (_, t) in enumerate(secs_vo[:-1]) if re.search(r"subscrib", t, re.I)]  # last section = outro
+    named = [i for i in asks if re.search(r"\btik\b|break|promo", secs_vo[i][0], re.I)]
+    promo = (secs_vo[(named or asks)[0]][0], secs_vo[(named or asks)[0]][1], starts[(named or asks)[0]]) if asks else None
+    if promo is None:
+        out.append(Check("tik_promo", "fail", "no mid-video Tik segment asking viewers to subscribe", "house"))
+    else:
+        add("tik_promo", 0.2 <= promo[2] <= 0.55,
+            f"Tik's subscribe break '{promo[0]}' starts at {promo[2]:.0%} of the narration",
+            f"Tik's subscribe break starts at {promo[2]:.0%}; place it after the first quarter, before halfway", "house")
+        add("tik_promo_videos", re.search(r"other videos?|our videos?|video on|channel", promo[1], re.I),
+            "the break points to the channel / other videos", "the break should point to our channel or other videos",
+            "house", "warn")
 
     approved = v.f("script.approved").exists()
     add("editorial_input", approved, "script approved by a person", "script.approved missing: a person must approve the script", "inauthentic")

@@ -67,6 +67,6 @@ under `cleanup` in `config/runner.json`.
 
 ## Tests
 
-`python channel/runner/tests/test_runner.py` runs the whole flow against fake MPT, Remotion, OmniRoute and agent
+`python channel/runner/tests/runner_test.py` runs the whole flow against fake MPT, Remotion, OmniRoute and agent
 in a temp folder, plus a gate that must block a bad title, another channel's name in tags and a missing
 disclosure flag.
