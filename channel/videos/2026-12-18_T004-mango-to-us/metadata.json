@@ -1,0 +1,81 @@
+{
+  "video_file": "final.mp4",
+  "title": "How an Indian Mango Gets to America (Radiation Included)",
+  "title_alternatives": [
+    "Why America Irradiates Every Indian Mango",
+    "The 13,500 km Journey of an Alphonso Mango"
+  ],
+  "description": "Before an Indian Alphonso reaches a shop in New Jersey, it gets a dose of radiation in Navi Mumbai while an American inspector watches, then flies about 13,500 km. We follow one box from the tree to the shelf: why the US kept Indian mangoes out for 18 years, what irradiation actually does to a hidden seed weevil, why the fruit can't go by ship, and how 15 shipments were turned away in 2025 over a single form.\n\nChapters\n0:00 A mango with a passport\n0:33 Eighteen years of no\n1:19 A dose of radiation, not a spray\n2:54 The room in Navi Mumbai\n3:35 Why it has to fly\n4:14 The form that sank 15 shipments\n5:12 How big it got\n5:47 The whole route\n\nKey sources\n• US Federal Register, final rule on mangoes from India (2007): https://www.govinfo.gov/content/pkg/FR-2007-03-12/pdf/E7-4444.pdf\n• US Federal Register, proposed rule and pest list (2006): https://regulations.justia.com/regulations/fedreg/2006/11/17/E6-19452.html\n• Business Standard: after 18 years, mangoes leave for US (2007): https://www.business-standard.com/article/economy-policy/after-18-yrs-mangoes-leave-for-us-today-107042601016_1.html\n• USTR: US–India agreement brings Indian mangoes into the US (2007): https://ustr.gov/archive/Document_Library/Press_Releases/2007/May/US-India_Agreement_Brings_Indian_Mangoes_into_United_States.html\n• Queensland Government: mango seed weevil: https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/plants/insects/horticultural/mango-seed-weevil\n• USDA ERS: irradiation of produce imports (2011): https://www.ers.usda.gov/amber-waves/2011/june/irradiation-of-produce-imports\n• FDA: food irradiation, what you need to know: https://www.fda.gov/food/buy-store-serve-safe-food/food-irradiation-what-you-need-know\n• FSSAI: irradiated food is safe (2018): https://www.fssai.gov.in/upload/uploadfiles/files/Guidance_Note_Irradiated_Food_Safe_24_12_2018.pdf\n• Pune Pulse: Vashi facility, US inspectors and 2025 volumes: https://www.mypunepulse.com/?p=146849\n• FreshFruitPortal: US rejects 15 mango shipments (May 2025): https://www.freshfruitportal.com/news/2025/05/20/the-u-s-rejects-15-mango-shipments-from-india\n• FreshFruitPortal: exports resume after the paperwork glitch (May 2025): https://www.freshfruitportal.com/news/2025/05/23/india-resumes-u-s-mango-exports-after-irradiation-paperwork-glitch/\n• FreshPlaza: air freight costs (May 2026): https://www.freshplaza.com/article/9834277/indian-mango-exports-face-rising-air-freight-costs-as-u-s-demand-grows/\n• FreshPlaza: 2026 exports pass 2025 volume (June 2026): https://www.freshplaza.com/north-america/article/9851935/india-s-mango-exports-to-the-u-s-surpass-2025-volume/\nFigures marked \"our calculation\" (distances, kilos per box, freight per box, growth multiples) are our own arithmetic from these sources.\n\nCredits\nAll animation, maps and the mascot Tik are our own. Sound effects are CC0. Narration uses a synthetic voice.\n\n#mango #alphonso #howthingsmove",
+  "tags": [
+    "indian mango",
+    "alphonso mango",
+    "mango export",
+    "mango irradiation",
+    "indian mangoes in usa",
+    "how mangoes are exported",
+    "food irradiation",
+    "mango seed weevil",
+    "air freight",
+    "India"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; animation is clearly non-realistic, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2026-12-18T19:30:00+05:30",
+  "chapters": [
+    {
+      "start": "0:00",
+      "seconds": 0.0,
+      "title": "A mango with a passport"
+    },
+    {
+      "start": "0:33",
+      "seconds": 33.37,
+      "title": "Eighteen years of no"
+    },
+    {
+      "start": "1:19",
+      "seconds": 79.21,
+      "title": "A dose of radiation, not a spray"
+    },
+    {
+      "start": "2:54",
+      "seconds": 174.27,
+      "title": "The room in Navi Mumbai"
+    },
+    {
+      "start": "3:35",
+      "seconds": 215.06,
+      "title": "Why it has to fly"
+    },
+    {
+      "start": "4:14",
+      "seconds": 254.83,
+      "title": "The form that sank 15 shipments"
+    },
+    {
+      "start": "5:12",
+      "seconds": 312.13,
+      "title": "How big it got"
+    },
+    {
+      "start": "5:47",
+      "seconds": 347.87,
+      "title": "The whole route"
+    }
+  ],
+  "_note": "Chapter times are estimates until the voice is rendered; the runner's metadata step re-times them from captions.srt."
+}
