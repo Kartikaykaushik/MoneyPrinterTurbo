@@ -1,0 +1,677 @@
+[
+{
+"start": 0.1,
+"end": 1.063,
+"text": "Two ceiling fans"
+},
+{
+"start": 1.463,
+"end": 2.063,
+"text": "Same size"
+},
+{
+"start": 2.463,
+"end": 3.125,
+"text": "same breeze"
+},
+{
+"start": 3.525,
+"end": 4.97,
+"text": "One draws about 75 watts"
+},
+{
+"start": 5.37,
+"end": 9.523,
+"text": "The other draws about 30, and costs roughly twice as much in the shop"
+},
+{
+"start": 9.923,
+"end": 11.127,
+"text": "Which one is cheaper"
+},
+{
+"start": 11.527,
+"end": 15.259,
+"text": "That depends on one number you know better than any shopkeeper"
+},
+{
+"start": 16.159,
+"end": 18.205,
+"text": "In this video we open up both fans"
+},
+{
+"start": 18.605,
+"end": 21.495,
+"text": "We'll see why the old motor wastes power as heat"
+},
+{
+"start": 21.895,
+"end": 25.566,
+"text": "how the new one uses magnets and a tiny circuit board instead"
+},
+{
+"start": 25.966,
+"end": 28.495,
+"text": "what the stars on the box actually measure"
+},
+{
+"start": 28.895,
+"end": 33.108,
+"text": "and the simple sum that tells you when the extra price pays for itself"
+},
+{
+"start": 34.008,
+"end": 34.608,
+"text": "First"
+},
+{
+"start": 35.008,
+"end": 36.392,
+"text": "the numbers on the tags"
+},
+{
+"start": 36.792,
+"end": 40.645,
+"text": "A basic ordinary fan in India costs around 1,200 to 2,000 rupees"
+},
+{
+"start": 41.045,
+"end": 41.948,
+"text": "A good BLDC fan"
+},
+{
+"start": 42.348,
+"end": 48.247,
+"text": "around 2,500 to 4,500. Take the middle of each range and the BLDC fan costs a bit more than double"
+},
+{
+"start": 48.647,
+"end": 49.971,
+"text": "That's our calculation"
+},
+{
+"start": 50.371,
+"end": 56.811,
+"text": "A consumer magazine that tested BLDC fans in 2023 found printed prices between about 3,800 and 5,200 rupees"
+},
+{
+"start": 57.211,
+"end": 59.077,
+"text": "though shops sold them for less"
+},
+{
+"start": 59.977,
+"end": 61.663,
+"text": "Now the numbers on the meter"
+},
+{
+"start": 62.063,
+"end": 65.554,
+"text": "An ordinary fan draws roughly 70 to 90 watts at full speed"
+},
+{
+"start": 65.954,
+"end": 73.478,
+"text": "A five-star BLDC fan draws about 25 to 35. Compare a typical 75 with a typical 30, and the new fan uses 60 percent less power"
+},
+{
+"start": 73.878,
+"end": 74.961,
+"text": "by our calculation"
+},
+{
+"start": 75.361,
+"end": 76.024,
+"text": "Same blades"
+},
+{
+"start": 76.424,
+"end": 77.024,
+"text": "same air"
+},
+{
+"start": 77.424,
+"end": 80.433,
+"text": "So where do those extra 45 watts go in the old fan"
+},
+{
+"start": 81.333,
+"end": 84.523,
+"text": "Open the ordinary fan and you find an induction motor"
+},
+{
+"start": 84.923,
+"end": 85.586,
+"text": "Fixed coils"
+},
+{
+"start": 85.986,
+"end": 87.009,
+"text": "called the stator"
+},
+{
+"start": 87.409,
+"end": 91.562,
+"text": "carry alternating current and make a magnetic field that spins around"
+},
+{
+"start": 91.962,
+"end": 94.49,
+"text": "The rotor inside has no magnets of its own"
+},
+{
+"start": 94.89,
+"end": 95.49,
+"text": "Instead"
+},
+{
+"start": 95.89,
+"end": 100.104,
+"text": "the spinning field induces electric currents in the rotor's metal bars"
+},
+{
+"start": 100.504,
+"end": 103.032,
+"text": "and those currents make it chase the field"
+},
+{
+"start": 103.932,
+"end": 104.895,
+"text": "Here's the catch"
+},
+{
+"start": 105.295,
+"end": 107.221,
+"text": "The rotor never quite catches up"
+},
+{
+"start": 107.621,
+"end": 109.005,
+"text": "That lag is called slip"
+},
+{
+"start": 109.405,
+"end": 111.873,
+"text": "and it's the whole reason the motor works"
+},
+{
+"start": 112.273,
+"end": 115.042,
+"text": "because the lag is what keeps inducing current"
+},
+{
+"start": 115.442,
+"end": 119.174,
+"text": "But currents flowing through the rotor's copper turn into heat"
+},
+{
+"start": 119.574,
+"end": 121.982,
+"text": "Engineers call these rotor copper losses"
+},
+{
+"start": 122.382,
+"end": 124.609,
+"text": "and they lower the motor's efficiency"
+},
+{
+"start": 125.509,
+"end": 127.676,
+"text": "There's more waste outside the motor"
+},
+{
+"start": 128.076,
+"end": 132.771,
+"text": "Ordinary fans are slowed down with regulators based on capacitors or resistors"
+},
+{
+"start": 133.171,
+"end": 134.977,
+"text": "and those lose some energy too"
+},
+{
+"start": 135.377,
+"end": 139.169,
+"text": "So part of what you pay for every month is warming up the motor"
+},
+{
+"start": 139.569,
+"end": 140.412,
+"text": "not moving air"
+},
+{
+"start": 141.312,
+"end": 143.478,
+"text": "Quick pause while the fan spins down"
+},
+{
+"start": 143.878,
+"end": 144.478,
+"text": "I'm Tik"
+},
+{
+"start": 144.878,
+"end": 147.346,
+"text": "and this channel opens up everyday things"
+},
+{
+"start": 147.746,
+"end": 148.709,
+"text": "how they're made"
+},
+{
+"start": 149.109,
+"end": 149.892,
+"text": "how they move"
+},
+{
+"start": 150.292,
+"end": 151.797,
+"text": "and what they really cost"
+},
+{
+"start": 152.197,
+"end": 155.628,
+"text": "We've worked out why a pencil costs less than five rupees"
+},
+{
+"start": 156.028,
+"end": 159.098,
+"text": "and how an Indian mango gets all the way to America"
+},
+{
+"start": 159.498,
+"end": 161.063,
+"text": "If you'd like the next one"
+},
+{
+"start": 161.463,
+"end": 162.245,
+"text": "tap subscribe"
+},
+{
+"start": 162.645,
+"end": 163.245,
+"text": "Right"
+},
+{
+"start": 163.645,
+"end": 164.969,
+"text": "let's open the new fan"
+},
+{
+"start": 165.869,
+"end": 168.337,
+"text": "The BLDC fan's motor is turned inside out"
+},
+{
+"start": 168.737,
+"end": 169.941,
+"text": "The coils stay still"
+},
+{
+"start": 170.341,
+"end": 173.291,
+"text": "and the part that spins carries permanent magnets"
+},
+{
+"start": 173.691,
+"end": 175.195,
+"text": "Nothing has to be induced"
+},
+{
+"start": 175.595,
+"end": 177.943,
+"text": "because the magnets are already magnets"
+},
+{
+"start": 178.843,
+"end": 180.047,
+"text": "So who makes it turn"
+},
+{
+"start": 180.447,
+"end": 181.711,
+"text": "A small circuit board"
+},
+{
+"start": 182.111,
+"end": 185.361,
+"text": "It switches direct current into one coil after another"
+},
+{
+"start": 185.761,
+"end": 189.192,
+"text": "so the magnetic field steps around and the magnets follow"
+},
+{
+"start": 189.592,
+"end": 190.916,
+"text": "To know when to switch"
+},
+{
+"start": 191.316,
+"end": 194.928,
+"text": "it either reads tiny sensors that feel where the magnets are"
+},
+{
+"start": 195.328,
+"end": 199.361,
+"text": "or it listens to the voltage the moving magnets create in the coils"
+},
+{
+"start": 200.261,
+"end": 203.571,
+"text": "And because no current has to flow in the spinning part"
+},
+{
+"start": 203.971,
+"end": 206.018,
+"text": "there's no copper there to heat up"
+},
+{
+"start": 206.418,
+"end": 209.909,
+"text": "A permanent magnet rotor has no rotor copper losses at all"
+},
+{
+"start": 210.309,
+"end": 213.078,
+"text": "That's where most of the missing 45 watts went"
+},
+{
+"start": 213.978,
+"end": 214.881,
+"text": "There's a bonus"
+},
+{
+"start": 215.281,
+"end": 217.809,
+"text": "Because a circuit board controls the motor"
+},
+{
+"start": 218.209,
+"end": 220.075,
+"text": "speed can be set electronically"
+},
+{
+"start": 220.475,
+"end": 222.822,
+"text": "without the lossy regulator on the wall"
+},
+{
+"start": 223.222,
+"end": 226.774,
+"text": "Reviewers also note BLDC fans cope better with voltage dips"
+},
+{
+"start": 227.174,
+"end": 229.461,
+"text": "which matters in a lot of Indian homes"
+},
+{
+"start": 230.361,
+"end": 231.204,
+"text": "If it's better"
+},
+{
+"start": 231.604,
+"end": 233.65,
+"text": "why isn't every fan built this way"
+},
+{
+"start": 234.05,
+"end": 235.916,
+"text": "Because the old design is cheap"
+},
+{
+"start": 236.316,
+"end": 241.011,
+"text": "Engineers point out that induction motors stay popular for exactly that reason"
+},
+{
+"start": 241.411,
+"end": 242.736,
+"text": "they're cost-effective"
+},
+{
+"start": 243.136,
+"end": 245.604,
+"text": "The new fan needs magnets and electronics"
+},
+{
+"start": 246.004,
+"end": 247.749,
+"text": "and you pay for them up front"
+},
+{
+"start": 248.149,
+"end": 251.64,
+"text": "It's a trade you'll see again and again in everyday things"
+},
+{
+"start": 252.04,
+"end": 252.823,
+"text": "pay more once"
+},
+{
+"start": 253.223,
+"end": 256.172,
+"text": "or pay a little more every single month for years"
+},
+{
+"start": 257.072,
+"end": 262.49,
+"text": "Since the first of January 2023, every ceiling fan sold in India has to carry a star label"
+},
+{
+"start": 262.89,
+"end": 266.983,
+"text": "The stars measure how much air the fan pushes for every watt it uses"
+},
+{
+"start": 267.383,
+"end": 270.573,
+"text": "A one-star fan has to save at least 30 percent energy"
+},
+{
+"start": 270.973,
+"end": 275.969,
+"text": "and a five-star fan more than 50. Most five-star fans on the market use BLDC motors"
+},
+{
+"start": 276.869,
+"end": 281.504,
+"text": "Yet back in 2020, only 3 percent of households with fans had a star-rated one"
+},
+{
+"start": 281.904,
+"end": 286.358,
+"text": "And around 40 million new ceiling fans are sold in India every single year"
+},
+{
+"start": 287.258,
+"end": 288.943,
+"text": "The label changed prices too"
+},
+{
+"start": 289.343,
+"end": 290.848,
+"text": "When it became compulsory"
+},
+{
+"start": 291.248,
+"end": 297.267,
+"text": "makers expected fans to get 8 to 20 percent costlier across a market worth about 10,000 crore rupees"
+},
+{
+"start": 297.667,
+"end": 301.881,
+"text": "One study found the average five-star fan listed at about 7,600 rupees"
+},
+{
+"start": 302.281,
+"end": 305.351,
+"text": "against about 1,500 for a basic unrated 75 watt fan"
+},
+{
+"start": 305.751,
+"end": 306.413,
+"text": "Shop around"
+},
+{
+"start": 306.813,
+"end": 310.485,
+"text": "because list prices and shop prices are very different things"
+},
+{
+"start": 311.385,
+"end": 311.985,
+"text": "So"
+},
+{
+"start": 312.385,
+"end": 314.13,
+"text": "does the extra price pay back"
+},
+{
+"start": 314.53,
+"end": 315.373,
+"text": "Here's the sum"
+},
+{
+"start": 315.773,
+"end": 317.278,
+"text": "Take the watts you'd save"
+},
+{
+"start": 317.678,
+"end": 319.724,
+"text": "multiply by the hours the fan runs"
+},
+{
+"start": 320.124,
+"end": 322.592,
+"text": "and by your price per unit of electricity"
+},
+{
+"start": 323.492,
+"end": 327.465,
+"text": "One published example runs a fan 12 hours a day at 7 rupees a unit"
+},
+{
+"start": 327.865,
+"end": 331.175,
+"text": "The ordinary fan costs about 2,300 rupees a year to run"
+},
+{
+"start": 331.575,
+"end": 335.909,
+"text": "the BLDC about 920. The extra 1,500 rupees comes back in about 13 months"
+},
+{
+"start": 336.809,
+"end": 338.555,
+"text": "Now run it only 6 hours a day"
+},
+{
+"start": 338.955,
+"end": 340.038,
+"text": "By our calculation"
+},
+{
+"start": 340.438,
+"end": 342.485,
+"text": "you'd save about 690 rupees a year"
+},
+{
+"start": 342.885,
+"end": 346.918,
+"text": "so the same 1,500 rupees takes a little over two years to come back"
+},
+{
+"start": 347.318,
+"end": 347.918,
+"text": "Same fan"
+},
+{
+"start": 348.318,
+"end": 348.92,
+"text": "same price"
+},
+{
+"start": 349.32,
+"end": 351.727,
+"text": "but the answer depends on how you use it"
+},
+{
+"start": 352.627,
+"end": 356.961,
+"text": "Multiply that across a country that buys tens of millions of fans a year"
+},
+{
+"start": 357.361,
+"end": 358.746,
+"text": "and the numbers get big"
+},
+{
+"start": 359.146,
+"end": 365.105,
+"text": "One research group estimates that five-star fans could save 40 terawatt hours of electricity a year"
+},
+{
+"start": 366.005,
+"end": 367.449,
+"text": "So that's the difference"
+},
+{
+"start": 367.849,
+"end": 371.521,
+"text": "An old motor that wastes power making its rotor chase a field"
+},
+{
+"start": 371.921,
+"end": 374.389,
+"text": "A new one with magnets and a little brain"
+},
+{
+"start": 374.789,
+"end": 377.317,
+"text": "A star label that tells you which is which"
+},
+{
+"start": 377.717,
+"end": 379.764,
+"text": "And a sum that only you can finish"
+},
+{
+"start": 380.164,
+"end": 382.812,
+"text": "because only you know how long your fan runs"
+},
+{
+"start": 383.212,
+"end": 384.536,
+"text": "Whichever fan you pick"
+},
+{
+"start": 384.936,
+"end": 388.127,
+"text": "at least now you know what's spinning above your head"
+},
+{
+"start": 388.527,
+"end": 389.127,
+"text": "Next time"
+},
+{
+"start": 389.527,
+"end": 391.453,
+"text": "we follow the electricity itself"
+},
+{
+"start": 391.853,
+"end": 395.344,
+"text": "from a power plant all the way to the plug behind that fan"
+}
+]
