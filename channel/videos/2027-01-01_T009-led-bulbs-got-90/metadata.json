@@ -1,0 +1,86 @@
+{
+  "video_file": "final.mp4",
+  "title": "How an LED Bulb Went From ₹310 to ₹38",
+  "title_alternatives": [
+    "Why LED Bulbs Got So Cheap in India",
+    "Inside a ₹38 LED Bulb: What You're Paying For"
+  ],
+  "description": "In February 2015 India's government paid 310 rupees for an LED bulb; eighteen months later it paid 38. We take an LED bulb apart to see what you pay for (a blue gallium nitride chip, a yellow phosphor, a driver, a heat sink), look at Haitz's law, the factory curve that makes LED light about ten times cheaper every decade, and then the buying trick that moved much faster: the UJALA programme pooled demand and made manufacturers bid for giant orders. Finally, what 36 crore cheap bulbs did for India's electricity use.\n\nChapters\n0:00 The ₹310 bulb\n0:34 The bulb it replaced\n1:19 Inside an LED bulb\n2:40 Ten times cheaper every decade\n3:39 India before LEDs\n4:13 Buying for a whole country\n5:21 The shop price follows\n5:45 What it added up to\n6:17 Lights on\n\nKey sources\n• Business Standard (PTI): UJALA prices (Nov 2016): https://www.business-standard.com/article/pti-stories/retail-price-of-led-bulbs-under-govt-scheme-drops-to-rs-65-116112800638_1.html\n• Business Standard: the ₹38 tender (Nov 2016): https://www.business-standard.com/article/companies/historic-low-led-bulb-prices-may-distort-market-116111001347_1.html\n• PIB: seven years of UJALA (Jan 2022): https://pib.gov.in/PressReleasePage.aspx?PRID=1787594\n• CLASP: Lighting a Billion, the UJALA programme: https://www.clasp.ngo/report/net-zero-heroes/case-studies/lighting-a-billion-the-ujala-programs-transformational-impact-in-india/\n• US DOE Energy Saver: LED lighting: https://www.energy.gov/energysaver/led-lighting\n• Nobel Prize in Physics 2014: press release: https://www.nobelprize.org/prizes/physics/2014/press-release/\n• IEEE Spectrum: LED lighting, blue + yellow = white (Dec 2010): https://spectrum.ieee.org/semiconductors/optoelectronics/led-lighting-blue-yellow-white\n• Wikipedia: Haitz's law: https://en.wikipedia.org/wiki/Haitz%27s_law\n• US DOE SSL manufacturing R&D roadmap (Aug 2014): https://www1.eere.energy.gov/buildings/publications/pdfs/ssl/ssl_mfg_roadmap_aug2014.pdf\nFigures marked \"our calculation\" (one-eighth of the price, about 3 million LEDs in 2011, the 77% shop-price fall, about 130 units saved per bulb a year) are our own arithmetic from these sources. Company names appear only in the sources.\n\nCredits\nAll animation and the mascot Tik are our own. Sound effects are CC0. Narration uses a synthetic voice.\n\n#ledbulb #ujala #howitworks",
+  "tags": [
+    "led bulb price",
+    "why led bulbs are cheap",
+    "ujala scheme",
+    "how led bulb works",
+    "led vs incandescent",
+    "haitz law",
+    "eesl led bulb",
+    "blue led",
+    "energy saving bulb",
+    "India"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; animation is clearly non-realistic, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2027-01-01T19:30:00+05:30",
+  "chapters": [
+    {
+      "start": "0:00",
+      "seconds": 0.0,
+      "title": "The ₹310 bulb"
+    },
+    {
+      "start": "0:34",
+      "seconds": 34.27,
+      "title": "The bulb it replaced"
+    },
+    {
+      "start": "1:19",
+      "seconds": 79.21,
+      "title": "Inside an LED bulb"
+    },
+    {
+      "start": "2:40",
+      "seconds": 160.18,
+      "title": "Ten times cheaper every decade"
+    },
+    {
+      "start": "3:39",
+      "seconds": 219.66,
+      "title": "India before LEDs"
+    },
+    {
+      "start": "4:13",
+      "seconds": 253.09,
+      "title": "Buying for a whole country"
+    },
+    {
+      "start": "5:21",
+      "seconds": 321.68,
+      "title": "The shop price follows"
+    },
+    {
+      "start": "5:45",
+      "seconds": 345.68,
+      "title": "What it added up to"
+    },
+    {
+      "start": "6:17",
+      "seconds": 377.47,
+      "title": "Lights on"
+    }
+  ],
+  "_note": "Chapter times are estimates until the voice is rendered; the runner's metadata step re-times them from captions.srt."
+}
