@@ -1,0 +1,86 @@
+{
+  "video_file": "final.mp4",
+  "title": "Why a Pencil Costs Less Than ₹5 in India",
+  "title_alternatives": [
+    "The ₹4 Pencil: What You're Actually Paying For",
+    "Why Pencils Are So Cheap (It Starts in Kashmir)"
+  ],
+  "description": "A pack of ten school pencils costs about 40 rupees, so one pencil is about 4 rupees. We build the receipt for that pencil: poplar slats from one valley in Kashmir, a \"lead\" that is really graphite and clay, a machine that makes pencils in sandwiches, a factory output of millions a day, the GST that dropped to zero in September 2025, and how much a big stationery maker actually keeps.\n\nChapters\n0:00 Four rupees for all that\n0:28 The price tag\n0:44 A valley full of slats\n2:22 The lead that isn't lead\n3:10 The pencil sandwich\n3:44 A hundred a second\n4:14 The tax that vanished\n4:47 How much the maker keeps\n5:37 The receipt\n\nKey sources\n• Pack price snapshot (Nataraj 621, pack of 10): https://www.shaanstationery.com/nataraj-pencil-621-pack-of-10\n• Hindustan Pencils: international (8.5 million pencils a day): https://hindustanpencils.com/international\n• The Week: inside Ookhu, the pencil village of India (2024): https://www.theweek.in/theweek/specials/2024/02/03/inside-ookhu-the-pencil-village-of-india.html\n• Tribune India: Oukhoo, pencil village of India (2022): https://www.tribuneindia.com/news/j-k/oukhoo-pencil-village-of-india-in-pulwama-writes-its-own-growth-story-379804\n• NPR: the origin of pencil lead (2016): https://www.npr.org/sections/ed/2016/10/11/492999969/origin-of-pencil-lead\n• HowStuffWorks: how are pencils made: https://science.howstuffworks.com/innovation/science-questions/question465.htm\n• Free Press Journal: stationery items now free of GST (2025): https://www.freepressjournal.in/education/from-pencils-to-notebooks-here-are-key-stationery-items-now-free-of-gst-details\n• DOMS Industries annual report 2025-26: https://nsearchives.nseindia.com/annual_reports/AR_30310_DOMS_2025_2026_A_22875451_12082026190749.pdf\n• Wikipedia: Hindustan Pencils: https://en.wikipedia.org/wiki/Hindustan_Pencils\nFigures marked \"our calculation\" (price per pencil, pencils per second, tax per pencil, profit per 100 rupees) are our own arithmetic from these sources. Brands are named only as sources, not as endorsements.\n\nCredits\nAll animation and the mascot Tik are our own. Sound effects are CC0. Narration uses a synthetic voice.\n\n#pencil #howitsmade #india",
+  "tags": [
+    "pencil",
+    "how pencils are made",
+    "why pencils are cheap",
+    "pencil price india",
+    "kashmir pencil village",
+    "poplar slats",
+    "graphite",
+    "gst on pencils",
+    "stationery",
+    "India"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; animation is clearly non-realistic, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2026-12-22T19:30:00+05:30",
+  "chapters": [
+    {
+      "start": "0:00",
+      "seconds": 0.0,
+      "title": "Four rupees for all that"
+    },
+    {
+      "start": "0:28",
+      "seconds": 28.65,
+      "title": "The price tag"
+    },
+    {
+      "start": "0:44",
+      "seconds": 44.49,
+      "title": "A valley full of slats"
+    },
+    {
+      "start": "2:22",
+      "seconds": 142.92,
+      "title": "The lead that isn't lead"
+    },
+    {
+      "start": "3:10",
+      "seconds": 190.79,
+      "title": "The pencil sandwich"
+    },
+    {
+      "start": "3:44",
+      "seconds": 224.49,
+      "title": "A hundred a second"
+    },
+    {
+      "start": "4:14",
+      "seconds": 254.49,
+      "title": "The tax that vanished"
+    },
+    {
+      "start": "4:47",
+      "seconds": 287.87,
+      "title": "How much the maker keeps"
+    },
+    {
+      "start": "5:37",
+      "seconds": 337.08,
+      "title": "The receipt"
+    }
+  ],
+  "_note": "Chapter times are estimates until the voice is rendered; the runner's metadata step re-times them from captions.srt."
+}
