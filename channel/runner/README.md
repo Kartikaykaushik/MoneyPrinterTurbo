@@ -3,7 +3,7 @@
 One command runs stages 2–8 for the next N topics in `channel/backlog/topics.csv`:
 
 ```sh
-python channel/run.py                         # next 3 topics
+channel/run.sh                                # next 3 topics (wrapper for python channel/run.py)
 python channel/run.py --next 5 | --topic T003 T007 | --dry-run
 python channel/run.py status                  # where every topic stands (writes nothing)
 python channel/run.py approve script T003     # checkpoint: approve script.md as it is now
@@ -12,7 +12,9 @@ python channel/run.py check T003              # policy gate only, prints the rep
 ```
 
 Run it on the Mac from the repo root (`/Users/kartikaykaushik/Claude/YT Automation/moneyprinterturbo`) with
-`uv run python channel/run.py …` so Pillow (thumbnail similarity) is available. It needs no other packages.
+`channel/run.sh …` (same arguments as run.py): it runs `uv run python channel/run.py` with temp files and the
+npm/uv/pip caches in `YT Automation/_cache`, because Claude may only use its own folder on the Mac. Commands the
+runner starts get the same settings. Stdlib only; Pillow (thumbnail similarity) comes from MPT's environment.
 
 ## What each stage does
 
@@ -46,7 +48,7 @@ summary, `logs/bin_manifest.csv` every file moved to the bin. One runner at a ti
 
 **Cleanup.** After a video is scheduled, the upload staging folder, `narration.txt`, command logs, `review/`,
 `sample/`, earlier `.mp4` cuts, unreferenced `*_rN` revisions, MPT's task copy and `motion/public/voice.mp3`
-go to `~/.Trash` (else `channel/.bin`; or `cleanup.bin_dir` if set). Deliverables, sources, approvals and licence notes stay. Edit the lists
+go to the Mac's Trash (else `YT Automation/_bin`). Deliverables, sources, approvals and licence notes stay. Edit the lists
 under `cleanup` in `config/runner.json`.
 
 ## Setup on the Mac

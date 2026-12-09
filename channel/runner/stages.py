@@ -12,7 +12,7 @@ from pathlib import Path
 from . import policy
 from . import textutil as tu
 from .core import (CHANNEL, IST, REPO, Blocked, Config, Permanent, QuotaExceeded, Video, Waiting,
-                   next_slot, run_commands, set_topic_status, taken_dates)
+                   next_slot, run_commands, set_topic_status, taken_dates, work_dir, workspace_env)
 from .net import Yaa, json_block, llm_quality
 
 TOPICS = CHANNEL / "backlog" / "topics.csv"
@@ -50,7 +50,7 @@ def _values(ctx: Ctx, v: Video) -> dict:
 
 
 def _commands(ctx: Ctx, v: Video, name: str) -> None:
-    run_commands(ctx.cfg["commands"][name], _values(ctx, v), v.f("runner_commands.log"))
+    run_commands(ctx.cfg["commands"][name], _values(ctx, v), v.f("runner_commands.log"), workspace_env(ctx.cfg))
 
 
 # ------------------------------------------------------------------ stage 2
@@ -390,16 +390,10 @@ def upload(ctx: Ctx, v: Video) -> str:
 # ------------------------------------------------------------ cleanup (after 8)
 
 def _bin_dir(ctx: Ctx) -> Path:
-    """Where superseded files go; nothing is deleted outright. `cleanup.bin_dir` in runner.json (relative to the repo
-    root) wins when set.
-    Without it: the Mac's ~/.Trash when writable, else channel/.bin."""
-    cfg_dir = ctx.cfg.get("cleanup", {}).get("bin_dir")
-    if cfg_dir:
-        d = (REPO / cfg_dir).resolve()
-        d.mkdir(parents=True, exist_ok=True)
-        return d
+    """The Mac's Trash (kk OK'd it, 2026-12-09); without one, bin_dir inside the project folder.
+    Nothing is deleted outright."""
     trash = Path.home() / ".Trash"
-    return trash if trash.is_dir() and os.access(trash, os.W_OK) else CHANNEL / ".bin"
+    return trash if trash.is_dir() and os.access(trash, os.W_OK) else work_dir(ctx.cfg, "bin_dir")
 
 
 def cleanup_candidates(ctx: Ctx, v: Video) -> list[Path]:
