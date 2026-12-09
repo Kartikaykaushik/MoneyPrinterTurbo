@@ -8,7 +8,7 @@ const Icon: React.FC<{bg: string; ring: string}> = ({bg, ring}) => (
   <AbsoluteFill style={{background: bg, overflow: 'hidden'}}>
     <style>{fontFaces}</style>
     <div style={{position: 'absolute', left: 40, top: 40, width: 720, height: 720, borderRadius: 360, background: `radial-gradient(circle at 40% 35%, ${C.bg2}, ${ring})`}} />
-    <Tik x={400} y={545} scale={1.4} pose="cheer" lookX={0} cues={[]} withAudio={false} smile />
+    <Tik x={390} y={670} scale={1.42} pose="cheer" lookX={0} cues={[]} withAudio={false} smile />
   </AbsoluteFill>
 );
 export const IconSunny: React.FC = () => <Icon bg={C.snack} ring={C.bg} />;
