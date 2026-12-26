@@ -17,7 +17,7 @@ uniform vec3 tint; uniform vec3 warm; uniform vec3 cool; uniform float fire; uni
 float box(vec3 d, vec3 c, float w, float s){ return smoothstep(w, w + s, dot(d, normalize(c))); }
 // Studio around the stone: big soft lights, small hard ones, and dark gaps between them for contrast.
 vec3 studio(vec3 d){
-  vec3 c = mix(warm * .42, cool * .62, smoothstep(-.35, .75, d.y));
+  vec3 c = mix(warm * .85, cool * .95, smoothstep(-.35, .75, d.y));
   c += vec3(2.4) * box(d, vec3(.5, .9, .45), .86, .05);
   c += vec3(1.7) * box(d, vec3(-.9, .55, .3), .90, .04);
   c += vec3(1.5) * box(d, vec3(.2, .5, -1.), .91, .04);
@@ -25,7 +25,7 @@ vec3 studio(vec3 d){
   c += vec3(4.5) * box(d, vec3(.95, .5, -.2), .985, .006);
   c += vec3(3.5) * box(d, vec3(-.55, .35, -.8), .985, .006);
   float a = atan(d.z, d.x);
-  c *= mix(1., .16, smoothstep(.55, .9, sin(a * 5.) * .5 + .5) * smoothstep(.95, .3, abs(d.y)));
+  c *= mix(1., .2, smoothstep(.55, .9, sin(a * 5.) * .5 + .5) * smoothstep(.95, .3, abs(d.y)));
   return c;
 }
 vec3 toWorld(vec3 d){ return normalize(mat3(modelMatrix) * d); }
