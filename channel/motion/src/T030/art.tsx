@@ -131,7 +131,7 @@ export const Sparks: React.FC<{from: V3; start: number; n?: number}> = ({from, s
 
 /** Small source line, bottom left. */
 export const Source: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{position: 'absolute', left: 48, bottom: 30, fontSize: 24, fontWeight: 700, color: INK, opacity: 0.72}}>{children}</div>
+  <div style={{position: 'absolute', left: 40, bottom: 28, fontSize: 24, fontWeight: 700, color: INK, background: 'rgba(255,255,255,.82)', padding: '6px 14px', borderRadius: 10}}>{children}</div>
 );
 
 export const growth = (t: number, a: number, b: number) => ramp(t, a, b, 0, 1, (x) => x);

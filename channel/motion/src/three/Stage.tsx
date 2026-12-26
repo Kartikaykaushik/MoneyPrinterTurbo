@@ -92,14 +92,14 @@ export const GLOW = {
 let star: THREE.DataTexture | null = null;
 const starMap = () => {
   if (star) return star;
-  const n = 128, d = new Uint8Array(n * n * 4);
+  const n = 256, d = new Uint8Array(n * n * 4);
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const x = (i + 0.5) / n * 2 - 1, y = (j + 0.5) / n * 2 - 1, r = Math.hypot(x, y);
     const ray = Math.exp(-Math.abs(x) * 42) * (1 - Math.abs(y)) ** 2 + Math.exp(-Math.abs(y) * 42) * (1 - Math.abs(x)) ** 2;
     const v = Math.min(1, ray + Math.exp(-r * r * 60) + 0.25 * Math.exp(-r * r * 9)) * Math.max(0, 1 - r * r);
     d.set([255 * v, 255 * v, 255 * v, 255].map(Math.round), (j * n + i) * 4);
   }
-  star = new THREE.DataTexture(d, n, n); star.needsUpdate = true;
+  star = new THREE.DataTexture(d, n, n); star.magFilter = THREE.LinearFilter; star.minFilter = THREE.LinearMipmapLinearFilter; star.generateMipmaps = true; star.needsUpdate = true;
   return star;
 };
 /** Star-shaped flash of light; `on` is its strength 0–1. */

@@ -136,7 +136,7 @@ const Flood: React.FC = () => {
   ];
   const left = b - a, price = Math.max(423, 5450 * Math.exp(-2.55 * ramp(t, a + 0.1, b - 0.35, 0, 1, (x) => x)));
   return <Stage keys={keys} bg="radial-gradient(1200px 850px at 50% 40%, #ff9d8a, #ff5a5f 60%, #e63e55)" sun={[-4, 10, 5]} shadow={0.45}
-    underlay={<Pin keys={keys} at={[0, 2.85, -2.5]} size={11}><div style={{...big, fontSize: 210, letterSpacing: -9, color: '#fff', fontVariantNumeric: 'tabular-nums'}}>{usd(price)}</div></Pin>}>
+    overlay={<Pin keys={keys} at={[0, 2.85, -2.5]} size={11}><div style={{...big, fontSize: 210, letterSpacing: -9, color: '#fff', fontVariantNumeric: 'tabular-nums'}}>{usd(price)}</div></Pin>}>
     <Heap start={a - 1.1} gap={(left + 0.7) / 150} count={150} />
     <Glints center={[0, 0.65, 0.9]} r={1.7} n={12} seed={21} rate={1.5} />
   </Stage>;
