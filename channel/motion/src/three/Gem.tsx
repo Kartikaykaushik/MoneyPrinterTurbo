@@ -2,7 +2,7 @@
 // colour on the way out. No texture or model files: the studio lights it reflects are part of the shader.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {brilliant, hull, Plane, rough, tablet} from './gem';
+import {brilliant, hull, Plane, rough, tablet} from './gemShapes';
 
 const vert = `
 varying vec3 vP; varying vec3 vEye;
