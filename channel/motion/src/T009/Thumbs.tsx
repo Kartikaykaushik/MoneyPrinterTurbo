@@ -43,3 +43,13 @@ export const T009ThumbB: React.FC = () => (
     <Mascot x={1150} y={420} s={0.44} pose="point" />
   </Bg>
 );
+
+/** C: one huge lit bulb on near-black, one number. High contrast, bottom-right left clear for the duration badge. */
+export const T009ThumbC: React.FC = () => (
+  <AbsoluteFill style={{background: 'radial-gradient(620px 620px at 27% 40%, #ffd23f 0%, #7a5a12 38%, #0e1220 78%)', overflow: 'hidden'}}>
+    <style>{fontFaces}</style>
+    <div style={{position: 'absolute', left: 130, top: 80}}><LedBulb size={390} on={1} /></div>
+    <Txt size={290} color="#fff" style={{left: 610, top: 90, letterSpacing: -14}}>88%</Txt>
+    <Txt size={128} color="#ffd23f" style={{left: 622, top: 375, letterSpacing: -5}}>CHEAPER</Txt>
+  </AbsoluteFill>
+);

@@ -52,3 +52,14 @@ export const T022ThumbB: React.FC = () => (
     <Mascot x={1160} y={420} s={0.44} pose="shock" />
   </Bg>
 );
+
+/** C: one huge dead socket on red, two words. High contrast, bottom-right left clear for YouTube's duration badge. */
+export const T022ThumbC: React.FC = () => (
+  <AbsoluteFill style={{background: 'radial-gradient(900px 700px at 26% 50%, #ff4b3e, #8f0f1c)', overflow: 'hidden'}}>
+    <style>{fontFaces}</style>
+    <div style={{position: 'absolute', left: 40, top: 70}}><Socket size={560} k={0} on={false} /></div>
+    <Txt size={218} color={SPARK} style={{left: 610, top: 60, letterSpacing: -10}}>600M</Txt>
+    <Txt size={116} color="#fff" style={{left: 618, top: 290, letterSpacing: -5}}>PEOPLE</Txt>
+    <Txt size={116} color="#fff" style={{left: 618, top: 410, letterSpacing: -5}}>NO POWER</Txt>
+  </AbsoluteFill>
+);
