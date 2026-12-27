@@ -1,36 +1,35 @@
 // Props for the diamond video: price tags, price pillars, reactor, rocks, polishing wheel. All procedural.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {Gem} from '../three/Gem';
-import {GLOW, pop, ramp, rand, useT, V3} from '../three/Stage';
+import {GLOW, grain, pop, Print, ramp, rand, useT, V3} from '../three/Stage';
 
-export const MINED = '#2f6fed', LAB = '#ff4d5e', INK = '#1d2b53';
+export const MINED = '#3b5573', LAB = '#b86952', INK = '#262a33', BRASS = '#b59b70', STONE = '#e4dccf';
 
-/** Paper price tag on a string; swings after it lands at time `on`. */
-export const Tag: React.FC<{on: number; children: React.ReactNode; color: string; small?: string}> = ({on, children, color, small}) => {
-  const t = useT(), k = pop(t, on);
+/** Card price tag hanging on a string; drops in at time `on` and swings to rest. */
+export const Tag: React.FC<{on: number; at: V3; color: string; price: string; small: string}> = ({on, at, color, price, small}) => {
+  const t = useT();
   if (t < on) return null;
-  const swing = Math.exp(-1.5 * (t - on)) * Math.sin((t - on) * 9) * 7 + Math.sin(t * 1.6) * 0.8;
-  return (
-    <div style={{transformOrigin: '50% -500px', transform: `translateY(${(1 - k) * -420}px) rotate(${swing}deg)`, perspective: 900}}>
-      <svg width={430} height={250} viewBox="0 -70 430 250" style={{overflow: 'visible', filter: 'drop-shadow(0 16px 14px rgba(70,25,0,.35))'}}>
-        <path d="M215 26 V -900" stroke={INK} strokeWidth={5} fill="none" />
-        <path d="M150 0 H280 L330 34 H400 a22 22 0 0 1 22 22 V156 a22 22 0 0 1 -22 22 H30 a22 22 0 0 1 -22 -22 V56 a22 22 0 0 1 22 -22 H100 Z" fill="#fff" />
-        <path d="M8 150 H422 V156 a22 22 0 0 1 -22 22 H30 a22 22 0 0 1 -22 -22 Z" fill={color} />
-        <circle cx={215} cy={24} r={11} fill={color} />
-        <text x={215} y={small ? 100 : 128} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={82} letterSpacing={-3} fill={INK}>{children}</text>
-        {small && <text x={215} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={700} fontSize={23} letterSpacing={2} fill="#8b93a7">{small}</text>}
-      </svg>
-    </div>
-  );
+  const k = pop(t, on, 7, 10), swing = Math.exp(-1.5 * (t - on)) * Math.sin((t - on) * 7) * 0.09 + Math.sin(t * 1.6) * 0.008;
+  return <group position={[at[0], at[1] + 6 + (1 - k) * 2.2, at[2]]} rotation={[swing * 0.5, Math.sin(t * 0.9) * 0.05, swing]}>
+    <group position={[0, -6, 0]}>
+      <mesh position={[0, 3.36, 0]} castShadow><cylinderGeometry args={[0.012, 0.012, 6, 8]} /><meshStandardMaterial color="#6b5a45" roughness={0.9} /></mesh>
+      <Box size={[1.62, 0.8, 0.05]} color="#fbf8f2" r={0.025} rough={0.85} />
+      <Box size={[1.62, 0.1, 0.054]} position={[0, -0.35, 0]} color={color} r={0.02} rough={0.7} />
+      <mesh position={[0, 0.33, 0.028]}><torusGeometry args={[0.035, 0.012, 10, 32]} /><meshStandardMaterial color={BRASS} metalness={0.9} roughness={0.3} /></mesh>
+      <Print text={price} size={0.36} position={[0, 0.05, 0.03]} color={INK} />
+      <Print text={small} size={0.088} position={[0, -0.215, 0.03]} color="#7b7468" weight={700} spacing={0.06} />
+    </group>
+  </group>;
 };
 
-export const Box: React.FC<{size: V3; position?: V3; rotation?: V3; r?: number; color: string; rough?: number; metal?: number; emissive?: string; glow?: number; clip?: THREE.Plane[]}> = (
-  {size, position, rotation, r = 0.05, color, rough = 0.55, metal = 0, emissive = '#000000', glow = 0, clip}) => {
+export const Box: React.FC<{size: V3; position?: V3; rotation?: V3; r?: number; color: string; rough?: number; metal?: number; emissive?: string; glow?: number; clip?: THREE.Plane[]; bump?: number}> = (
+  {size, position, rotation, r = 0.05, color, rough = 0.55, metal = 0, emissive = '#000000', glow = 0, clip, bump = 0.4}) => {
   const geo = useMemo(() => new RoundedBoxGeometry(size[0], size[1], size[2], 4, r), [...size, r]);
   return <mesh geometry={geo} position={position} rotation={rotation} castShadow receiveShadow>
-    <meshStandardMaterial color={color} roughness={rough} metalness={metal} emissive={emissive} emissiveIntensity={glow} clippingPlanes={clip ?? null} clipShadows /></mesh>;
+    <meshStandardMaterial color={color} roughness={rough} metalness={metal} emissive={emissive} emissiveIntensity={glow} clippingPlanes={clip ?? null} clipShadows bumpMap={grain()} bumpScale={bump} roughnessMap={grain()} /></mesh>;
 };
 
 /** Round plinth under a stone. */
@@ -39,7 +38,7 @@ export const Plinth: React.FC<{position: V3; r: number; h: number; color: string
     const b = 0.05, p = [[0, 0], [r, 0], [r, h - b], [r - b * 0.3, h - b * 0.3], [r - b, h], [0, h]].map(([x, y]) => new THREE.Vector2(x, y));
     return new THREE.LatheGeometry(p, 96);
   }, [r, h]);
-  return <mesh geometry={geo} position={position} castShadow receiveShadow><meshStandardMaterial color={color} roughness={0.5} side={THREE.DoubleSide} /></mesh>;
+  return <mesh geometry={geo} position={position} castShadow receiveShadow><meshPhysicalMaterial color={color} roughness={0.5} roughnessMap={grain()} bumpMap={grain(1, 2)} bumpScale={0.8} clearcoat={0.25} clearcoatRoughness={0.35} side={THREE.DoubleSide} /></mesh>;
 };
 
 const ABOVE_FLOOR = [new THREE.Plane(new THREE.Vector3(0, 1, 0), 0)];
@@ -56,19 +55,22 @@ export const Pillar: React.FC<{x: number; full: number; height: number; color: s
   </group>
 );
 
+const smooth = (g: THREE.BufferGeometry) => { const uv = g.attributes.uv; const m = mergeVertices(new THREE.BufferGeometry().setAttribute('position', g.attributes.position).setAttribute('uv', uv), 1e-4); m.computeVertexNormals(); return m; };
+
 /** Weathered rock: an icosahedron pushed around by noise. */
 export const Rock: React.FC<{position: V3; size: number; seed: number; color: string; glow?: number}> = ({position, size, seed, color, glow = 0}) => {
   const geo = useMemo(() => {
-    const g = new THREE.IcosahedronGeometry(1, 3), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3();
+    const g = new THREE.IcosahedronGeometry(1, 13), p = g.attributes.position as THREE.BufferAttribute, v = new THREE.Vector3();
     for (let i = 0; i < p.count; i++) {
       v.fromBufferAttribute(p, i).normalize();
       const n = Math.sin(v.x * 3.1 + seed) * Math.sin(v.y * 2.7 + seed * 2) * Math.sin(v.z * 3.3 + seed * 3) + 0.35 * Math.sin(v.x * 8 + seed) * Math.sin(v.y * 7) * Math.sin(v.z * 9);
-      v.multiplyScalar(1 + 0.34 * n); p.setXYZ(i, v.x, v.y, v.z);
+      const fine = Math.abs(Math.sin(v.x * 17 + seed * 3) * Math.sin(v.y * 19 + seed) * Math.sin(v.z * 15)) * 0.12 + Math.abs(Math.sin(v.x * 6 + v.y * 7 + seed)) * 0.1;
+      v.multiplyScalar(1 + 0.34 * n - fine); p.setXYZ(i, v.x, v.y, v.z);
     }
-    g.computeVertexNormals(); return g;
+    return smooth(g);
   }, [seed]);
   return <mesh geometry={geo} position={position} scale={size} rotation={[seed, seed * 2, 0]} castShadow receiveShadow>
-    <meshStandardMaterial color={color} roughness={0.85} flatShading emissive="#ff5a00" emissiveIntensity={glow} /></mesh>;
+    <meshStandardMaterial color={color} roughness={0.95} map={grain(1, 3)} bumpMap={grain(1, 3)} bumpScale={6} emissive="#c9702e" emissiveIntensity={glow} /></mesh>;
 };
 
 /** Ball of glowing gas over the seeds. */
@@ -110,7 +112,7 @@ export const Heap: React.FC<{start: number; gap: number; count: number; r?: numb
     if (d > 0.75) return null;
     const y = d > 0 ? p[1] + drop * (1 - (1 - d / 0.75) ** 2) : p[1] + 0.22 * Math.exp(9 * d) * Math.abs(Math.sin(d * 14));
     const spin = Math.max(d, 0) * 6;
-    return <Gem key={i} position={[p[0], y, p[2]]} scale={r * 0.95} gain={1.1} warm="#ffb0a0" cool="#cfe4ff"
+    return <Gem key={i} position={[p[0], y, p[2]]} scale={r * 0.95} warm="#d9cbbb" cool="#e6eef8"
       rotation={[(rand(i, 3) - 0.5) * 1.5 + spin, rand(i, 4) * 6 + t * 0.12, (rand(i, 5) - 0.5) * 1.5 + spin * 0.6]} />;
   })}</>;
 };
@@ -131,7 +133,7 @@ export const Sparks: React.FC<{from: V3; start: number; n?: number}> = ({from, s
 
 /** Small source line, bottom left. */
 export const Source: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{position: 'absolute', left: 40, bottom: 28, fontSize: 24, fontWeight: 700, color: INK, background: 'rgba(255,255,255,.82)', padding: '6px 14px', borderRadius: 10}}>{children}</div>
+  <div style={{position: 'absolute', left: 40, bottom: 28, fontSize: 24, fontWeight: 700, color: INK, opacity: 0.6}}>{children}</div>
 );
 
 export const growth = (t: number, a: number, b: number) => ramp(t, a, b, 0, 1, (x) => x);

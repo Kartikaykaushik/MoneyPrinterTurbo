@@ -1,12 +1,13 @@
 // 3D stage for the channel's videos: one canvas per shot, a keyframed camera that never fully stops, soft shadows on a
 // floor that takes the background's colour, and flat labels pinned to points in the 3D scene.
-import React, {useLayoutEffect, useMemo} from 'react';
+import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Easing, getInputProps, interpolate, staticFile, useCurrentFrame, useDelayRender} from 'remotion';
 import {FPS} from '../kit';
+import {Backdrop, Film} from './Film';
 
 export type V3 = [number, number, number];
 export type CamKey = {t: number; pos: V3; look: V3; fov?: number; ease?: (x: number) => number};
@@ -66,22 +67,81 @@ export const Pin: React.FC<{keys: CamKey[]; at: V3; size?: number; children: Rea
 };
 
 export const Stage: React.FC<{
-  keys: CamKey[]; bg: string; children: React.ReactNode; overlay?: React.ReactNode; underlay?: React.ReactNode; floor?: number | null; shadow?: number;
-  sun?: V3; sunColor?: string; sunPower?: number; ambient?: number; env?: number; reach?: number;
-}> = ({keys, bg, children, overlay, underlay, floor = 0, shadow = 0.32, sun = [4, 9, 5], sunColor = '#fff4e0', sunPower = 2.1, ambient = 0.35, env = 0.42, reach = 9}) => (
-  <AbsoluteFill style={{background: bg}}>
-    {underlay}
-    <ThreeCanvas flat width={W} height={H} shadows={{type: THREE.VSMShadowMap}} gl={{antialias: true, alpha: true}}>
-      <Rig keys={keys} env={env} />
-      <ambientLight intensity={ambient} />
-      <directionalLight position={sun} color={sunColor} intensity={sunPower} castShadow shadow-mapSize={[2048, 2048]} shadow-radius={9} shadow-blurSamples={16}
-        shadow-bias={-0.0004} shadow-camera-left={-reach} shadow-camera-right={reach} shadow-camera-top={reach} shadow-camera-bottom={-reach} shadow-camera-far={40} />
-      {floor !== null && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, floor, 0]} receiveShadow><planeGeometry args={[120, 120]} /><shadowMaterial opacity={shadow} color="#3a1500" /></mesh>}
-      {children}
-    </ThreeCanvas>
-    {overlay}
-  </AbsoluteFill>
-);
+  keys: CamKey[]; bg: Backdrop; children: React.ReactNode; overlay?: React.ReactNode; floor?: number | null; shadow?: number;
+  sun?: V3; sunColor?: string; sunPower?: number; sunSize?: number; sky?: number; env?: number; reach?: number;
+  focus?: V3; lens?: number;
+}> = ({keys, bg, children, overlay, floor = 0, shadow = 0.6, sun = [4, 9, 5], sunColor = '#fff1dc', sunPower = 1.9, sunSize = 1.3, sky = 1.1, env = 0.45, reach = 9, focus, lens = 0.004}) => {
+  const frame = useCurrentFrame();
+  const {exposures = EXPOSURES} = getInputProps() as {exposures?: number};
+  const ready = useFonts();
+  const sunRef = useRef<THREE.DirectionalLight>(null), skyRef = useRef<THREE.DirectionalLight>(null);
+  const now = cameraAt(keys, frame / FPS), aim = focus ?? now.look;
+  const aperture = lens * Math.hypot(...now.pos.map((v, i) => v - aim[i])); // same softness at any distance
+  const box = {'shadow-camera-left': -reach, 'shadow-camera-right': reach, 'shadow-camera-top': reach, 'shadow-camera-bottom': -reach, 'shadow-camera-far': 40, 'shadow-bias': -0.0006, 'shadow-normalBias': 0.02} as object;
+  return (
+    <AbsoluteFill style={{background: bg.outer}}>
+      {ready && <ThreeCanvas flat width={W} height={H} dpr={Math.max(1, window.devicePixelRatio)} shadows={{type: THREE.PCFShadowMap}} gl={{antialias: false, alpha: false, preserveDrawingBuffer: true}}>
+        <Rig keys={keys} env={env} />
+        <directionalLight ref={sunRef} position={sun} color={sunColor} intensity={sunPower} castShadow shadow-mapSize={[2048, 2048]} shadow-radius={2} {...box} />
+        <directionalLight ref={skyRef} position={[0, 12, 0]} color="#eef3ff" intensity={sky} castShadow shadow-mapSize={[1024, 1024]} shadow-radius={3} {...box} />
+        {floor !== null && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, floor, 0]} receiveShadow><planeGeometry args={[120, 120]} /><shadowMaterial opacity={shadow} color="#1f1710" /></mesh>}
+        {children}
+        <Film n={exposures} bg={bg} focus={new THREE.Vector3(...aim)} aperture={aperture} sun={new THREE.Vector3(...sun)} sunSize={sunSize} sunRef={sunRef} skyRef={skyRef} seed={frame % 61} />
+      </ThreeCanvas>}
+      {overlay}
+    </AbsoluteFill>
+  );
+};
+
+/** Exposures averaged into each frame. `--props='{"exposures":8}'` makes a fast draft. */
+export const EXPOSURES = 32;
+
+const useFonts = () => {
+  const {delayRender, continueRender} = useDelayRender();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const hold = delayRender('Loading Inter for 3D labels');
+    Promise.all([['700', 'Bold'], ['800', 'ExtraBold']].map(([weight, name]) => new FontFace('Inter3D', `url(${staticFile(`fonts/Inter-${name}.otf`)})`, {weight}).load()))
+      .then((all) => { all.forEach((x) => (document.fonts as unknown as Set<FontFace>).add(x)); setReady(true); continueRender(hold); });
+  }, []);
+  return ready;
+};
+
+/** Text printed on a surface: real geometry, so it takes the scene's focus and perspective. `size` is the cap line height in world units. */
+export const Print: React.FC<{text: string; size: number; position: V3; rotation?: V3; color?: string; weight?: 700 | 800; opacity?: number; spacing?: number; align?: 'center' | 'left'}> = (
+  {text, size, position, rotation, color = '#ffffff', weight = 800, opacity = 1, spacing = -0.03, align = 'center'}) => {
+  const {map, ratio} = useMemo(() => {
+    const px = 200, c = document.createElement('canvas'), x = c.getContext('2d')!;
+    const set = () => { x.font = `${weight} ${px}px Inter3D`; (x as unknown as {letterSpacing: string}).letterSpacing = `${spacing * px}px`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; };
+    set(); c.width = Math.ceil(x.measureText(text).width + px * 0.2); c.height = px * 1.3; set();
+    x.fillStyle = '#fff'; x.fillText(text, c.width / 2, px * 1.01);
+    const m = new THREE.CanvasTexture(c); m.anisotropy = 8; m.generateMipmaps = true;
+    return {map: m, ratio: c.width / c.height};
+  }, [text, weight, spacing]);
+  useEffect(() => () => map.dispose(), [map]);
+  const h = size * 1.3;
+  return <mesh position={align === 'left' ? [position[0] + (h * ratio) / 2, position[1], position[2]] : position} rotation={rotation}><planeGeometry args={[h * ratio, h]} />
+    <meshBasicMaterial color={color} alphaMap={map} transparent opacity={opacity} depthWrite={false} polygonOffset polygonOffsetFactor={-2} /></mesh>;
+};
+
+/** Repeating cloud noise for bump and roughness, so no surface is perfectly clean. `stretch` > 1 gives brushed metal. */
+export const grain = (stretch = 1, repeat = 1) => {
+  const key = `${stretch}/${repeat}`;
+  if (grains.has(key)) return grains.get(key)!;
+  const n = 256, d = new Uint8Array(n * n * 4), at = (x: number, y: number, p: number) => rand((x % p) * 57 + (y % p) * 131 + p, 7);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    let v = 0, a = 0.5;
+    for (const p of [8, 16, 32, 64, 128]) {
+      const x = i / n * p, y = ((j / n) * p * stretch) % p, xi = Math.floor(x), yi = Math.floor(y), s = (q: number) => q * q * (3 - 2 * q), u = s(x - xi), w = s(y - yi);
+      v += a * mix(mix(at(xi, yi, p), at(xi + 1, yi, p), u), mix(at(xi, yi + 1, p), at(xi + 1, yi + 1, p), u), w); a *= 0.6;
+    }
+    const q = Math.round(Math.min(1, v / 1.15) * 255); d.set([q, q, q, 255], (j * n + i) * 4);
+  }
+  const m = new THREE.DataTexture(d, n, n); m.wrapS = m.wrapT = THREE.RepeatWrapping; m.repeat.set(repeat, repeat);
+  m.magFilter = THREE.LinearFilter; m.minFilter = THREE.LinearMipmapLinearFilter; m.generateMipmaps = true; m.anisotropy = 8; m.needsUpdate = true;
+  grains.set(key, m); return m;
+};
+const grains = new Map<string, THREE.DataTexture>();
 
 /** Adds light without touching the canvas's alpha, so glows work over the CSS background too. */
 export const GLOW = {
@@ -109,11 +169,11 @@ export const Glint: React.FC<{position: V3; size: number; on: number; color?: st
   return <sprite position={position} scale={size * (0.5 + 0.5 * on)}><spriteMaterial map={map} color={new THREE.Color(color).multiplyScalar(on)} {...GLOW} depthTest={false} toneMapped={false} /></sprite>;
 };
 /** Flashes scattered over a stone of radius r. */
-export const Glints: React.FC<{center: V3; r: number; n?: number; seed?: number; rate?: number}> = ({center, r, n = 5, seed = 0, rate = 0.9}) => {
+export const Glints: React.FC<{center: V3; r: number; n?: number; seed?: number; rate?: number}> = ({center, r, n = 5, seed = 0, rate = 0.7}) => {
   const t = useT();
   return <>{Array.from({length: n}).map((_, i) => {
     const ph = t * rate + rand(i, seed) * 7, k = Math.floor(ph), a = rand(k * 13 + i, seed) * Math.PI * 2, d = 0.35 + 0.6 * rand(k * 7 + i, seed + 2);
-    return <Glint key={i} on={Math.max(0, Math.sin((ph - k) * Math.PI)) ** 8} size={r * (0.6 + rand(k + i, seed + 5) * 0.8)}
+    return <Glint key={i} on={Math.max(0, Math.sin((ph - k) * Math.PI)) ** 8} size={r * (0.35 + rand(k + i, seed + 5) * 0.5)}
       position={[center[0] + Math.cos(a) * r * d, center[1] + 0.12 * r + Math.sin(a) * r * d * 0.4, center[2] + Math.sin(a) * r * d * 0.8 + 0.2 * r]} />;
   })}</>;
 };
@@ -126,7 +186,7 @@ export const Caustic: React.FC<{position: V3; r: number; spin: number; on?: numb
     fragmentShader: `varying vec2 v; uniform float spin; uniform float on;
       float w(float a, float r, float o){ return pow(abs(cos(a*4.+spin+o)), 26.)*smoothstep(.2,.42,r) + pow(abs(cos(a*6.5-spin*.7+o)), 40.)*smoothstep(.35,.6,r); }
       void main(){ float r=length(v), a=atan(v.y,v.x); float f=smoothstep(1.,.35,r);
-      vec3 c=vec3(w(a,r,0.),w(a,r,.07),w(a,r,.14))*f*.75; gl_FragColor=vec4(c*on,1.); }`,
+      vec3 c=vec3(w(a,r,0.),w(a,r,.07),w(a,r,.14))*f*.4; gl_FragColor=vec4(c*on,1.); }`,
   }), []);
   mat.uniforms.spin.value = spin; mat.uniforms.on.value = on;
   return <mesh position={position} rotation={[-Math.PI / 2, 0, 0]} material={mat}><planeGeometry args={[r * 2, r * 2]} /></mesh>;

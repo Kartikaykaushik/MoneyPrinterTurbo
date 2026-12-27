@@ -14,14 +14,14 @@ export const T030Opening: React.FC = () => {
   const t = useCurrentFrame() / 30;
   const n = Math.max(0, SHOTS.findLastIndex((s) => s.from <= t + 1e-6));
   const El = SHOTS[n].el;
-  const push = n ? 1 + 0.07 * Math.exp(-14 * (t - SHOTS[n].from)) : 1; // each cut lands with a small push
+  const push = n ? 1 + 0.035 * Math.exp(-14 * (t - SHOTS[n].from)) : 1; // each cut lands with a small push
   const have = new Set(getStaticFiles().map((f) => f.name));
   const speaking = (x: number) => CUES.some((c) => x >= c.start && x <= c.end);
   return (
-    <AbsoluteFill style={{fontFamily: 'Inter', background: '#ffb627'}}>
+    <AbsoluteFill style={{fontFamily: 'Inter', background: '#cdbfa9'}}>
       <style>{fontFaces}</style>
       <AbsoluteFill style={{transform: `scale(${push})`}}><El key={n} /></AbsoluteFill>
-      <Captions cues={CUES} highlight={HOT} />
+      <Captions cues={CUES} highlight={HOT} size={48} bg="rgba(34,36,42,.82)" hotColor="#f0c987" />
       {hasVoice() && <Audio src={staticFile('voice.mp3')} />}
       {FX.filter((x) => have.has(x.file)).map((x, i) => (
         <Sequence key={i} from={Math.round(x.t * 30)} durationInFrames={90}>

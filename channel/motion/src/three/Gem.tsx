@@ -2,6 +2,7 @@
 // colour on the way out. No texture or model files: the studio lights it reflects are part of the shader.
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
+import {wave} from './Film';
 import {brilliant, hull, Plane, rough, tablet} from './gemShapes';
 
 const vert = `
@@ -13,11 +14,11 @@ const frag = (n: number) => `
 precision highp float;
 varying vec3 vP; varying vec3 vEye;
 uniform vec4 planes[${n}]; uniform mat4 modelMatrix;
-uniform vec3 tint; uniform vec3 warm; uniform vec3 cool; uniform float fire; uniform float gain;
+uniform vec3 tint; uniform vec3 warm; uniform vec3 cool; uniform float fire; uniform float gain; uniform float wave;
 float box(vec3 d, vec3 c, float w, float s){ return smoothstep(w, w + s, dot(d, normalize(c))); }
 // Studio around the stone: big soft lights, small hard ones, and dark gaps between them for contrast.
 vec3 studio(vec3 d){
-  vec3 c = mix(warm * .85, cool * .95, smoothstep(-.35, .75, d.y));
+  vec3 c = mix(warm * .5, cool * .62, smoothstep(-.35, .75, d.y));
   c += vec3(2.4) * box(d, vec3(.5, .9, .45), .86, .05);
   c += vec3(1.7) * box(d, vec3(-.9, .55, .3), .90, .04);
   c += vec3(1.5) * box(d, vec3(.2, .5, -1.), .91, .04);
@@ -25,7 +26,7 @@ vec3 studio(vec3 d){
   c += vec3(4.5) * box(d, vec3(.95, .5, -.2), .985, .006);
   c += vec3(3.5) * box(d, vec3(-.55, .35, -.8), .985, .006);
   float a = atan(d.z, d.x);
-  c *= mix(1., .2, smoothstep(.55, .9, sin(a * 5.) * .5 + .5) * smoothstep(.95, .3, abs(d.y)));
+  c *= mix(1., .06, smoothstep(.55, .9, sin(a * 5.) * .5 + .5) * smoothstep(.95, .3, abs(d.y)));
   return c;
 }
 vec3 toWorld(vec3 d){ return normalize(mat3(modelMatrix) * d); }
@@ -57,13 +58,10 @@ void main(){
   for (int i = 0; i < ${n}; i++) { float s = dot(planes[i].xyz, vP) - planes[i].w; if (s > best) { best = s; nrm = planes[i].xyz; } }
   float cosI = max(dot(-d, nrm), 0.);
   float f = .17 + .83 * pow(1. - cosI, 5.);
-  vec3 c;
-  c.r = through(vP, refract(d, nrm, 1. / (2.42 - fire)), 2.42 - fire).r;
-  c.g = through(vP, refract(d, nrm, 1. / 2.42), 2.42).g;
-  c.b = through(vP, refract(d, nrm, 1. / (2.42 + fire)), 2.42 + fire).b;
-  c = mix(c * tint, studio(toWorld(reflect(d, nrm))), f) * gain;
-  c = c / (1. + c * .32);
-  gl_FragColor = vec4(pow(clamp(c, 0., 1.), vec3(.85)), 1.);
+  float ior = 2.42 + fire * (wave * 2. - 1.); // one colour of light per exposure; Film.tsx averages them back to white
+  vec3 hue = 1. + cos(6.28318 * (wave - vec3(1., 3., 5.) / 6.));
+  vec3 c = through(vP, refract(d, nrm, 1. / ior), ior) * hue;
+  gl_FragColor = vec4(mix(c * tint, studio(toWorld(reflect(d, nrm))), f) * gain, 1.);
 }`;
 
 const CUTS: Record<string, {planes: Plane[]; geo?: THREE.BufferGeometry}> = {
@@ -72,12 +70,12 @@ const CUTS: Record<string, {planes: Plane[]; geo?: THREE.BufferGeometry}> = {
 export type Cut = 'brilliant' | 'rough' | 'tablet';
 export const gemGeometry = (cut: Cut) => (CUTS[cut].geo ??= hull(CUTS[cut].planes));
 
-export const gemMaterial = (cut: Cut, {tint = '#ffffff', warm = '#ffd9a0', cool = '#a9d4ff', fire = 0.05, gain = 1} = {}) => {
+export const gemMaterial = (cut: Cut, {tint = '#ffffff', warm = '#ffd9a0', cool = '#a9d4ff', fire = 0.05, gain = 0.95} = {}) => {
   const {planes} = CUTS[cut];
   return new THREE.ShaderMaterial({
     vertexShader: vert, fragmentShader: frag(planes.length),
     uniforms: {
-      planes: {value: planes.map((p) => new THREE.Vector4(...p))}, fire: {value: fire}, gain: {value: gain},
+      planes: {value: planes.map((p) => new THREE.Vector4(...p))}, fire: {value: fire}, gain: {value: gain}, wave,
       tint: {value: new THREE.Color(tint)}, warm: {value: new THREE.Color(warm)}, cool: {value: new THREE.Color(cool)},
     },
   });
