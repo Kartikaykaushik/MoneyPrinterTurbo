@@ -69,7 +69,7 @@ const Pillars: React.FC = () => {
     <Print text={String(Math.floor(year))} size={3} position={[0.4, Math.max(3.2, hM * 0.5 + 3 - 2.2 * ramp(t, T.fall, stop)), -5]} color="#ffffff" opacity={0.75} spacing={-0.05} />
     <Print text={usd(mined)} size={0.36} position={[-1.5, hM - 0.5, 0.765]} />
     {hL > 0.95 ? <Print text={usd(lab)} size={0.36} position={[1.5, hL - 0.5, 0.765]} />
-      : <Print text={usd(lab)} size={0.95 + 0.2 * Math.exp(-6 * Math.max(0, t - stop))} position={[3.75, 0.62, 0.3]} color={LAB} />}
+      : <Print text={usd(lab)} size={0.95 + 0.2 * Math.exp(-6 * Math.max(0, t - stop))} position={[4.05, 0.62, 0.3]} color={LAB} />}
     <Pillar x={-1.5} full={6.538} height={hM} color={MINED} light="#4d698a" />
     <Pillar x={1.5} full={5.45} height={hL} color={LAB} light="#c57f69" />
     {stone(-1.5, hM, 0)}{stone(1.5, hL, 1)}

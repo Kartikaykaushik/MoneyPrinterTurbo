@@ -15,8 +15,8 @@ export type Backdrop = {inner: string; outer: string; center?: [number, number]}
 
 export const Film: React.FC<{
   n: number; bg: Backdrop; focus: THREE.Vector3; aperture: number; sun: THREE.Vector3; sunSize: number;
-  sunRef: React.RefObject<THREE.DirectionalLight>; skyRef: React.RefObject<THREE.DirectionalLight>; seed: number;
-}> = ({n, bg, focus, aperture, sun, sunSize, sunRef, skyRef, seed}) => {
+  sunRef: React.RefObject<THREE.DirectionalLight>; skyRef: React.RefObject<THREE.DirectionalLight>; seed: number; onFirst: () => void;
+}> = ({n, bg, focus, aperture, sun, sunSize, sunRef, skyRef, seed, onFirst}) => {
   const {gl, scene, camera} = useThree();
   const kit = useMemo(() => {
     const size = gl.getDrawingBufferSize(new THREE.Vector2());
@@ -42,7 +42,7 @@ export const Film: React.FC<{
   }, [gl]);
   useEffect(() => () => { for (const k of ['one', 'sum', 'a', 'b'] as const) kit[k].dispose(); }, [kit]);
 
-  useFrame(() => {
+  const draw = () => {
     const cam = camera as THREE.PerspectiveCamera, {size} = kit;
     const home = cam.position.clone(), dir = focus.clone().sub(home).normalize(), quat = cam.quaternion.clone();
     const dist = Math.max(0.1, focus.clone().sub(home).dot(new THREE.Vector3(0, 0, -1).applyQuaternion(quat)));
@@ -82,6 +82,11 @@ export const Film: React.FC<{
     o.t.value = kit.sum.texture; o.b.value = kit.a.texture; o.inner.value.set(bg.inner); o.outer.value.set(bg.outer); o.seed.value = seed;
     o.c.value.set(bg.center?.[0] ?? 0.5, bg.center?.[1] ?? 0.6);
     gl.setRenderTarget(null); kit.out.render(gl); gl.autoClear = autoClear;
-  }, 1);
+  };
+  useFrame(draw, 1);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => { draw(); requestAnimationFrame(onFirst); });
+    return () => cancelAnimationFrame(id);
+  }, []);
   return null;
 };

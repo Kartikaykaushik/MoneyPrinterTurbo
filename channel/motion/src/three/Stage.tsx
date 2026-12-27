@@ -74,6 +74,11 @@ export const Stage: React.FC<{
   const frame = useCurrentFrame();
   const {exposures = EXPOSURES} = getInputProps() as {exposures?: number};
   const ready = useFonts();
+  // A shot that has just been cut to must not be captured before its first picture exists. Taken while rendering,
+  // because an effect runs too late.
+  const {delayRender, continueRender} = useDelayRender();
+  const [hold] = useState(() => delayRender('First picture of a new shot'));
+  useEffect(() => () => continueRender(hold), []);
   const sunRef = useRef<THREE.DirectionalLight>(null), skyRef = useRef<THREE.DirectionalLight>(null);
   const now = cameraAt(keys, frame / FPS), aim = focus ?? now.look;
   const aperture = lens * Math.hypot(...now.pos.map((v, i) => v - aim[i])); // same softness at any distance
@@ -86,7 +91,7 @@ export const Stage: React.FC<{
         <directionalLight ref={skyRef} position={[0, 12, 0]} color="#eef3ff" intensity={sky} castShadow shadow-mapSize={[1024, 1024]} shadow-radius={3} {...box} />
         {floor !== null && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, floor, 0]} receiveShadow><planeGeometry args={[120, 120]} /><shadowMaterial opacity={shadow} color="#1f1710" /></mesh>}
         {children}
-        <Film n={exposures} bg={bg} focus={new THREE.Vector3(...aim)} aperture={aperture} sun={new THREE.Vector3(...sun)} sunSize={sunSize} sunRef={sunRef} skyRef={skyRef} seed={frame % 61} />
+        <Film n={exposures} bg={bg} focus={new THREE.Vector3(...aim)} aperture={aperture} sun={new THREE.Vector3(...sun)} sunSize={sunSize} sunRef={sunRef} skyRef={skyRef} seed={frame % 61} onFirst={() => continueRender(hold)} />
       </ThreeCanvas>}
       {overlay}
     </AbsoluteFill>
@@ -97,12 +102,10 @@ export const Stage: React.FC<{
 export const EXPOSURES = 32;
 
 const useFonts = () => {
-  const {delayRender, continueRender} = useDelayRender();
   const [ready, setReady] = useState(false);
   useEffect(() => {
-    const hold = delayRender('Loading Inter for 3D labels');
     Promise.all([['700', 'Bold'], ['800', 'ExtraBold']].map(([weight, name]) => new FontFace('Inter3D', `url(${staticFile(`fonts/Inter-${name}.otf`)})`, {weight}).load()))
-      .then((all) => { all.forEach((x) => (document.fonts as unknown as Set<FontFace>).add(x)); setReady(true); continueRender(hold); });
+      .then((all) => { all.forEach((x) => (document.fonts as unknown as Set<FontFace>).add(x)); setReady(true); });
   }, []);
   return ready;
 };
