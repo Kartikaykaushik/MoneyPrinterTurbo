@@ -172,7 +172,7 @@ export const Glint: React.FC<{position: V3; size: number; on: number; color?: st
 export const Glints: React.FC<{center: V3; r: number; n?: number; seed?: number; rate?: number}> = ({center, r, n = 5, seed = 0, rate = 0.7}) => {
   const t = useT();
   return <>{Array.from({length: n}).map((_, i) => {
-    const ph = t * rate + rand(i, seed) * 7, k = Math.floor(ph), a = rand(k * 13 + i, seed) * Math.PI * 2, d = 0.35 + 0.6 * rand(k * 7 + i, seed + 2);
+    const ph = t * rate + rand(i, seed) * 7, k = Math.floor(ph), a = rand(k * 13 + i, seed) * Math.PI * 2, d = 0.15 + 0.5 * rand(k * 7 + i, seed + 2);
     return <Glint key={i} on={Math.max(0, Math.sin((ph - k) * Math.PI)) ** 8} size={r * (0.35 + rand(k + i, seed + 5) * 0.5)}
       position={[center[0] + Math.cos(a) * r * d, center[1] + 0.12 * r + Math.sin(a) * r * d * 0.4, center[2] + Math.sin(a) * r * d * 0.8 + 0.2 * r]} />;
   })}</>;
