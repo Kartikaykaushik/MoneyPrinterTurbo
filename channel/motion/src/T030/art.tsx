@@ -131,9 +131,43 @@ export const Sparks: React.FC<{from: V3; start: number; n?: number}> = ({from, s
   })}</>;
 };
 
+/** Reactor floor with its seeds; `grow(i)` is the height of crystal i, `lift` raises them off the plate. */
+export const Bed: React.FC<{grow: (i: number) => number; lift?: number}> = ({grow, lift = 0}) => <>
+    <mesh position={[0, -0.22, 0]} castShadow receiveShadow><cylinderGeometry args={[2.35, 2.5, 0.5, 96]} /><meshStandardMaterial color="#b4b7be" metalness={0.95} roughness={0.42} roughnessMap={grain(6)} /></mesh>
+    <mesh position={[0, 0.06, 0]} receiveShadow><cylinderGeometry args={[1.95, 1.95, 0.08, 96]} /><meshStandardMaterial color="#55575f" metalness={0.85} roughness={0.5} roughnessMap={grain(6)} /></mesh>
+    {Array.from({length: 16}).map((_, i) => <mesh key={i} position={[Math.cos(i * Math.PI / 8) * 2.17, 0.05, Math.sin(i * Math.PI / 8) * 2.17]} castShadow><cylinderGeometry args={[0.07, 0.07, 0.09, 6]} /><meshStandardMaterial color="#eef0f7" metalness={0.9} roughness={0.25} /></mesh>)}
+    {Array.from({length: 25}).map((_, i) => {
+      const x = (i % 5) - 2, z = Math.floor(i / 5) - 2;
+      if (Math.hypot(x, z) > 2.5) return null;
+      const h = grow(i);
+      if (h <= 0) return null;
+      return <Gem key={i} cut="tablet" position={[x * 0.62, 0.1 + lift + 0.32 * 0.26 * h * 3.1, z * 0.62]} rotation={[0, 0, 0]} scale={[0.29, 0.26 * h * 3.1, 0.29]} warm="#c9b4dd" cool="#f4efff" />;
+    })}
+</>;
+
+/** Spinning polishing wheel, and the arm that holds a stone on it. */
+export const Lap: React.FC<{spin: number}> = ({spin}) => <>
+    <group rotation={[0, spin, 0]}>
+      <mesh position={[0, 0, 0]} castShadow receiveShadow><cylinderGeometry args={[3, 3, 0.3, 128]} /><meshStandardMaterial color="#8b8f95" metalness={0.95} roughness={0.5} roughnessMap={grain(8)} bumpMap={grain(8)} bumpScale={0.3} /></mesh>
+      {Array.from({length: 5}).map((_, i) => <mesh key={i} position={[0, 0.152, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.9 + i * 0.44, 0.93 + i * 0.44, 128]} /><meshStandardMaterial color="#5f6369" metalness={0.9} roughness={0.45} /></mesh>)}
+      <mesh position={[0, 0.25, 0]} castShadow><cylinderGeometry args={[0.42, 0.5, 0.3, 6]} /><meshStandardMaterial color={BRASS} metalness={0.95} roughness={0.3} /></mesh>
+    </group>
+    <mesh position={[0, -0.33, 0]} castShadow receiveShadow><cylinderGeometry args={[3.3, 3.45, 0.34, 96]} /><meshStandardMaterial color={INK} roughness={0.5} /></mesh>
+</>;
+export const Arm: React.FC<{position: V3; turn?: number; color?: string}> = ({position, turn = 0, color = INK}) => (
+    <group position={position} rotation={[0, turn, 0]}>
+      <Gem position={[0, 0, 0]} rotation={[0.12, 0.5, 0.72]} scale={0.6} warm="#d3d8cd" cool="#f3f7fa" />
+      <group rotation={[0, 0, 0.72]}>
+        <mesh position={[0, 0.42, 0]} castShadow><cylinderGeometry args={[0.2, 0.34, 0.36, 32]} /><meshStandardMaterial color={BRASS} metalness={0.95} roughness={0.28} /></mesh>
+        <mesh position={[0, 1.0, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 1, 24]} /><meshStandardMaterial color="#eef1f6" metalness={0.9} roughness={0.22} /></mesh>
+      </group>
+      <Box size={[3.6, 0.26, 0.42]} position={[-2.65, 1.2, 0]} color={color} r={0.1} rough={0.4} />
+    </group>
+);
+
 /** Small source line, bottom left. */
 export const Source: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <div style={{position: 'absolute', left: 40, bottom: 28, fontSize: 24, fontWeight: 700, color: '#fff', background: 'rgba(34,36,42,.62)', padding: '6px 14px', borderRadius: 9}}>{children}</div>
+  <div style={{position: 'absolute', left: 40, bottom: 28, maxWidth: 560, lineHeight: 1.25, fontSize: 24, fontWeight: 700, color: '#fff', background: 'rgba(34,36,42,.62)', padding: '6px 14px', borderRadius: 9}}>{children}</div>
 );
 
 export const growth = (t: number, a: number, b: number) => ramp(t, a, b, 0, 1, (x) => x);

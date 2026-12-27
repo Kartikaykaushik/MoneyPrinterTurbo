@@ -1,7 +1,7 @@
 # Script: Why diamonds are suddenly so cheap
 
 - Topic T030 · Format **Priced** · Target length ~7 min at the voice's ~178 wpm
-- Status: DRAFT for kk's approval. Written 2026-12-26 from `research.md`.
+- Status: approved by kk 2026-12-27. Written 2026-12-26 from `research.md`.
 - Voice: Edge TTS `en-US-AndrewMultilingualNeural`. VO is written as **spoken**; $ and % on screen only.
 - `[C#]` = claim ID in research.md. Derived numbers say "by our calculation" on screen.
 - Cue key: **3D** scene in `channel/motion/src/T030` · **ON-SCREEN** text · **SFX** soft CC0.

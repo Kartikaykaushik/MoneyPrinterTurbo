@@ -3,13 +3,13 @@ import React from 'react';
 import * as THREE from 'three';
 import {Easing} from 'remotion';
 import {Gem} from '../three/Gem';
-import {CamKey, Caustic, Glints, grain, mix, Pin, Print, ramp, rand, Stage, useT, V3} from '../three/Stage';
-import {Box, BRASS, growth, Heap, INK, LAB, MINED, Pillar, Plasma, Plinth, Rock, Source, Sparks, STONE, Tag} from './art';
-import {at, SECONDS} from './timing';
+import {CamKey, Caustic, Glints, mix, Pin, Print, ramp, rand, Stage, useT, V3} from '../three/Stage';
+import {Arm, Bed, Box, BRASS, growth, Heap, INK, LAB, Lap, MINED, Pillar, Plasma, Plinth, Rock, Source, Sparks, STONE, Tag} from './art';
+import {at} from './timing';
 
 const T = {
   same: 0, tagA: at('3,700'), tagB: at('about 420'), pillars: at('Ten years ago'), old: at('the cheap one cost'), fall: at('In this video') - 0.42,
-  earth: at('a stone from deep'), reactor: at('got a rival'), heap: at('Why the price of that rival'), drag: at('Why it dragged'), wheel: at('And what all of this'), end: SECONDS,
+  earth: at('a stone from deep'), reactor: at('got a rival'), heap: at('Why the price of that rival'), drag: at('Why it dragged'), wheel: at('And what all of this'), end: at("Let's put them side by side"),
 };
 export type Shot = {from: number; el: React.FC};
 const big: React.CSSProperties = {fontFamily: 'Inter', fontWeight: 800, letterSpacing: -4, whiteSpace: 'nowrap'};
@@ -105,15 +105,7 @@ const Reactor: React.FC = () => {
   ];
   return <Stage keys={keys} bg={{inner: '#8a849c', outer: '#34313f'}} floor={-0.5} sun={[-3, 8, 4]}
     overlay={<div style={{...big, position: 'absolute', left: 110, top: 80, fontSize: 96, letterSpacing: -3, color: '#fff'}}>Day {Math.max(1, Math.round(g * 45))}</div>}>
-    <mesh position={[0, -0.22, 0]} castShadow receiveShadow><cylinderGeometry args={[2.35, 2.5, 0.5, 96]} /><meshStandardMaterial color="#b4b7be" metalness={0.95} roughness={0.42} roughnessMap={grain(6)} /></mesh>
-    <mesh position={[0, 0.06, 0]} receiveShadow><cylinderGeometry args={[1.95, 1.95, 0.08, 96]} /><meshStandardMaterial color="#55575f" metalness={0.85} roughness={0.5} roughnessMap={grain(6)} /></mesh>
-    {Array.from({length: 16}).map((_, i) => <mesh key={i} position={[Math.cos(i * Math.PI / 8) * 2.17, 0.05, Math.sin(i * Math.PI / 8) * 2.17]} castShadow><cylinderGeometry args={[0.07, 0.07, 0.09, 6]} /><meshStandardMaterial color="#eef0f7" metalness={0.9} roughness={0.25} /></mesh>)}
-    {Array.from({length: 25}).map((_, i) => {
-      const x = (i % 5) - 2, z = Math.floor(i / 5) - 2;
-      if (Math.hypot(x, z) > 2.5) return null;
-      const h = 0.12 + 0.62 * g * (0.86 + 0.14 * rand(i));
-      return <Gem key={i} cut="tablet" position={[x * 0.62, 0.1 + 0.32 * 0.26 * h * 3.1, z * 0.62]} rotation={[0, 0, 0]} scale={[0.29, 0.26 * h * 3.1, 0.29]} warm="#c9b4dd" cool="#f4efff" />;
-    })}
+    <Bed grow={(k) => 0.12 + 0.62 * g * (0.86 + 0.14 * rand(k))} />
     <Plasma position={[0, 1.35, 0]} r={1.25} on={0.9} />
     {Array.from({length: 70}).map((_, i) => {
       const u = (t * (0.5 + rand(i) * 0.5) + rand(i, 1)) % 1, r = 1.6 * Math.sqrt(rand(i, 2)), q = rand(i, 3) * 6.28 + t * 0.5;
@@ -185,20 +177,8 @@ const Wheel: React.FC = () => {
     {t: b, pos: [3.6, 3.6, 7.2], look: [0.3, 0.6, 0], fov: 34},
   ];
   return <Stage keys={keys} bg={{inner: '#ebece6', outer: '#98a294'}} sun={[-4, 9, 5]} floor={-0.5}>
-    <group rotation={[0, -t * 14, 0]}>
-      <mesh position={[0, 0, 0]} castShadow receiveShadow><cylinderGeometry args={[3, 3, 0.3, 128]} /><meshStandardMaterial color="#8b8f95" metalness={0.95} roughness={0.5} roughnessMap={grain(8)} bumpMap={grain(8)} bumpScale={0.3} /></mesh>
-      {Array.from({length: 5}).map((_, i) => <mesh key={i} position={[0, 0.152, 0]} rotation={[-Math.PI / 2, 0, 0]}><ringGeometry args={[0.9 + i * 0.44, 0.93 + i * 0.44, 128]} /><meshStandardMaterial color="#5f6369" metalness={0.9} roughness={0.45} /></mesh>)}
-      <mesh position={[0, 0.25, 0]} castShadow><cylinderGeometry args={[0.42, 0.5, 0.3, 6]} /><meshStandardMaterial color={BRASS} metalness={0.95} roughness={0.3} /></mesh>
-    </group>
-    <mesh position={[0, -0.33, 0]} castShadow receiveShadow><cylinderGeometry args={[3.3, 3.45, 0.34, 96]} /><meshStandardMaterial color={INK} roughness={0.5} /></mesh>
-    <group position={[0.75, 0.68 + lower + buzz, 0.9]}>
-      <Gem position={[0, 0, 0]} rotation={[0.12, 0.5, 0.72]} scale={0.6} warm="#d3d8cd" cool="#f3f7fa" />
-      <group rotation={[0, 0, 0.72]}>
-        <mesh position={[0, 0.42, 0]} castShadow><cylinderGeometry args={[0.2, 0.34, 0.36, 32]} /><meshStandardMaterial color={BRASS} metalness={0.95} roughness={0.28} /></mesh>
-        <mesh position={[0, 1.0, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 1, 24]} /><meshStandardMaterial color="#eef1f6" metalness={0.9} roughness={0.22} /></mesh>
-      </group>
-      <Box size={[3.6, 0.26, 0.42]} position={[-2.65, 1.2, 0]} color={INK} r={0.1} rough={0.4} />
-    </group>
+    <Lap spin={-t * 14} />
+    <Arm position={[0.75, 0.68 + lower + buzz, 0.9]} />
     <Sparks from={[0.95, 0.22, 0.9]} start={touch} />
     <Glints center={[0.75, 0.8 + lower, 1.1]} r={0.55} n={5} seed={41} rate={1.3} />
   </Stage>;

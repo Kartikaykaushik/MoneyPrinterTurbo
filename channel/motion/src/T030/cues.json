@@ -1,62 +1,852 @@
 [
 {
 "start": 0.1,
-"end": 2.362,
+"end": 2.417,
 "text": "These two diamonds look exactly the same"
 },
 {
-"start": 2.762,
-"end": 5.712,
+"start": 2.817,
+"end": 4.728,
 "text": "One sells for about 3,700 dollars"
 },
 {
-"start": 6.112,
-"end": 6.762,
+"start": 5.128,
+"end": 5.881,
 "text": "The other one"
 },
 {
-"start": 6.975,
-"end": 8.2,
-"text": "about 420"
+"start": 6.281,
+"end": 8.481,
+"text": "about 420. And here's the strange part"
 },
 {
-"start": 8.612,
-"end": 9.738,
-"text": "And here's the strange part"
-},
-{
-"start": 10.138,
-"end": 10.962,
+"start": 8.881,
+"end": 9.634,
 "text": "Ten years ago"
 },
 {
-"start": 11.25,
-"end": 13.712,
-"text": "the cheap one cost more than 5,000"
+"start": 10.034,
+"end": 12.061,
+"text": "the cheap one cost more than 5,000."
 },
 {
-"start": 14.1,
-"end": 14.938,
+"start": 12.961,
+"end": 13.714,
 "text": "In this video"
 },
 {
-"start": 15.188,
-"end": 19.55,
+"start": 14.114,
+"end": 18.747,
 "text": "we'll see how a stone from deep inside the Earth got a rival that grows in weeks"
 },
 {
-"start": 19.962,
-"end": 21.85,
+"start": 19.147,
+"end": 21.29,
 "text": "Why the price of that rival collapsed"
 },
 {
-"start": 22.262,
-"end": 24.375,
+"start": 21.69,
+"end": 24.123,
 "text": "Why it dragged mined diamonds down with it"
 },
 {
-"start": 24.775,
-"end": 30.35,
+"start": 24.523,
+"end": 30.025,
 "text": "And what all of this means for the one city that polishes almost every diamond you've ever seen"
+},
+{
+"start": 30.925,
+"end": 32.488,
+"text": "Let's put them side by side"
+},
+{
+"start": 32.888,
+"end": 34.047,
+"text": "Both are pure carbon"
+},
+{
+"start": 34.447,
+"end": 35.047,
+"text": "In both"
+},
+{
+"start": 35.447,
+"end": 38.574,
+"text": "the atoms are locked into the same cube-shaped pattern"
+},
+{
+"start": 38.974,
+"end": 42.333,
+"text": "That pattern is what bends the light and makes the sparkle"
+},
+{
+"start": 43.233,
+"end": 45.724,
+"text": "So this isn't a real diamond and a fake one"
+},
+{
+"start": 46.124,
+"end": 47.282,
+"text": "They're both diamond"
+},
+{
+"start": 47.682,
+"end": 51.157,
+"text": "Hold them under a lamp and even a jeweller can't tell by eye"
+},
+{
+"start": 52.057,
+"end": 52.81,
+"text": "A machine can"
+},
+{
+"start": 53.21,
+"end": 54.947,
+"text": "The two kinds grow differently"
+},
+{
+"start": 55.347,
+"end": 56.853,
+"text": "and that leaves tiny flaws"
+},
+{
+"start": 57.253,
+"end": 59.164,
+"text": "down at the level of single atoms"
+},
+{
+"start": 59.564,
+"end": 62.17,
+"text": "A lab scanner reads them in under two seconds"
+},
+{
+"start": 62.57,
+"end": 66.508,
+"text": "Then the lab writes the answer on the edge of the stone with a laser"
+},
+{
+"start": 66.908,
+"end": 68.704,
+"text": "in letters far too small to see"
+},
+{
+"start": 69.604,
+"end": 71.168,
+"text": "That's the whole difference"
+},
+{
+"start": 71.568,
+"end": 72.784,
+"text": "A few misplaced atoms"
+},
+{
+"start": 73.184,
+"end": 74.747,
+"text": "and more than 3,000 dollars"
+},
+{
+"start": 75.147,
+"end": 76.769,
+"text": "To see where that money went"
+},
+{
+"start": 77.169,
+"end": 78.791,
+"text": "look at how each one is born"
+},
+{
+"start": 79.691,
+"end": 80.849,
+"text": "The mined one is old"
+},
+{
+"start": 81.249,
+"end": 83.681,
+"text": "Some diamonds formed billions of years ago"
+},
+{
+"start": 84.081,
+"end": 86.398,
+"text": "long before there was anyone to want one"
+},
+{
+"start": 86.798,
+"end": 88.999,
+"text": "Most grew at least 150 kilometres down"
+},
+{
+"start": 89.399,
+"end": 91.715,
+"text": "The only reason we have any is that rare"
+},
+{
+"start": 92.115,
+"end": 94.027,
+"text": "violent eruptions carried them up"
+},
+{
+"start": 94.427,
+"end": 96.627,
+"text": "And then somebody had to find the spot"
+},
+{
+"start": 97.027,
+"end": 97.627,
+"text": "and dig"
+},
+{
+"start": 98.527,
+"end": 99.975,
+"text": "The other one starts here"
+},
+{
+"start": 100.375,
+"end": 101.244,
+"text": "A steel chamber"
+},
+{
+"start": 101.644,
+"end": 104.134,
+"text": "heated to around a thousand degrees Celsius"
+},
+{
+"start": 104.534,
+"end": 106.793,
+"text": "On the floor sit thin slices of diamond"
+},
+{
+"start": 107.193,
+"end": 107.888,
+"text": "called seeds"
+},
+{
+"start": 108.288,
+"end": 109.504,
+"text": "The air is pumped out"
+},
+{
+"start": 109.904,
+"end": 110.831,
+"text": "In goes hydrogen"
+},
+{
+"start": 111.231,
+"end": 112.447,
+"text": "with a little methane"
+},
+{
+"start": 112.847,
+"end": 115.511,
+"text": "the same gas that burns on many kitchen stoves"
+},
+{
+"start": 116.411,
+"end": 117.975,
+"text": "Then microwaves hit the gas"
+},
+{
+"start": 118.375,
+"end": 120.749,
+"text": "and it lights up as a glowing purple ball"
+},
+{
+"start": 121.149,
+"end": 122.539,
+"text": "The methane breaks apart"
+},
+{
+"start": 122.939,
+"end": 125.024,
+"text": "and its carbon drifts down like snow"
+},
+{
+"start": 125.424,
+"end": 126.235,
+"text": "onto the seeds"
+},
+{
+"start": 126.635,
+"end": 127.851,
+"text": "It lands atom by atom"
+},
+{
+"start": 128.251,
+"end": 129.699,
+"text": "copying the pattern below"
+},
+{
+"start": 130.599,
+"end": 134.885,
+"text": "One crystal studied by gem scientists grew to 17 carats in about six weeks"
+},
+{
+"start": 135.285,
+"end": 135.885,
+"text": "No mine"
+},
+{
+"start": 136.285,
+"end": 136.922,
+"text": "No eruption"
+},
+{
+"start": 137.322,
+"end": 138.364,
+"text": "And when it's done"
+},
+{
+"start": 138.764,
+"end": 140.907,
+"text": "you clean the chamber and start again"
+},
+{
+"start": 141.807,
+"end": 142.444,
+"text": "Quick break"
+},
+{
+"start": 142.844,
+"end": 143.444,
+"text": "I'm Tik"
+},
+{
+"start": 143.844,
+"end": 146.451,
+"text": "and I follow the money behind everyday things"
+},
+{
+"start": 146.851,
+"end": 150.673,
+"text": "We've already followed electricity from a power plant to your plug"
+},
+{
+"start": 151.073,
+"end": 153.621,
+"text": "and found out why a pressure cooker whistles"
+},
+{
+"start": 154.021,
+"end": 156.743,
+"text": "If you like knowing what's behind the price tag"
+},
+{
+"start": 157.143,
+"end": 157.743,
+"text": "subscribe"
+},
+{
+"start": 158.143,
+"end": 160.17,
+"text": "and have a look at our other videos"
+},
+{
+"start": 160.57,
+"end": 161.17,
+"text": "Now"
+},
+{
+"start": 161.57,
+"end": 162.844,
+"text": "back to those diamonds"
+},
+{
+"start": 163.744,
+"end": 165.076,
+"text": "To understand the crash"
+},
+{
+"start": 165.476,
+"end": 168.141,
+"text": "you have to know what was holding the price up"
+},
+{
+"start": 169.041,
+"end": 170.662,
+"text": "For most of the last century"
+},
+{
+"start": 171.062,
+"end": 174.711,
+"text": "one company controlled about 90 percent of the world's diamonds"
+},
+{
+"start": 175.111,
+"end": 177.833,
+"text": "And when one seller has nearly all of something"
+},
+{
+"start": 178.233,
+"end": 181.186,
+"text": "it gets to decide how much of it the shops ever see"
+},
+{
+"start": 182.086,
+"end": 184.577,
+"text": "The company also needed people to want them"
+},
+{
+"start": 184.977,
+"end": 188.336,
+"text": "In 1940, only one American bride in ten had a diamond ring"
+},
+{
+"start": 188.736,
+"end": 189.778,
+"text": "Then came a slogan"
+},
+{
+"start": 190.178,
+"end": 191.337,
+"text": "just four words long"
+},
+{
+"start": 191.737,
+"end": 192.895,
+"text": "A diamond is forever"
+},
+{
+"start": 193.295,
+"end": 194.917,
+"text": "By 1980, it was eight in ten"
+},
+{
+"start": 195.817,
+"end": 197.554,
+"text": "So the price stood on two legs"
+},
+{
+"start": 197.954,
+"end": 199.054,
+"text": "Everyone wanted one"
+},
+{
+"start": 199.454,
+"end": 201.366,
+"text": "and there were never quite enough"
+},
+{
+"start": 202.266,
+"end": 205.393,
+"text": "Labs had actually been making diamonds since the 1950s"
+},
+{
+"start": 205.793,
+"end": 206.393,
+"text": "and clear"
+},
+{
+"start": 206.793,
+"end": 208.415,
+"text": "gem-sized ones since the 70s"
+},
+{
+"start": 208.815,
+"end": 211.015,
+"text": "They just cost too much to bother with"
+},
+{
+"start": 211.415,
+"end": 212.015,
+"text": "Then"
+},
+{
+"start": 212.415,
+"end": 213.516,
+"text": "about ten years ago"
+},
+{
+"start": 213.916,
+"end": 216.175,
+"text": "colourless lab diamonds got good enough"
+},
+{
+"start": 216.575,
+"end": 217.501,
+"text": "and cheap enough"
+},
+{
+"start": 217.901,
+"end": 218.501,
+"text": "to sell"
+},
+{
+"start": 218.901,
+"end": 220.639,
+"text": "And one of those legs was gone"
+},
+{
+"start": 221.539,
+"end": 222.139,
+"text": "At first"
+},
+{
+"start": 222.539,
+"end": 224.566,
+"text": "it looked like a wonderful business"
+},
+{
+"start": 224.966,
+"end": 228.73,
+"text": "In 2016, a one carat lab diamond sold for more than 5,000 dollars"
+},
+{
+"start": 229.13,
+"end": 230.578,
+"text": "not far below a mined one"
+},
+{
+"start": 231.478,
+"end": 233.1,
+"text": "So everybody bought reactors"
+},
+{
+"start": 233.5,
+"end": 234.947,
+"text": "mostly in China and India"
+},
+{
+"start": 235.347,
+"end": 236.1,
+"text": "Ten years ago"
+},
+{
+"start": 236.5,
+"end": 240.612,
+"text": "the world made less than 1 million carats of lab diamonds for jewellery"
+},
+{
+"start": 241.012,
+"end": 241.612,
+"text": "Last year"
+},
+{
+"start": 242.012,
+"end": 243.344,
+"text": "it was about 25 million"
+},
+{
+"start": 244.244,
+"end": 246.735,
+"text": "You can't open a new diamond mine in a year"
+},
+{
+"start": 247.135,
+"end": 249.22,
+"text": "You can fill a factory with reactors"
+},
+{
+"start": 249.62,
+"end": 251.299,
+"text": "And once you've paid for them"
+},
+{
+"start": 251.699,
+"end": 252.915,
+"text": "you keep them running"
+},
+{
+"start": 253.315,
+"end": 254.647,
+"text": "even as the price falls"
+},
+{
+"start": 255.047,
+"end": 256.495,
+"text": "So the price kept falling"
+},
+{
+"start": 257.395,
+"end": 258.438,
+"text": "At the factory end"
+},
+{
+"start": 258.838,
+"end": 262.313,
+"text": "prices are down about 90 percent since 2019. Early this year"
+},
+{
+"start": 262.713,
+"end": 263.313,
+"text": "a big"
+},
+{
+"start": 263.713,
+"end": 268.23,
+"text": "nearly flawless 3 carat stone was selling to the trade for 126 dollars a carat"
+},
+{
+"start": 269.13,
+"end": 271.91,
+"text": "It's the same thing that happened to televisions"
+},
+{
+"start": 272.31,
+"end": 275.206,
+"text": "Once a factory can turn out as many as people want"
+},
+{
+"start": 275.606,
+"end": 278.328,
+"text": "being hard to get stops being part of the price"
+},
+{
+"start": 279.228,
+"end": 281.139,
+"text": "But the mined ones are still rare"
+},
+{
+"start": 281.539,
+"end": 283.566,
+"text": "So why did they get cheaper as well"
+},
+{
+"start": 284.466,
+"end": 286.03,
+"text": "Because buyers had a choice"
+},
+{
+"start": 286.43,
+"end": 287.03,
+"text": "Last year"
+},
+{
+"start": 287.43,
+"end": 291.194,
+"text": "six in ten engagement rings sold in America had a lab-grown stone"
+},
+{
+"start": 291.594,
+"end": 294.432,
+"text": "And many couples didn't pocket all of the savings"
+},
+{
+"start": 294.832,
+"end": 295.759,
+"text": "They went bigger"
+},
+{
+"start": 296.159,
+"end": 299.286,
+"text": "The average lab stone in those rings is about 2 carats"
+},
+{
+"start": 299.686,
+"end": 301.25,
+"text": "against 1.6 for a mined one"
+},
+{
+"start": 302.15,
+"end": 303.482,
+"text": "It wasn't only the labs"
+},
+{
+"start": 303.882,
+"end": 305.561,
+"text": "Shoppers in China bought less"
+},
+{
+"start": 305.961,
+"end": 307.062,
+"text": "and stocks piled up"
+},
+{
+"start": 307.462,
+"end": 308.736,
+"text": "But look at the result"
+},
+{
+"start": 309.136,
+"end": 312.958,
+"text": "The biggest name in mined diamonds tracks its prices with an index"
+},
+{
+"start": 313.358,
+"end": 315.385,
+"text": "In 2006, it stood at 100. This year"
+},
+{
+"start": 315.785,
+"end": 320.013,
+"text": "it was 69. One of its mines in South Africa has been paused for two years"
+},
+{
+"start": 320.913,
+"end": 323.288,
+"text": "It even tried selling lab diamonds itself"
+},
+{
+"start": 323.688,
+"end": 326.004,
+"text": "It started in 2018, and gave up in 2025."
+},
+{
+"start": 326.904,
+"end": 328.815,
+"text": "Now follow either stone backwards"
+},
+{
+"start": 329.215,
+"end": 331.069,
+"text": "and you end up in the same place"
+},
+{
+"start": 331.469,
+"end": 332.069,
+"text": "Surat"
+},
+{
+"start": 332.469,
+"end": 333.975,
+"text": "on the west coast of India"
+},
+{
+"start": 334.375,
+"end": 337.154,
+"text": "Of every fifteen natural diamonds mined on Earth"
+},
+{
+"start": 337.554,
+"end": 339.871,
+"text": "about fourteen are cut and polished here"
+},
+{
+"start": 340.771,
+"end": 344.014,
+"text": "The polishing wheel doesn't care where a stone came from"
+},
+{
+"start": 344.414,
+"end": 345.515,
+"text": "It's the same wheel"
+},
+{
+"start": 345.915,
+"end": 346.783,
+"text": "the same angles"
+},
+{
+"start": 347.183,
+"end": 348.631,
+"text": "and the same steady hands"
+},
+{
+"start": 349.031,
+"end": 350.769,
+"text": "And in the last financial year"
+},
+{
+"start": 351.169,
+"end": 352.153,
+"text": "trade reports say"
+},
+{
+"start": 352.553,
+"end": 353.538,
+"text": "something flipped"
+},
+{
+"start": 353.938,
+"end": 357.297,
+"text": "India exported more carats of lab diamonds than mined ones"
+},
+{
+"start": 358.197,
+"end": 359.761,
+"text": "But count the money instead"
+},
+{
+"start": 360.161,
+"end": 362.941,
+"text": "The mined stones earned about 12 billion dollars"
+},
+{
+"start": 363.341,
+"end": 366.178,
+"text": "The lab ones earned 1. For each carat that leaves"
+},
+{
+"start": 366.578,
+"end": 369.416,
+"text": "the lab stone brings in less than a tenth as much"
+},
+{
+"start": 369.816,
+"end": 371.148,
+"text": "More diamonds than ever"
+},
+{
+"start": 371.548,
+"end": 373.054,
+"text": "and less money in each one"
+},
+{
+"start": 373.954,
+"end": 374.554,
+"text": "So"
+},
+{
+"start": 374.954,
+"end": 376.344,
+"text": "back to our two diamonds"
+},
+{
+"start": 376.744,
+"end": 377.344,
+"text": "Same atoms"
+},
+{
+"start": 377.744,
+"end": 378.439,
+"text": "Same sparkle"
+},
+{
+"start": 378.839,
+"end": 380.75,
+"text": "One is priced like something rare"
+},
+{
+"start": 381.15,
+"end": 383.93,
+"text": "and the other like something we know how to make"
+},
+{
+"start": 384.83,
+"end": 386.278,
+"text": "The diamond didn't change"
+},
+{
+"start": 386.678,
+"end": 389.284,
+"text": "What changed is how many of them there can be"
+},
+{
+"start": 390.184,
+"end": 392.095,
+"text": "Next time you look at a price tag"
+},
+{
+"start": 392.495,
+"end": 394.233,
+"text": "ask what it's really measuring"
+},
+{
+"start": 394.633,
+"end": 395.559,
+"text": "The thing itself"
+},
+{
+"start": 395.959,
+"end": 398.044,
+"text": "or how hard it is to get another one"
+},
+{
+"start": 398.444,
+"end": 399.044,
+"text": "I'm Tik"
+},
+{
+"start": 399.444,
+"end": 400.776,
+"text": "See you in the next one"
 }
 ]

@@ -6,14 +6,18 @@ import {wave} from './Film';
 import {brilliant, hull, Plane, rough, tablet} from './gemShapes';
 
 const vert = `
-varying vec3 vP; varying vec3 vEye;
-void main(){ vP = position; vEye = (inverse(modelMatrix) * vec4(cameraPosition,1.)).xyz;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
+varying vec3 vP; varying vec3 vEye; varying mat3 vM;
+void main(){ mat4 m = modelMatrix;
+  #ifdef USE_INSTANCING
+    m = m * instanceMatrix;
+  #endif
+  vP = position; vM = mat3(m); vEye = (inverse(m) * vec4(cameraPosition,1.)).xyz;
+  gl_Position = projectionMatrix * viewMatrix * m * vec4(position,1.); }`;
 
 const frag = (n: number) => `
 precision highp float;
-varying vec3 vP; varying vec3 vEye;
-uniform vec4 planes[${n}]; uniform mat4 modelMatrix;
+varying vec3 vP; varying vec3 vEye; varying mat3 vM;
+uniform vec4 planes[${n}];
 uniform vec3 tint; uniform vec3 warm; uniform vec3 cool; uniform float fire; uniform float gain; uniform float wave;
 float box(vec3 d, vec3 c, float w, float s){ return smoothstep(w, w + s, dot(d, normalize(c))); }
 // Studio around the stone: big soft lights, small hard ones, and dark gaps between them for contrast.
@@ -29,7 +33,7 @@ vec3 studio(vec3 d){
   c *= mix(1., .06, smoothstep(.55, .9, sin(a * 5.) * .5 + .5) * smoothstep(.95, .3, abs(d.y)));
   return c;
 }
-vec3 toWorld(vec3 d){ return normalize(mat3(modelMatrix) * d); }
+vec3 toWorld(vec3 d){ return normalize(vM * d); }
 float exitT(vec3 o, vec3 d, out vec3 nrm){
   float t = 1e5; nrm = vec3(0., 1., 0.);
   for (int i = 0; i < ${n}; i++) {
