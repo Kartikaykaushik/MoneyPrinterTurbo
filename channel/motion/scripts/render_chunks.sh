@@ -13,7 +13,9 @@ for ((a = 0; a <= last; a += step)); do
   b=$((a + step - 1 < last ? a + step - 1 : last))
   part=$(printf '%s/part_%06d.mp4' "$work" "$a")
   if [ ! -f "$part" ]; then
-    npx remotion render "$work/bundle" "$comp" "$part.tmp.mp4" --frames="$a-$b" --muted --crf=16 --jpeg-quality=97 --color-space=bt709 "${opts[@]}"
+    npx remotion render "$work/bundle" "$comp" "$part.tmp.mp4" --frames="$a-$b" --muted --crf=16 --jpeg-quality=97 --color-space=bt709 "${opts[@]}" --log=verbose 2>&1 | tee "$part.log"
+    # After a GPU crash Remotion carries on with an empty 3D scene, so such a piece must not count as finished.
+    if grep -qiE 'context lost|context was lost|GPU process exited' "$part.log"; then echo "GPU crashed in $a-$b"; exit 1; fi
     mv "$part.tmp.mp4" "$part"
   fi
   echo "file '$(basename "$part")'" >> "$work/list.txt"

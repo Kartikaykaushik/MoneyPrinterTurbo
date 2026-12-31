@@ -11,6 +11,8 @@ export const wave = {value: 0.5};
 const halton = (i: number, b: number) => { let f = 1, r = 0; for (let k = i; k > 0; k = Math.floor(k / b)) { f /= b; r += f * (k % b); } return r; };
 const quad = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 
+const STRIPS = 4, px = new Uint16Array(4);
+
 export type Backdrop = {inner: string; outer: string; center?: [number, number]};
 
 export const Film: React.FC<{
@@ -65,7 +67,17 @@ export const Film: React.FC<{
       wave.value = (i + 0.5) / n;
       if (sunRef.current) { const a = u(3) * Math.PI * 2, s = sunSize * Math.sqrt(u(2)); sunRef.current.position.set(sun.x + s * Math.cos(a), sun.y + s * 0.3 * Math.sin(a * 2), sun.z + s * Math.sin(a)); }
       if (skyRef.current) { const a = (i * 2.399963) % (Math.PI * 2), c = Math.sqrt(1 - (i + 0.5) / n * 0.92), s = Math.sqrt(1 - c * c); skyRef.current.position.set(12 * s * Math.cos(a) + focus.x, 12 * c + focus.y, 12 * s * Math.sin(a) + focus.z); skyRef.current.target.position.copy(focus); skyRef.current.target.updateMatrixWorld(); }
-      gl.setRenderTarget(kit.one); gl.render(scene, cam);
+      // Drawn in strips, waiting for each: macOS kills the GPU process when one job (a close-up stone at 4K) takes too long.
+      // Reading a pixel is the only real wait, because Chrome treats finish() as flush().
+      kit.one.scissorTest = true;
+      for (let k = 0; k < STRIPS; k++) {
+        const y = Math.floor(size.y * k / STRIPS);
+        kit.one.scissor.set(0, y, size.x, Math.floor(size.y * (k + 1) / STRIPS) - y);
+        gl.shadowMap.autoUpdate = k === 0; // the shadows are the same for every strip
+        gl.setRenderTarget(kit.one); gl.render(scene, cam);
+        gl.readRenderTargetPixels(kit.one, 0, 0, 1, 1, px);
+      }
+      gl.shadowMap.autoUpdate = true;
       gl.autoClear = false;
       mat(kit.add).uniforms.t.value = kit.one.texture; mat(kit.add).uniforms.w.value = 1 / n;
       gl.setRenderTarget(kit.sum); kit.add.render(gl);
