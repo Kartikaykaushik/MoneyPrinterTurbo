@@ -288,7 +288,7 @@ export const Tank: React.FC<{level: number}> = ({level}) => {
     <Gems items={[...items, ...rain]} max={count + 40} warm="#dcd3c4" cool="#e9f0f6" />
     <mesh position={[0, 0.3 + H / 2 + 0.35, 0]} renderOrder={3}><cylinderGeometry args={[R, R, H + 0.7, 96, 1, true]} /><meshPhysicalMaterial {...glass(0.13)} /></mesh>
     <Ring r={R} w={0.05} position={[0, 0.3 + H + 0.7, 0]} rotation={[Math.PI / 2, 0, 0]} color="#dfe8ec" metal={0.1} rough={0.1} />
-    {[5, 10, 15, 20, 25].map((m) => <group key={m}><Box size={[0.5, 0.035, 0.035]} position={[R + 0.45, 0.3 + (m / 25) * H, 0.5]} r={0.01} color={INK} />{m < 25 && <Print text={String(m)} size={0.3} position={[R + 0.85, 0.3 + (m / 25) * H, 0.5]} align="left" color={INK} opacity={0.55} />}</group>)}
+    {[5, 10, 15, 20, 25].map((m) => <group key={m}><Box size={[0.5, 0.035, 0.035]} position={[R + 0.45, 0.3 + (m / 25) * H, 0.5]} r={0.01} color={INK} /><Print text={String(m)} size={0.3} position={[R + 0.85, 0.3 + (m / 25) * H, 0.5]} align="left" color={INK} opacity={0.55} /></group>)}
     <group position={[-R - 0.35, top, 0.7]}><Box size={[0.9, 0.06, 0.06]} r={0.02} color={LAB} /><Print text={level < 1.5 ? '<1 million' : `${Math.round(level)} million`} size={0.55} position={[-2.0, 0.0, 0]} color={LAB} /><Print text="CARATS A YEAR" size={0.17} position={[-2.0, -0.45, 0]} color="#7b7468" weight={700} spacing={0.05} /></group>
   </>;
 };
