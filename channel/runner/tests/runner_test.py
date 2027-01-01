@@ -126,7 +126,7 @@ task.mkdir(parents=True, exist_ok=True)
 (task / "audio.mp3").write_bytes(b"ID3fake")
 lines = [s.strip() for s in re.split(r"(?<=[.?!])\s+", text) if s.strip()]
 def ts(t): return f"00:{int(t)//60:02d}:{int(t)%60:02d},000"
-(task / "subtitle.srt").write_text("\n\n".join(f"{i+1}\n{ts(i*40)} --> {ts(i*40+39)}\n{l}" for i, l in enumerate(lines)))
+(task / "subtitle.srt").write_text("\n\n".join(f"{i+1}\n{ts(i*18)} --> {ts(i*18+17)}\n{l}" for i, l in enumerate(lines)))
 '''
 
 
@@ -154,6 +154,7 @@ class RunnerE2E(unittest.TestCase):
         (self.tmp / "fake_voice.py").write_text(FAKE_VOICE)
         (self.tmp / "thumb_a.png").write_bytes(png(1280, 720, 3))
         (self.tmp / "thumb_b.png").write_bytes(png(1280, 720, 7))
+        (self.tmp / "thumb_c.png").write_bytes(png(1280, 720, 11))
         cfg = json.loads((SRC / "config" / "runner.json").read_text())
         cfg["retries"] = {"attempts": 2, "backoff_seconds": 0}
         py = sys.executable
@@ -161,7 +162,7 @@ class RunnerE2E(unittest.TestCase):
         cfg["commands"]["visuals"] = ["printf 'fakevideo' > {video_dir}/final.mp4",
                                       'printf "%s" "$TMPDIR" > {repo}/tmpdir_seen.txt']
         cfg["bin_dir"], cfg["cache_dir"] = "_bin", "_cache"  # inside the temp tree
-        cfg["commands"]["thumbnails"] = ["cp {repo}/thumb_a.png {repo}/thumb_b.png {video_dir}/"]
+        cfg["commands"]["thumbnails"] = ["cp {repo}/thumb_a.png {repo}/thumb_b.png {repo}/thumb_c.png {video_dir}/"]
         (ch / "config" / "runner.json").write_text(json.dumps(cfg))
         self.srv = HTTPServer(("127.0.0.1", 0), Fake)
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
@@ -259,9 +260,7 @@ class RunnerE2E(unittest.TestCase):
         self.assertIn("blocked", (self.ch / "logs" / "errors.log").read_text())
 
 
-class StructureRule(unittest.TestCase):
-    """kk's rule (2026-12-09): intro after the hook, Tik's subscribe break between the first quarter and halfway."""
-
+class GateCase(unittest.TestCase):
     def report(self, script: str) -> dict:
         sys.path.insert(0, str(SRC))
         from runner import policy
@@ -273,6 +272,10 @@ class StructureRule(unittest.TestCase):
             (vd / "research.md").write_text(RESEARCH)
             cfg = Config(json.loads((SRC / "config" / "runner.json").read_text()), {})
             return {c.id: c.level for c in policy.check(cfg, Video("T900", vd, {}), Path(d))}
+
+
+class StructureRule(GateCase):
+    """kk's rule (2026-12-09): intro after the hook, Tik's subscribe break between the first quarter and halfway."""
 
     def test_passes_with_intro_and_break(self):
         r = self.report(make_script())
@@ -286,6 +289,28 @@ class StructureRule(unittest.TestCase):
         late = make_script(promo=False).replace("## 6. Wrap up", "## 6. Tik's break (0:00–0:30)\n\n**VO:**\n"
                                                 + PROMO + "\n\n## 7. Wrap up")
         self.assertEqual(self.report(late)["tik_promo"], "fail")
+
+
+class ViralityRule(GateCase):
+    """kk's rule (2027-01-01): under 5 minutes, a strong hook. See channel/config/virality.md."""
+
+    def test_short_script_passes(self):
+        r = self.report(make_script())
+        self.assertEqual((r["script_length"], r["hook_length"], r["hook_opener"]), ("pass",) * 3)
+
+    def test_long_script_fails(self):
+        long = make_script() + "\n\n## 9. More (0:00)\n\n**VO:**\n" + "another plain word here " * 220
+        self.assertEqual(self.report(long)["script_length"], "fail")
+
+    def test_weak_opener_and_slow_first_line_fail(self):
+        hook = make_script().split("**VO:**\n", 1)
+        self.assertEqual(self.report(hook[0] + "**VO:**\nIn this video, we look at a bucket. " + hook[1])["hook_opener"], "fail")
+        slow = "A bucket like the one that you can buy in any shop near your home costs quite a lot. "
+        self.assertEqual(self.report(hook[0] + "**VO:**\n" + slow + hook[1])["hook_first_line"], "fail")
+        self.assertNotEqual(self.report(hook[0] + "**VO:**\nHistory has a bucket. " + hook[1])["hook_opener"], "fail")
+
+    def test_dated_wording_warns(self):
+        self.assertEqual(self.report(make_script().replace("**VO:**\n", "**VO:**\nLast year it fell. ", 1))["dated_wording"], "warn")
 
 
 if __name__ == "__main__":

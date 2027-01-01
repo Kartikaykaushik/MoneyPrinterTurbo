@@ -1,98 +1,105 @@
-// T030 opening: hook and "what's ahead" as one run of 3D shots. Times come from the spoken phrases.
+// T030 opening: the crash, the machine and "what's ahead", nine shots in about 25 seconds. Times come from the spoken phrases.
 import React from 'react';
 import * as THREE from 'three';
 import {Easing} from 'remotion';
 import {Gem} from '../three/Gem';
-import {CamKey, Caustic, Glints, mix, Pin, Print, ramp, rand, Stage, useT, V3} from '../three/Stage';
-import {Arm, Bed, Box, BRASS, growth, Heap, INK, LAB, Lap, MINED, Pillar, Plasma, Plinth, Rock, Source, Sparks, STONE, Tag} from './art';
+import {Halo} from '../three/Props';
+import {CamKey, Caustic, Glint, Glints, mix, Pin, Print, ramp, rand, Stage, useT, V3} from '../three/Stage';
+import {Arm, Bed, Box, BRASS, growth, Heap, INK, LAB, Lap, MINED, Pillar, Plasma, Plinth, Source, Sparks} from './art';
+import {Chamber, Pit} from './sets';
 import {at} from './timing';
 
 const T = {
-  same: 0, tagA: at('3,700'), tagB: at('about 420'), pillars: at('Ten years ago'), old: at('the cheap one cost'), fall: at('In this video') - 0.42,
-  earth: at('a stone from deep'), reactor: at('got a rival'), heap: at('Why the price of that rival'), drag: at('Why it dragged'), wheel: at('And what all of this'), end: at("Let's put them side by side"),
+  real: 0, ten: at('Ten years ago'), cost: at('one like it cost'), watch: at('Now watch'), low: at('about 420'), fine: at('Nothing is wrong'), nobody: at('Nobody found a giant'), machine: at('A machine did this'),
+  drag: at("And that machine didn't stop"), reactor: at('In this video'), heap: at('why it kept running'), wheel: at('and which city'), end: at('a quick test') - 0.35,
 };
 export type Shot = {from: number; el: React.FC};
 const big: React.CSSProperties = {fontFamily: 'Inter', fontWeight: 800, letterSpacing: -4, whiteSpace: 'nowrap'};
 
-// ---- 1. Two stones, two price tags ----
-const Twins: React.FC = () => {
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+
+// ---- 1. We start inside the stone ----
+const Inside: React.FC = () => {
   const t = useT();
   const keys: CamKey[] = [
-    {t: 0, pos: [-2.0, 2.75, 2.3], look: [-1.62, 1.42, 0], fov: 26},
-    {t: 0.9, pos: [-1.7, 2.7, 3.0], look: [-1.5, 1.4, 0], fov: 28},
-    {t: 2.3, pos: [0.4, 2.9, 7.8], look: [0, 1.62, 0], fov: 32, ease: Easing.inOut(Easing.cubic)},
-    {t: T.pillars + 0.3, pos: [1.5, 2.45, 6.9], look: [0.1, 1.6, 0], fov: 31, ease: Easing.inOut(Easing.sin)},
+    {t: 0, pos: [0.5, 0.95, 1.5], look: [0, 0.1, 0], fov: 40},
+    {t: 0.45, pos: [0.1, 0.9, 2.5], look: [0, 0.05, 0], fov: 36, ease: Easing.out(Easing.quad)},
+    {t: T.ten + 0.1, pos: [-1.1, 0.8, 5.2], look: [0, 0, 0], fov: 32, ease: Easing.inOut(Easing.cubic)},
   ];
-  const stone = (x: number, k: number) => {
-    const y = 1.5 + Math.sin(t * 1.5 + k) * 0.05, lit = t > (k ? T.tagB : T.tagA);
-    return <React.Fragment key={k}>
-      <Plinth position={[x, 0, 0]} r={1.12} h={0.52} color={STONE} />
-      <Gem position={[x, y, 0]} rotation={[0.42, t * 0.55, 0.05]} scale={0.98} warm="#e6d5bd" cool="#e3ecf7" />
-      <Caustic position={[x, 0.53, 0]} r={1.05} spin={t * 0.55} />
-      <Glints center={[x, y + 0.2, 0]} r={0.95} seed={k} n={lit ? 6 : 4} />
-    </React.Fragment>;
-  };
-  return <Stage keys={keys} bg={{inner: '#f5efe5', outer: '#bfae95'}} sun={[-4, 9, 4]}
-    overlay={t > T.tagA && <Source>Average online price, 24 Dec 2026 · StoneAlgo</Source>}>
-    <Tag on={T.tagA} at={[-1.62, 3.05, 0.2]} color={MINED} price="$3,710" small="FROM A MINE · 1 CARAT" />
-    <Tag on={T.tagB} at={[1.62, 3.05, 0.2]} color={LAB} price="$423" small="FROM A LAB · 1 CARAT" />
-    {stone(-1.62, 0)}{stone(1.62, 1)}
+  return <Stage keys={keys} bg={{inner: '#4b6f88', outer: '#101c28'}} floor={null} sun={[-4, 7, 5]} lens={0.006}>
+    <Gem position={[0, 0, 0]} rotation={[0.35, 0.4 + t * 1.1, 0.08]} scale={1.35} warm="#d8c3a2" cool="#eef6ff" gain={1.15} fire={0.07} />
+    <Glints center={[0, 0.2, 0.3]} r={1.25} n={9} seed={2} rate={1.5} />
+    <Glint position={[0.35, 0.55, 1.1]} size={3.4} on={Math.exp(-5 * Math.abs(t - T.ten + 0.45))} />
   </Stage>;
 };
 
-// ---- 2. Price as height: ten years, one pillar falls through the floor ----
-const YEARS: [number, number, number][] = [[2016, 6538, 5450], [2018.9, 6325, 3675], [2020.9, 5850, 1943], [2022.9, 5605, 1425], [2025.1, 3895, 845], [2026.98, 3710, 423]];
-const priceAt = (y: number) => {
-  const i = Math.max(0, Math.min(YEARS.length - 2, YEARS.findLastIndex((r) => r[0] <= y))), a = YEARS[i], b = YEARS[i + 1];
-  const p = Math.min(1, Math.max(0, (y - a[0]) / (b[0] - a[0])));
-  return [mix(a[1], b[1], p), mix(a[2], b[2], p)];
+/** Pieces of the tower thrown out when it hits the floor. */
+const Burst: React.FC<{at: V3; start: number; n?: number}> = ({at: c, start, n = 90}) => {
+  const t = useT() - start;
+  if (t < 0) return null;
+  return <>{Array.from({length: n}).map((_, i) => {
+    const a = rand(i) * Math.PI * 2, v = 2.2 + rand(i, 1) * 5.5, up = 2 + rand(i, 2) * 5.5, s = 0.05 + rand(i, 3) ** 2 * 0.19, slow = (1 - Math.exp(-2.2 * t)) / 2.2;
+    let y = up * t - 7 * t * t; if (y < 0) y = 0; // pieces come to rest on the floor
+    const turn = y > 0 ? t * (3 + rand(i, 4) * 9) : (up / 7) * (3 + rand(i, 4) * 9);
+    return <Box key={i} size={[s, s * 0.8, s * 1.1]} r={0.01} position={[c[0] + Math.cos(a) * (0.75 + v * slow), c[1] + s * 0.5 + y, c[2] + Math.sin(a) * (0.75 + v * slow)]} rotation={[turn, a + turn, 0]} color={i % 2 ? LAB : '#c57f69'} />;
+  })}</>;
 };
-const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
-const Pillars: React.FC = () => {
-  const t = useT(), stop = T.fall + 1.55;
-  const year = ramp(t, T.fall, stop, 2016, 2026.98, Easing.inOut(Easing.quad));
-  const [mined, lab] = priceAt(year), hM = mined / 1000, hL = lab / 1000;
-  const shake = t > stop - 0.25 ? 0.1 * Math.exp(-7 * (t - stop + 0.25)) * Math.sin(t * 70) : 0;
+
+// ---- 2. The tower: $5,450 high, and the drop ----
+const LOW = 0.423, TOP = 5.45, CRASH = 0.75; // the fall takes three quarters of a second and lands on "about 420"
+const Tower: React.FC = () => {
+  const t = useT(), land = T.low - 0.05, go = land - CRASH;
+  const p = Math.min(1, Math.max(0, (t - go) / CRASH)) ** 2, h = mix(TOP, LOW, p);
+  const tremble = t > T.watch && t < go ? 0.018 * ramp(t, T.watch, go) * Math.sin(t * 90) : 0;
+  const shake = t > land ? 0.2 * Math.exp(-7 * (t - land)) * Math.sin((t - land) * 75) : 0;
+  const up = t > land ? 0.95 * Math.exp(-2.6 * (t - land)) * Math.abs(Math.sin((t - land) * 5.2)) : p * 0.5; // the stone lags, then bounces
   const keys: CamKey[] = [
-    {t: T.pillars, pos: [-4.6, 7.2, 8.6], look: [-0.3, 6.2, 0], fov: 32},
-    {t: T.old + 0.2, pos: [-0.6, 7.5, 9.6], look: [0, 6.0, 0], fov: 32},
-    {t: T.fall, pos: [1.4, 7.3, 9.4], look: [0.2, 5.8, 0], fov: 32},
-    {t: stop, pos: [3.6, 1.9 + shake, 10.6], look: [0.35, 1.75 + shake, 0], fov: 36, ease: Easing.inOut(Easing.cubic)},
-    {t: T.earth + 0.4, pos: [3.0, 1.6, 9.6], look: [0.35, 1.8, 0], fov: 36},
+    {t: T.ten, pos: [2.3, 0.5, 5.2], look: [0, 1.6, 0], fov: 38},
+    {t: T.cost + 0.9, pos: [-1.7, 5.3, 6.9], look: [0.1, 5.1, 0], fov: 34, ease: Easing.inOut(Easing.cubic)},
+    {t: T.watch, pos: [-1.1, 5.9, 5.6], look: [0.1, 5.35, 0], fov: 32},
+    {t: go + 0.06, pos: [-0.9, 5.9, 5.3], look: [0.1, 5.35, 0], fov: 31},
+    {t: land, pos: [0.3, 1.8 + shake, 7.9], look: [0.35, 0.95 + shake, 0], fov: 36, ease: Easing.in(Easing.quad)},
+    {t: T.fine + 0.2, pos: [0.9, 1.7 + shake, 7.1], look: [0.35, 0.95 + shake, 0], fov: 35},
   ];
-  const stone = (x: number, h: number, k: number) => <>
-    <Gem position={[x, h + 0.78 + (k ? 0.14 * Math.min(1, ramp(t, T.fall, T.fall + 0.6)) * (t < stop - 0.2 ? 1 : 0) : 0), 0]} rotation={[0.3, t * 0.7 + k, 0]} scale={0.74} warm="#cfdadd" cool="#eef4fa" />
-    <Glints center={[x, h + 0.95, 0]} r={0.72} seed={k + 4} n={4} />
-  </>;
-  return <Stage keys={keys} bg={{inner: '#e8eef0', outer: '#93a9b3'}} sun={[-5, 13, 7]} reach={10}
-    overlay={<Source>1-carat round · Zimnisky (2016–25), StoneAlgo (2026)</Source>}>
-    <Print text={String(Math.floor(year))} size={3} position={[0.4, Math.max(3.2, hM * 0.5 + 3 - 2.2 * ramp(t, T.fall, stop)), -5]} color="#ffffff" opacity={0.75} spacing={-0.05} />
-    <Print text={usd(mined)} size={0.36} position={[-1.5, hM - 0.5, 0.765]} />
-    {hL > 0.95 ? <Print text={usd(lab)} size={0.36} position={[1.5, hL - 0.5, 0.765]} />
-      : <Print text={usd(lab)} size={0.95 + 0.2 * Math.exp(-6 * Math.max(0, t - stop))} position={[4.05, 0.62, 0.3]} color={LAB} />}
-    <Pillar x={-1.5} full={6.538} height={hM} color={MINED} light="#4d698a" />
-    <Pillar x={1.5} full={5.45} height={hL} color={LAB} light="#c57f69" />
-    {stone(-1.5, hM, 0)}{stone(1.5, hL, 1)}
+  return <Stage keys={keys} bg={{inner: '#efe7dc', outer: '#a9967e'}} sun={[-5, 12, 7]} reach={9}
+    overlay={<Source>1-carat lab-grown round · 2016: Zimnisky · 24 Dec 2026: StoneAlgo</Source>}>
+    <group position={[tremble, 0, 0]}><Pillar x={0} full={TOP} height={h} color={LAB} light="#c57f69" w={1.7} />
+      {h > 1.1 && <Print text={usd(mix(5450, 423, p))} size={0.44} position={[0, h - 0.52, 0.86]} />}</group>
+    {t >= land && <Print text="$423" size={1.25 + 0.5 * Math.exp(-9 * (t - land))} position={[2.55, 0.98, 0.4]} color={LAB} />}
+    <Gem position={[tremble, h + 0.82 + up, 0]} rotation={[0.3 + (t > go ? Math.min(t - go, 1.3) * 0.5 * Math.sin(t * 9) : 0), t * 0.9, 0]} scale={0.82} warm="#e0cdb2" cool="#eef4fa" />
+    <Glints center={[0, h + 1.0 + up, 0]} r={0.8} seed={4} n={5} />
+    <Burst at={[0, 0, 0]} start={land} />
   </Stage>;
 };
 
-// ---- 3. Deep in the Earth ----
-const Earth: React.FC = () => {
-  const t = useT(), a = T.earth;
+// ---- 3. Nothing is wrong with it ----
+const Perfect: React.FC = () => {
+  const t = useT(), a = T.fine, b = T.nobody;
   const keys: CamKey[] = [
-    {t: a, pos: [1.7, 1.3, 7.4], look: [0, 0.1, 0], fov: 34},
-    {t: T.reactor + 0.3, pos: [-0.5, 0.45, 3.5], look: [0, 0.05, 0], fov: 34, ease: Easing.out(Easing.quad)},
+    {t: a, pos: [-2.3, 1.9, 2.6], look: [0, 1.1, 0], fov: 32},
+    {t: b + 0.2, pos: [2.4, 1.5, 2.9], look: [0, 1.15, 0], fov: 32, ease: Easing.inOut(Easing.sin)},
   ];
-  const cols = ['#8a6b55', '#a07c5f', '#6f5444', '#b08a68'];
-  return <Stage keys={keys} bg={{inner: '#f1c48c', outer: '#5f3d26'}} floor={null} sun={[3, 5, 6]}>
-    {Array.from({length: 46}).map((_, i) => {
-      const ang = i * 2.399, d = 1.55 + (i % 5) * 0.62 + rand(i) * 0.4, z = -2.6 + (i % 9) * 0.42;
-      return <Rock key={i} seed={i} size={0.5 + rand(i, 2) * 0.55} color={cols[i % 4]} glow={0.05}
-        position={[Math.cos(ang) * d * 1.45, Math.sin(ang) * d + 0.03 * Math.sin(t * 2 + i), Math.min(z, d * 0.9 - 0.8)]} />;
-    })}
-    <pointLight position={[0, 0, -1.4]} color="#ffc27a" intensity={26} distance={9} />
-    <Gem cut="rough" position={[0, 0.02, 0]} rotation={[0.25, t * 0.8, 0.2]} scale={1.05} warm="#d9b48a" cool="#fff4e2" />
-    <Glints center={[0, 0.1, 0.4]} r={0.8} n={5} seed={9} />
+  return <Stage keys={keys} bg={{inner: '#efe7dc', outer: '#a9967e'}} sun={[-4, 9, 4]}>
+    <Plinth position={[0, 0, 0]} r={1.15} h={0.35} color={LAB} /><Caustic position={[0, 0.36, 0]} r={1.1} spin={t * 0.9} />
+    <Gem position={[0, 1.2, 0]} rotation={[0.35, t * 0.9, 0.05]} scale={0.9} warm="#e6d5bd" cool="#e3ecf7" /><Glints center={[0, 1.35, 0.2]} r={0.9} n={9} seed={6} rate={1.4} />
+  </Stage>;
+};
+
+// ---- 4. No new mine ----
+const Mine: React.FC = () => <Stage bg={{inner: '#efe7da', outer: '#b7a68d'}} floor={null} sun={[-9, 9, 5]} reach={13}
+  keys={[{t: T.nobody, pos: [-4.5, 3.4, 7.2], look: [0, -2.4, 0], fov: 36}, {t: T.machine + 0.2, pos: [1.5, 10.5, 12.5], look: [0, -2.2, 0], fov: 36, ease: Easing.inOut(Easing.cubic)}]}><Pit /></Stage>;
+
+// ---- 5. The machine ----
+const Machine: React.FC = () => {
+  const t = useT(), a = T.machine, on = t < a + 0.3 ? 0 : t < a + 0.42 ? 0.9 : t < a + 0.55 ? 0.15 : ramp(t, a + 0.55, a + 0.85, 0.15, 1);
+  const keys: CamKey[] = [
+    {t: a, pos: [-2.8, 1.1, 9.4], look: [0.1, 2.3, 0], fov: 34},
+    {t: a + 0.6, pos: [-2.3, 1.2, 8.8], look: [0.1, 2.25, 0], fov: 34},
+    {t: T.drag + 0.1, pos: [0.0, 1.75, 4.2], look: [0, 1.68, 0], fov: 32, ease: Easing.in(Easing.cubic)},
+  ];
+  return <Stage keys={keys} bg={{inner: '#3b3650', outer: '#0e0d14'}} sun={[-7, 6, 3]} sunPower={0.5} sky={0.25} env={0.16}>
+    <Chamber heat={on} purple={1} /><Halo position={[0, 1.65, -2.2]} size={13 * on} color="#8a3fe0" on={0.45 * on} />
+    <pointLight position={[0, 1.7, 3]} color="#c77bff" intensity={34 * on} distance={12} />
   </Stage>;
 };
 
@@ -116,7 +123,7 @@ const Reactor: React.FC = () => {
 
 // ---- 5. Too many ----
 const Flood: React.FC = () => {
-  const t = useT(), a = T.heap, b = T.drag;
+  const t = useT(), a = T.heap, b = T.wheel;
   const keys: CamKey[] = [
     {t: a, pos: [-2.6, 1.0, 6.6], look: [0, 1.1, 0], fov: 36},
     {t: b + 0.3, pos: [1.6, 3.1, 8.0], look: [0, 1.05, 0], fov: 36, ease: Easing.out(Easing.quad)},
@@ -131,7 +138,7 @@ const Flood: React.FC = () => {
 
 // ---- 6. One stone drags the other to the edge ----
 const Drag: React.FC = () => {
-  const t = useT(), a = T.drag, b = T.wheel;
+  const t = useT(), a = T.drag, b = T.reactor;
   const u = Math.max(0, (t - a) / (b - a));
   const s = 2.75 * (u ** 1.7 + 0.018 * Math.sin(u * 34) * (1 - u)); // rope paid out: both stones move by the same amount
   const wheelX = 2.95, wheelY = 2.62, wr = 0.24, ropeY = wheelY + wr, dropX = wheelX + wr;
@@ -185,12 +192,11 @@ const Wheel: React.FC = () => {
 };
 
 export const SHOTS: Shot[] = [
-  {from: T.same, el: Twins}, {from: T.pillars, el: Pillars}, {from: T.earth, el: Earth}, {from: T.reactor, el: Reactor},
-  {from: T.heap, el: Flood}, {from: T.drag, el: Drag}, {from: T.wheel, el: Wheel},
+  {from: T.real, el: Inside}, {from: T.ten, el: Tower}, {from: T.fine, el: Perfect}, {from: T.nobody, el: Mine}, {from: T.machine, el: Machine},
+  {from: T.drag, el: Drag}, {from: T.reactor, el: Reactor}, {from: T.heap, el: Flood}, {from: T.wheel, el: Wheel},
 ];
-/** Quiet effects under the voice. */
+/** Effects under the voice. The crash has the loudest one, in the gap the script leaves for it. */
 export const FX = [
-  {t: T.tagA, file: 'sfx/pop.mp3', vol: 0.3}, {t: T.tagB, file: 'sfx/pop.mp3', vol: 0.3},
-  {t: T.fall + 1.42, file: 'sfx/thud.mp3', vol: 0.32}, {t: T.wheel + 0.9, file: 'sfx/ding.mp3', vol: 0.16},
-  ...[T.pillars, T.earth, T.reactor, T.heap, T.drag, T.wheel].map((t) => ({t: t - 0.08, file: 'sfx/whoosh.mp3', vol: 0.2})),
+  {t: T.ten - 0.45, file: 'sfx/ding.mp3', vol: 0.2}, {t: T.low - 0.05, file: 'sfx/thud.mp3', vol: 0.6}, {t: T.machine + 0.3, file: 'sfx/pop.mp3', vol: 0.3}, {t: T.wheel + 0.9, file: 'sfx/ding.mp3', vol: 0.16},
+  ...[T.ten, T.low - 0.8, T.nobody, T.drag, T.reactor, T.heap, T.wheel].map((t) => ({t: t - 0.08, file: 'sfx/whoosh.mp3', vol: 0.2})),
 ];

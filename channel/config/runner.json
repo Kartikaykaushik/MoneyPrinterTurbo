@@ -37,7 +37,8 @@
     ],
     "thumbnails": [
       "cd {motion_dir} && npx remotion still src/index.ts {id}ThumbA {video_dir}/thumb_a.png --props='{{\"theme\":\"{theme}\"}}'",
-      "cd {motion_dir} && npx remotion still src/index.ts {id}ThumbB {video_dir}/thumb_b.png --props='{{\"theme\":\"{theme}\"}}'"
+      "cd {motion_dir} && npx remotion still src/index.ts {id}ThumbB {video_dir}/thumb_b.png --props='{{\"theme\":\"{theme}\"}}'",
+      "cd {motion_dir} && npx remotion still src/index.ts {id}ThumbC {video_dir}/thumb_c.png --props='{{\"theme\":\"{theme}\"}}'"
     ]
   },
 
@@ -70,12 +71,17 @@
   "cleanup": {
     "_note": "After a video is scheduled, these paths in its folder go to the Mac's Trash (else bin_dir), plus earlier .mp4 cuts, unreferenced *_rN revisions, MPT's task copy and motion/public/voice.mp3. Everything in keep stays. Moves are listed in channel/logs/bin_manifest.csv.",
     "keep": ["topic.json", "research.md", "script.md", "script.approved", "voice.mp3", "captions.srt", "final.mp4",
-             "thumb_a.png", "thumb_b.png", "metadata.json", "metadata.approved", "chapters.json", "assets_licenses.md",
+             "thumb_a.png", "thumb_b.png", "thumb_c.png", "metadata.json", "metadata.approved", "chapters.json", "assets_licenses.md",
              "policy_report.md"],
     "bin": ["upload", "narration.txt", "runner_commands.log", "review", "sample", "*.tmp", ".DS_Store"]
   },
 
   "policy": {
+    "max_seconds": 300,
+    "voice_wpm": 172,
+    "end_screen_seconds": 6,
+    "_length_note": "kk, 2027-01-01: every video under 5 minutes. 172 wpm is the measured pace of the voice. See channel/config/virality.md.",
+    "weak_openers": ["in this video", "welcome", "hello", "hey", "hi", "have you ever", "did you know", "imagine", "today we", "what if i told you"],
     "_note": "Word lists for the policy gate (channel/runner/policy.py). Edit freely; see channel/runner/POLICY.md.",
     "acronyms": ["GST", "INOX", "BLDC", "ISRO", "NASA", "FSSAI", "RBI", "UPI", "USA", "LED", "LPG", "CNG", "IPL"],
     "strong_profanity": ["fuck", "fucking", "motherfucker", "cunt"],

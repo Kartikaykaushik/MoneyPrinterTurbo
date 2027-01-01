@@ -414,3 +414,10 @@ export const Pylon: React.FC<{on: number}> = ({on}) => {
     <Halo position={[1.4, 2.2, ((t * 5) % 10) - 5]} size={0.8} color="#ffe08a" on={0.8} /></group>;
 };
 export {lin, ramp};
+
+/** A hanging LED bulb, for the link to the LED video. */
+export const Bulb: React.FC<{position: V3; on: number; swing?: number}> = ({position, on, swing = 0}) => <group position={[position[0], position[1] + 5, position[2]]} rotation={[0, 0, swing]}><group position={[0, -5, 0]}>
+  <Cyl r={0.02} h={6} position={[0, 3.9, 0]} color="#2b2a2c" seg={10} /><Cyl r={0.24} r2={0.26} h={0.42} position={[0, 0.82, 0]} color="#d5d8dc" metal={0.9} rough={0.3} /><Cyl r={0.27} r2={0.44} h={0.34} position={[0, 0.46, 0]} color="#f4f2ec" rough={0.45} />
+  <mesh position={[0, 0.02, 0]} castShadow><sphereGeometry args={[0.55, 48, 32]} /><meshStandardMaterial color="#fbf6ea" roughness={0.35} emissive="#ffe2ad" emissiveIntensity={1.5 * on} /></mesh>
+  <Halo position={[0, 0, 0.3]} size={4.2} color="#ffd48a" on={0.55 * on} /><pointLight color="#ffdca0" intensity={22 * on} distance={9} position={[0, -0.3, 0.8]} />
+</group></group>;

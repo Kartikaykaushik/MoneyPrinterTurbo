@@ -1,145 +1,134 @@
 # Script: Why diamonds are suddenly so cheap
 
-- Topic T030 · Format **Priced** · Target length ~7 min at the voice's ~178 wpm
-- Status: approved by kk 2026-12-27. Written 2026-12-26 from `research.md`.
+- Topic T030 · Format **Priced** · Length: under 5 minutes, end screen included (kk, 2027-01-01)
+- Status: DRAFT for kk's approval. Recut 2027-01-01 from the 6:16 version, to the standard in `channel/config/virality.md`.
 - Voice: Edge TTS `en-US-AndrewMultilingualNeural`. VO is written as **spoken**; $ and % on screen only.
 - `[C#]` = claim ID in research.md. Derived numbers say "by our calculation" on screen.
 - Cue key: **3D** scene in `channel/motion/src/T030` · **ON-SCREEN** text · **SFX** soft CC0.
-- Different from videos 1–7: two objects on a table, no story or place in the hook. New look: real 3D stones, a camera
-  that never stops moving, one colour per chapter, and prices shown as physical height instead of charts.
+- Viewer's question, opened at 0:03 and closed at the end: what broke the price of something this rare?
 
 ---
 
-## 0. Cold open (0:00–0:16)
+## 0. Cold open
 
 **VO:**
-These two diamonds look exactly the same. One sells for about 3,700 dollars. The other one, about 420. And here's the strange part. Ten years ago, the cheap one cost more than 5,000. [C1, C2]
+This is a real diamond. Ten years ago, one like it cost more than 5,000 dollars. Now watch. Today, it's about 420. Nothing is wrong with it. Nobody found a giant new mine. A machine did this. [C1, C2, C4, C12]
 
-- **3D:** a diamond fills the frame, turning; the camera pulls back and there are two. Price tags drop onto them.
-  Both stand on tall pillars; the years roll from 2016 to 2026 and one pillar drops through the floor.
-- **ON-SCREEN:** "$3,710" · "$423" · "2016 → 2026".
+- **3D:** we start inside the stone and burst out of it. It stands on a 5,450 dollar tower. On "watch" the tower drops
+  through the floor, the price rolls down with it, and the stone lands hard. It spins, perfect. A mine, for one second.
+  Then the dark: one machine lights up purple.
+- **ON-SCREEN:** "$5,450" · "$423".
 
-## 1. Intro: what's ahead (0:16–0:36)
-
-**VO:**
-In this video, we'll see how a stone from deep inside the Earth got a rival that grows in weeks. Why the price of that rival collapsed. Why it dragged mined diamonds down with it. And what all of this means for the one city that polishes almost every diamond you've ever seen. [C6, C7, C12, C18]
-
-- **3D:** four fast shots: a glowing reactor; diamonds raining into a heap; two sinking pillars; a stone throwing
-  sparks on a polishing wheel.
-
-## 2. Same stone, two price tags (0:36–1:25)
+## 1. Intro: what's ahead
 
 **VO:**
-Let's put them side by side. Both are pure carbon. In both, the atoms are locked into the same cube-shaped pattern. That pattern is what bends the light and makes the sparkle. [C4]
+And that machine didn't stop there. It helped pull down the price of diamonds it never even touched. In this video, we'll see how it works, why it kept running while prices crashed, and which city ended up caught in the middle. [C12, C16]
 
-So this isn't a real diamond and a fake one. They're both diamond. Hold them under a lamp and even a jeweller can't tell by eye. [C4]
+- **3D:** a falling stone drags a mined one towards the edge; crystals rising in the reactor; diamonds burying the price;
+  a stone throwing sparks on a polishing wheel.
 
-A machine can. The two kinds grow differently, and that leaves tiny flaws, down at the level of single atoms. A lab scanner reads them in under two seconds. Then the lab writes the answer on the edge of the stone with a laser, in letters far too small to see. [C4, C5]
-
-That's the whole difference. A few misplaced atoms, and more than 3,000 dollars. To see where that money went, look at how each one is born. [C1, C5]
-
-- **3D:** the camera flies into the stone until it becomes a carbon lattice, then back out through the other one.
-  A scanner beam sweeps; the camera drops to the girdle to read "LAB GROWN".
-
-## 3. A billion years, or six weeks (1:25–2:25)
+## 2. A or B?
 
 **VO:**
-The mined one is old. Some diamonds formed billions of years ago, long before there was anyone to want one. Most grew at least 150 kilometres down. The only reason we have any is that rare, violent eruptions carried them up. And then somebody had to find the spot, and dig. [C6, C24]
+First, a quick test. One of these came out of the Earth. The other came out of the machine. So which is which, A or B?
 
-The other one starts here. A steel chamber, heated to around a thousand degrees Celsius. On the floor sit thin slices of diamond, called seeds. The air is pumped out. In goes hydrogen, with a little methane, the same gas that burns on many kitchen stoves. [C7, C8]
+You can't tell. And by eye, a jeweller can't either. Both are pure carbon. In both, the atoms are locked into the same cube-shaped pattern. [C4]
+
+A lab scanner can. The two kinds grow differently, and that leaves tiny flaws, down at the level of single atoms. [C4, C5]
+
+That's the whole difference. A few misplaced atoms, and more than 3,000 dollars. B was the cheap one. [C1, C5]
+
+- **3D:** two stones marked A and B under one light; a lamp sweeps over both; we fly into the atoms and find the one
+  that's out of place; the two price tags drop.
+- **ON-SCREEN:** "A or B?" · "$3,710" · "$423".
+
+## 3. Inside the machine
+
+**VO:**
+Some mined diamonds took billions of years to reach us, and rare, violent eruptions carried them up. The machine needs weeks. [C6, C7, C24]
+
+It starts with a steel chamber, heated to around a thousand degrees Celsius. On the floor sit thin slices of diamond, called seeds. In goes hydrogen, with a little methane, the same gas that burns on many kitchen stoves. [C7, C8]
 
 Then microwaves hit the gas, and it lights up as a glowing purple ball. The methane breaks apart, and its carbon drifts down like snow, onto the seeds. It lands atom by atom, copying the pattern below. [C7]
 
-One crystal studied by gem scientists grew to 17 carats in about six weeks. No mine. No eruption. And when it's done, you clean the chamber and start again. [C7]
+One crystal studied by gem scientists grew to 17 carats in about six weeks. [C7]
 
-- **3D:** a drop down through the Earth's layers and a ride back up an eruption pipe; then into the chamber, where the
-  plasma ignites and the seeds thicken while a day counter runs to 45.
+- **3D:** a rough stone in glowing rock, then up an eruption pipe; the chamber heats; gas flows in; the plasma ignites;
+  carbon snow; the lattice builds itself; a day counter runs while one crystal climbs.
 
-## 4. Tik's break (2:25–2:45)
-
-**VO:**
-Quick break! I'm Tik, and I follow the money behind everyday things. We've already followed electricity from a power plant to your plug, and found out why a pressure cooker whistles. If you like knowing what's behind the price tag, subscribe, and have a look at our other videos. Now, back to those diamonds.
-
-- **3D:** Tik walks in between the two giant stones and leans on one; it rolls away.
-
-## 5. The most successful sentence in advertising (2:45–3:45)
+## 4. Tik's break
 
 **VO:**
-To understand the crash, you have to know what was holding the price up. [C11]
+Quick break! I'm Tik, and I follow the money behind everyday things. If you like knowing what's behind the price tag, subscribe, and have a look at our other videos. Now, back to the crash.
 
-For most of the last century, one company controlled about 90 percent of the world's diamonds. And when one seller has nearly all of something, it gets to decide how much of it the shops ever see. [C11]
+- **3D:** Tik drops in between two giant stones, and one rolls away.
+
+## 5. The four words
+
+**VO:**
+To understand the crash, you have to know what was holding the price up. For most of the last century, one company controlled about 90 percent of the world's diamonds. And when one seller has nearly all of something, it gets to decide how much of it the shops ever see. [C11]
 
 The company also needed people to want them. In 1940, only one American bride in ten had a diamond ring. Then came a slogan, just four words long. A diamond is forever. By 1980, it was eight in ten. [C11]
 
-So the price stood on two legs. Everyone wanted one, and there were never quite enough. [C11]
+So the price stood on two legs. Everyone wanted one, and there were never quite enough. Then, about ten years ago, colourless lab diamonds got good enough, and cheap enough, to sell. And one of those legs was gone. [C10, C11]
 
-Labs had actually been making diamonds since the 1950s, and clear, gem-sized ones since the 70s. They just cost too much to bother with. Then, about ten years ago, colourless lab diamonds got good enough, and cheap enough, to sell. And one of those legs was gone. [C9, C10]
+- **3D:** one giant hand-wheel tap turned down to a trickle; ten ring boxes, one open, then eight; a giant diamond on two
+  legs, and one leg snaps.
 
-- **3D:** one giant hand-wheel tap on a river of stones, turned down to a trickle; ten ring boxes in a row, one open, then
-  eight; a giant diamond balanced on two legs, one of which snaps.
-
-## 6. The machine that couldn't stop (3:45–4:55)
+## 6. The machine that couldn't stop
 
 **VO:**
-At first, it looked like a wonderful business. In 2016, a one carat lab diamond sold for more than 5,000 dollars, not far below a mined one. [C2]
-
-So everybody bought reactors, mostly in China and India. Ten years ago, the world made less than 1 million carats of lab diamonds for jewellery. Last year, it was about 25 million. [C12]
+So everybody bought reactors, mostly in China and India. Ten years ago, the world made less than 1 million carats of lab diamonds for jewellery. By 2025, it was about 25 million. [C12]
 
 You can't open a new diamond mine in a year. You can fill a factory with reactors. And once you've paid for them, you keep them running, even as the price falls. So the price kept falling. [C12]
 
-At the factory end, prices are down about 90 percent since 2019. Early this year, a big, nearly flawless 3 carat stone was selling to the trade for 126 dollars a carat. [C12, C13]
+At the factory end, prices are down about 90 percent since 2019. Early in 2026, a big, nearly flawless 3 carat stone was selling to the trade for 126 dollars a carat. [C12, C13]
 
-It's the same thing that happened to televisions. Once a factory can turn out as many as people want, being hard to get stops being part of the price.
+- **3D:** one reactor becomes a hall of hundreds; a glass tank fills from 1 to 25; a tower sinks through the floor.
+- **ON-SCREEN:** "−90%" · "$126 per carat, trade".
 
-- **3D:** one reactor becomes a hall of hundreds as the camera flies back; every pulse drops more stones into a glass
-  tank marked "1 million" then "25 million"; the price tag floats on the surface and sinks as it fills.
-- **ON-SCREEN:** "2016: $5,450" · "−90% wholesale since 2019" · "$126 per carat, trade price".
-
-## 7. Why mined diamonds fell too (4:55–5:50)
+## 7. The diamonds it never touched
 
 **VO:**
 But the mined ones are still rare. So why did they get cheaper as well? [C21]
 
-Because buyers had a choice. Last year, six in ten engagement rings sold in America had a lab-grown stone. And many couples didn't pocket all of the savings. They went bigger. The average lab stone in those rings is about 2 carats, against 1.6 for a mined one. [C14, C25]
+Because buyers had a choice. In 2025, six in ten engagement rings sold in America had a lab-grown stone. [C14]
 
-It wasn't only the labs. Shoppers in China bought less, and stocks piled up. But look at the result. The biggest name in mined diamonds tracks its prices with an index. In 2006, it stood at 100. This year, it was 69. One of its mines in South Africa has been paused for two years. [C15, C16]
+It wasn't only the labs. Shoppers in China bought less, and stocks piled up. But look at the result. The biggest name in mined diamonds tracks its prices with an index. In 2006, it stood at 100. In 2026, it was 69. [C15, C16]
 
 It even tried selling lab diamonds itself. It started in 2018, and gave up in 2025. [C17]
 
-- **3D:** ten ring boxes snap open, six glow coral; an index needle slides from 100 to 69; the headframe lights of a
-  mine go out one by one.
-- **ON-SCREEN:** "61% of US engagement rings, 2025" · "Index: 100 → 69".
+- **3D:** ten ring boxes snap open, six turn coral; an index needle slides from 100 to 69; a shop's lights go out.
 
-## 8. The city in the middle (5:50–6:40)
+## 8. The city in the middle
 
 **VO:**
 Now follow either stone backwards, and you end up in the same place. Surat, on the west coast of India. Of every fifteen natural diamonds mined on Earth, about fourteen are cut and polished here. [C18]
 
-The polishing wheel doesn't care where a stone came from. It's the same wheel, the same angles, and the same steady hands. And in the last financial year, trade reports say, something flipped. India exported more carats of lab diamonds than mined ones. [C18, C19]
+And in the last financial year, trade reports say, something flipped. India exported more carats of lab diamonds than mined ones. But count the money instead. The mined stones earned about 12 billion dollars. The lab ones earned 1. More than half the carats. About a twelfth of the money. [C19, C20, C26]
 
-But count the money instead. The mined stones earned about 12 billion dollars. The lab ones earned 1. For each carat that leaves, the lab stone brings in less than a tenth as much. More diamonds than ever, and less money in each one. [C20, C23]
+- **3D:** two trails meet in Surat; fifteen stones, fourteen turn gold; one scale weighed in carats and then in dollars;
+  twelve coins, and only one is coral.
+- **ON-SCREEN:** "by our calculation, from the export figures".
 
-- **3D:** a stone lowers onto a spinning wheel; fifteen stones in a row, fourteen turn gold; two scales, one weighed in
-  carats and one in dollars, tip opposite ways.
-
-## 9. Two stones, one last look (6:40–7:10)
+## 9. What a price tag measures
 
 **VO:**
-So, back to our two diamonds. Same atoms. Same sparkle. One is priced like something rare, and the other like something we know how to make. [C1, C4]
+The diamond didn't change. What changed is how many of them there can be. Next time you look at a price tag, ask what it's really measuring. The thing itself, or how hard it is to get another one. [C12]
 
-The diamond didn't change. What changed is how many of them there can be. [C12]
+And if you think diamonds fell fast, the bulb above your head has the same story. I'm Tik. That one's up next. [C27]
 
-Next time you look at a price tag, ask what it's really measuring. The thing itself, or how hard it is to get another one. I'm Tik. See you in the next one.
-
-- **3D:** the opening shot again, but now the camera keeps pulling back: the cheap stone is one of millions.
+- **3D:** the camera rises off one stone and it's one of millions; a tag with a question mark; Tik points at the end
+  screen, next to a glowing bulb.
 
 ---
 
 ## Production notes
 
 - **Not advice:** we never say which stone to buy or whether either holds value.
-- **Re-check C1 in the week of publishing**; StoneAlgo updates daily and the one-month range was $423–$586.
-- **Two price series:** 2016 is Zimnisky, today is StoneAlgo. On-screen source line says so.
+- **Dates:** it publishes in January 2027, so the years are spoken ("in 2025"), never "last year" or "this year".
+- **Two price series:** 2016 is Zimnisky, today is StoneAlgo. The on-screen source line says so.
+- **Re-check C1 in the week of publishing**; StoneAlgo updates daily. On 31 Dec it showed $404 and $3,701.
+- **End screen:** link the LED bulb video (T009), because the last line promises it.
 - **AI disclosure:** synthetic voice that imitates no one, stylised animation → `containsSyntheticMedia: false`.
-- **SFX:** glass "ting" on the tags, a low rumble as the pillar drops, plasma hum. No music.
-- **Shorts cuts (3):** (a) the pillar drop, sections 0 + 6; (b) growing a diamond, section 3; (c) four words, section 5.
+- **Shorts cuts (3):** (a) the cold open as it is; (b) "A or B?", section 2; (c) four words, section 5.

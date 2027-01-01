@@ -7,7 +7,7 @@ channel/run.sh                                # next 3 topics (wrapper for pytho
 python channel/run.py --next 5 | --topic T003 T007 | --dry-run
 python channel/run.py status                  # where every topic stands (writes nothing)
 python channel/run.py approve script T003     # checkpoint: approve script.md as it is now
-python channel/run.py approve metadata T003   # checkpoint: approve title + both thumbnails
+python channel/run.py approve metadata T003   # checkpoint: approve title + the three thumbnails
 python channel/run.py check T003              # policy gate only, prints the report
 ```
 
@@ -25,7 +25,7 @@ runner starts get the same settings. Stdlib only; Pillow (thumbnail similarity) 
 | 4 script | `script.md` | drafted from research.md on `yt-quality` via OmniRoute (told the earlier hooks and structures to avoid) | waits for `script.approved` |
 | 5 voice | `voice.mp3`, `captions.srt`, `narration.txt` | MPT `cli.py --stop-at subtitle`, no music | — |
 | 6 visuals | `final.mp4`, `assets_licenses.md` | Remotion composition `<id>Full` in `channel/motion` | the composition doesn't exist yet (scene design is creative work) |
-| 7 thumbnails | `thumb_a.png`, `thumb_b.png` | Remotion stills `<id>ThumbA/B`, or files dropped in by hand | stills don't exist yet |
+| 7 thumbnails | `thumb_a/b/c.png` | Remotion stills `<id>ThumbA/B/C`, or files dropped in by hand | stills don't exist yet |
 | 7 metadata | `metadata.json`, `chapters.json` | `yt-quality` draft; chapters timed from captions; only research.md links kept | waits for `metadata.approved` |
 | gate | `policy_report.md` | [POLICY.md](POLICY.md) checks | any check fails |
 | 8 upload | `topic.json` → `upload`, `topics.csv` status `scheduled` | youtube-automation-agent: `POST /api/content/import`, then approve (private + publishAt) | agent offline, claims not yet verified in its Evidence Desk, quota |
