@@ -1,4 +1,4 @@
-// T030 opening: the crash, the machine and "what's ahead", nine shots in about 25 seconds. Times come from the spoken phrases.
+// T030 opening: the crash, the machine and "what's ahead", ten shots in about 25 seconds. Times come from the spoken phrases.
 import React from 'react';
 import * as THREE from 'three';
 import {Easing} from 'remotion';
@@ -11,12 +11,14 @@ import {at} from './timing';
 
 const T = {
   real: 0, ten: at('Ten years ago'), cost: at('one like it cost'), watch: at('Now watch'), low: at('about 420'), fine: at('Nothing is wrong'), nobody: at('Nobody found a giant'), machine: at('A machine did this'),
-  drag: at("And that machine didn't stop"), reactor: at('In this video'), heap: at('why it kept running'), wheel: at('and which city'), end: at('a quick test') - 0.35,
+  drag: at("And that machine didn't stop"), pull: at('It helped pull down'), reactor: at('In this video'), heap: at('why it kept running'), wheel: at('and which city'), end: at('a quick test') - 0.35,
 };
 export type Shot = {from: number; el: React.FC};
 const big: React.CSSProperties = {fontFamily: 'Inter', fontWeight: 800, letterSpacing: -4, whiteSpace: 'nowrap'};
 
 const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+
+const DragClose: React.FC = () => <Drag close />;
 
 // ---- 1. We start inside the stone ----
 const Inside: React.FC = () => {
@@ -58,14 +60,14 @@ const Tower: React.FC = () => {
     {t: T.cost + 0.9, pos: [-1.7, 5.3, 6.9], look: [0.1, 5.1, 0], fov: 34, ease: Easing.inOut(Easing.cubic)},
     {t: T.watch, pos: [-1.1, 5.9, 5.6], look: [0.1, 5.35, 0], fov: 32},
     {t: go + 0.06, pos: [-0.9, 5.9, 5.3], look: [0.1, 5.35, 0], fov: 31},
-    {t: land, pos: [0.3, 1.8 + shake, 7.9], look: [0.35, 0.95 + shake, 0], fov: 36, ease: Easing.in(Easing.quad)},
-    {t: T.fine + 0.2, pos: [0.9, 1.7 + shake, 7.1], look: [0.35, 0.95 + shake, 0], fov: 35},
+    {t: land, pos: [0.3, 1.8 + shake, 7.9], look: [0.8, 0.95 + shake, 0], fov: 36, ease: Easing.in(Easing.quad)},
+    {t: T.fine + 0.2, pos: [0.9, 1.7 + shake, 7.1], look: [0.85, 0.95 + shake, 0], fov: 35},
   ];
   return <Stage keys={keys} bg={{inner: '#efe7dc', outer: '#a9967e'}} sun={[-5, 12, 7]} reach={9}
     overlay={<Source>1-carat lab-grown round · 2016: Zimnisky · 24 Dec 2026: StoneAlgo</Source>}>
     <group position={[tremble, 0, 0]}><Pillar x={0} full={TOP} height={h} color={LAB} light="#c57f69" w={1.7} />
       {h > 1.1 && <Print text={usd(mix(5450, 423, p))} size={0.44} position={[0, h - 0.52, 0.86]} />}</group>
-    {t >= land && <Print text="$423" size={1.25 + 0.5 * Math.exp(-9 * (t - land))} position={[2.55, 0.98, 0.4]} color={LAB} />}
+    {t >= land && <Print text="$423" size={1.15 + 0.5 * Math.exp(-9 * (t - land))} position={[2.55, 0.98, 0.4]} color={LAB} />}
     <Gem position={[tremble, h + 0.82 + up, 0]} rotation={[0.3 + (t > go ? Math.min(t - go, 1.3) * 0.5 * Math.sin(t * 9) : 0), t * 0.9, 0]} scale={0.82} warm="#e0cdb2" cool="#eef4fa" />
     <Glints center={[0, h + 1.0 + up, 0]} r={0.8} seed={4} n={5} />
     <Burst at={[0, 0, 0]} start={land} />
@@ -137,15 +139,18 @@ const Flood: React.FC = () => {
 };
 
 // ---- 6. One stone drags the other to the edge ----
-const Drag: React.FC = () => {
+const Drag: React.FC<{close?: boolean}> = ({close}) => {
   const t = useT(), a = T.drag, b = T.reactor;
   const u = Math.max(0, (t - a) / (b - a));
   const s = 2.75 * (u ** 1.7 + 0.018 * Math.sin(u * 34) * (1 - u)); // rope paid out: both stones move by the same amount
   const wheelX = 2.95, wheelY = 2.62, wr = 0.24, ropeY = wheelY + wr, dropX = wheelX + wr;
   const me: V3 = [-1.7 + s, ropeY, 0], lab: V3 = [dropX, 1.35 - s, 0];
-  const keys: CamKey[] = [
-    {t: a, pos: [-1.6, 4.1, 9.4], look: [0.55, 2.15, 0], fov: 33},
-    {t: b + 0.2, pos: [3.2, 3.3, 9.6], look: [1.35, 1.35, 0], fov: 33, ease: Easing.inOut(Easing.sin)},
+  const keys: CamKey[] = close ? [ // the falling stone from below, then the pair it is tied to
+    {t: a, pos: [6.3, -0.9, 5.2], look: [3.0, 1.35, 0], fov: 32},
+    {t: T.pull + 0.2, pos: [5.0, -0.5, 5.9], look: [3.0, 1.15, 0], fov: 32},
+  ] : [
+    {t: T.pull, pos: [-3.4, 4.6, 8.0], look: [0.6, 1.9, 0], fov: 35},
+    {t: b + 0.2, pos: [3.4, 3.0, 11], look: [1.3, 0.95, 0], fov: 35, ease: Easing.inOut(Easing.sin)},
   ];
   const rope = (p: V3, q: V3) => {
     const v = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], d = Math.hypot(...v);
@@ -154,7 +159,7 @@ const Drag: React.FC = () => {
   };
   const collar = (c: V3) => <mesh position={c} rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[0.86, 0.05, 12, 64]} /><meshStandardMaterial color="#efe6d4" roughness={0.8} /></mesh>;
   return <Stage keys={keys} bg={{inner: '#e9edef', outer: '#98a8b3'}} floor={-6} sun={[-4, 10, 6]}>
-    <Print text="mined" size={0.42} position={[me[0], 3.85, 0]} color={MINED} />
+    {!close && <Print text="mined" size={0.42} position={[me[0], 3.85, 0]} color={MINED} />}
     <Print text="lab" size={0.42} position={[lab[0] + 1.45, lab[1], 0]} color={LAB} />
     <Box size={[9, 8, 3.2]} position={[-2.35, -1.96, 0]} r={0.12} color="#d9cdbb" rough={0.8} bump={1.2} />
     <Box size={[1.1, 0.16, 0.5]} position={[2.6, 2.1, 0]} r={0.05} color={INK} />
@@ -193,10 +198,10 @@ const Wheel: React.FC = () => {
 
 export const SHOTS: Shot[] = [
   {from: T.real, el: Inside}, {from: T.ten, el: Tower}, {from: T.fine, el: Perfect}, {from: T.nobody, el: Mine}, {from: T.machine, el: Machine},
-  {from: T.drag, el: Drag}, {from: T.reactor, el: Reactor}, {from: T.heap, el: Flood}, {from: T.wheel, el: Wheel},
+  {from: T.drag, el: DragClose}, {from: T.pull, el: Drag}, {from: T.reactor, el: Reactor}, {from: T.heap, el: Flood}, {from: T.wheel, el: Wheel},
 ];
 /** Effects under the voice. The crash has the loudest one, in the gap the script leaves for it. */
 export const FX = [
   {t: T.ten - 0.45, file: 'sfx/ding.mp3', vol: 0.2}, {t: T.low - 0.05, file: 'sfx/thud.mp3', vol: 0.6}, {t: T.machine + 0.3, file: 'sfx/pop.mp3', vol: 0.3}, {t: T.wheel + 0.9, file: 'sfx/ding.mp3', vol: 0.16},
-  ...[T.ten, T.low - 0.8, T.nobody, T.drag, T.reactor, T.heap, T.wheel].map((t) => ({t: t - 0.08, file: 'sfx/whoosh.mp3', vol: 0.2})),
+  ...[T.ten, T.low - 0.8, T.nobody, T.drag, T.pull, T.reactor, T.heap, T.wheel].map((t) => ({t: t - 0.08, file: 'sfx/whoosh.mp3', vol: 0.2})),
 ];
