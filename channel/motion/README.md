@@ -29,6 +29,8 @@ words (a typo fails the build). Video 1 (T002) keeps its captions in `src/cues.j
 ```bash
 # before the voice exists: stand-in timings, to build and preview scenes silently
 python3 scripts/cues.py estimate ../videos/<folder>/narration.txt src/T003/cues.json
+# record the voice without MPT (Edge TTS, one request per paragraph): voice.mp3 + captions.srt
+python3 ../tools/record_voice.py ../videos/<folder>
 # after the voice render (the runner does this before every render)
 python3 scripts/cues.py from-srt ../videos/<folder>/captions.srt src/T003/cues.json
 npx remotion render src/index.ts T003Full out/t003.mp4 --props='{"theme":"sunny"}'

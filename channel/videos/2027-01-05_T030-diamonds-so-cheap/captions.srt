@@ -1,0 +1,543 @@
+1
+00:00:00,100 --> 00:00:01,138
+This is a real diamond
+
+2
+00:00:01,550 --> 00:00:02,425
+Ten years ago
+
+3
+00:00:02,912 --> 00:00:05,400
+one like it cost more than 5,000 dollars
+
+4
+00:00:05,800 --> 00:00:06,412
+Now watch
+
+5
+00:00:06,825 --> 00:00:07,150
+Today
+
+6
+00:00:07,525 --> 00:00:08,875
+it's about 420
+
+7
+00:00:09,262 --> 00:00:10,238
+Nothing is wrong with it
+
+8
+00:00:10,638 --> 00:00:12,188
+Nobody found a giant new mine
+
+9
+00:00:12,575 --> 00:00:13,612
+A machine did this
+
+10
+00:00:14,182 --> 00:00:15,695
+And that machine didn't stop there
+
+11
+00:00:16,082 --> 00:00:19,532
+It helped pull down the price of diamonds it never even touched
+
+12
+00:00:19,945 --> 00:00:20,758
+In this video
+
+13
+00:00:20,995 --> 00:00:22,070
+we'll see how it works
+
+14
+00:00:22,295 --> 00:00:24,658
+why it kept running while prices crashed
+
+15
+00:00:24,932 --> 00:00:26,695
+and which city ended up caught in the middle
+
+16
+00:00:27,315 --> 00:00:27,627
+First
+
+17
+00:00:27,640 --> 00:00:28,465
+a quick test
+
+18
+00:00:28,865 --> 00:00:30,090
+One of these came out of the Earth
+
+19
+00:00:30,490 --> 00:00:31,815
+The other came out of the machine
+
+20
+00:00:32,215 --> 00:00:32,915
+So which is which
+
+21
+00:00:33,365 --> 00:00:34,315
+A or B
+
+22
+00:00:34,885 --> 00:00:35,535
+You can't tell
+
+23
+00:00:35,935 --> 00:00:36,560
+And by eye
+
+24
+00:00:36,798 --> 00:00:37,985
+a jeweller can't either
+
+25
+00:00:38,385 --> 00:00:39,435
+Both are pure carbon
+
+26
+00:00:39,822 --> 00:00:40,548
+In both
+
+27
+00:00:40,760 --> 00:00:43,922
+the atoms are locked into the same cube-shaped pattern
+
+28
+00:00:44,492 --> 00:00:45,492
+A lab scanner can
+
+29
+00:00:45,905 --> 00:00:47,817
+The two kinds grow differently
+
+30
+00:00:48,242 --> 00:00:50,117
+and that leaves tiny flaws
+
+31
+00:00:50,367 --> 00:00:52,242
+down at the level of single atoms
+
+32
+00:00:52,825 --> 00:00:53,937
+That's the whole difference
+
+33
+00:00:54,350 --> 00:00:55,962
+A few misplaced atoms
+
+34
+00:00:56,200 --> 00:00:58,225
+and more than 3,000 dollars
+
+35
+00:00:58,637 --> 00:00:59,525
+B was the cheap one
+
+36
+00:01:00,095 --> 00:01:03,420
+Some mined diamonds took billions of years to reach us
+
+37
+00:01:03,832 --> 00:01:04,470
+and rare
+
+38
+00:01:04,757 --> 00:01:06,407
+violent eruptions carried them up
+
+39
+00:01:06,820 --> 00:01:08,270
+The machine needs weeks
+
+40
+00:01:08,840 --> 00:01:10,302
+It starts with a steel chamber
+
+41
+00:01:10,715 --> 00:01:13,177
+heated to around a thousand degrees Celsius
+
+42
+00:01:13,565 --> 00:01:15,940
+On the floor sit thin slices of diamond
+
+43
+00:01:16,127 --> 00:01:17,140
+called seeds
+
+44
+00:01:17,540 --> 00:01:18,515
+In goes hydrogen
+
+45
+00:01:18,777 --> 00:01:19,740
+with a little methane
+
+46
+00:01:19,990 --> 00:01:22,752
+the same gas that burns on many kitchen stoves
+
+47
+00:01:23,322 --> 00:01:24,897
+Then microwaves hit the gas
+
+48
+00:01:25,135 --> 00:01:27,722
+and it lights up as a glowing purple ball
+
+49
+00:01:28,122 --> 00:01:29,435
+The methane breaks apart
+
+50
+00:01:29,897 --> 00:01:31,922
+and its carbon drifts down like snow
+
+51
+00:01:32,085 --> 00:01:33,022
+onto the seeds
+
+52
+00:01:33,435 --> 00:01:34,810
+It lands atom by atom
+
+53
+00:01:35,210 --> 00:01:36,485
+copying the pattern below
+
+54
+00:01:37,055 --> 00:01:42,555
+One crystal studied by gem scientists grew to 17 carats in about six weeks
+
+55
+00:01:43,125 --> 00:01:43,712
+Quick break
+
+56
+00:01:44,112 --> 00:01:44,575
+I'm Tik
+
+57
+00:01:44,850 --> 00:01:48,037
+and I follow the money behind everyday things
+
+58
+00:01:48,437 --> 00:01:50,262
+If you like knowing what's behind the price tag
+
+59
+00:01:50,512 --> 00:01:51,250
+subscribe
+
+60
+00:01:51,550 --> 00:01:53,037
+and have a look at our other videos
+
+61
+00:01:53,412 --> 00:01:53,575
+Now
+
+62
+00:01:53,600 --> 00:01:54,587
+back to the crash
+
+63
+00:01:55,157 --> 00:01:56,345
+To understand the crash
+
+64
+00:01:56,582 --> 00:01:58,445
+you have to know what was holding the price up
+
+65
+00:01:58,882 --> 00:02:00,145
+For most of the last century
+
+66
+00:02:00,407 --> 00:02:04,270
+one company controlled about 90 percent of the world's diamonds
+
+67
+00:02:04,670 --> 00:02:07,032
+And when one seller has nearly all of something
+
+68
+00:02:07,445 --> 00:02:10,670
+it gets to decide how much of it the shops ever see
+
+69
+00:02:11,252 --> 00:02:13,240
+The company also needed people to want them
+
+70
+00:02:13,627 --> 00:02:17,965
+In 1940, only one American bride in ten had a diamond ring
+
+71
+00:02:18,377 --> 00:02:19,340
+Then came a slogan
+
+72
+00:02:19,615 --> 00:02:20,627
+just four words long
+
+73
+00:02:21,027 --> 00:02:22,490
+A diamond is forever
+
+74
+00:02:22,890 --> 00:02:25,352
+By 1980, it was eight in ten
+
+75
+00:02:25,922 --> 00:02:27,685
+So the price stood on two legs
+
+76
+00:02:28,085 --> 00:02:29,085
+Everyone wanted one
+
+77
+00:02:29,510 --> 00:02:30,822
+and there were never quite enough
+
+78
+00:02:31,247 --> 00:02:31,347
+Then
+
+79
+00:02:31,347 --> 00:02:32,672
+about ten years ago
+
+80
+00:02:32,872 --> 00:02:34,910
+colourless lab diamonds got good enough
+
+81
+00:02:35,172 --> 00:02:35,885
+and cheap enough
+
+82
+00:02:35,885 --> 00:02:36,447
+to sell
+
+83
+00:02:36,847 --> 00:02:38,097
+And one of those legs was gone
+
+84
+00:02:38,667 --> 00:02:40,280
+So everybody bought reactors
+
+85
+00:02:40,555 --> 00:02:42,092
+mostly in China and India
+
+86
+00:02:42,492 --> 00:02:43,455
+Ten years ago
+
+87
+00:02:43,867 --> 00:02:48,092
+the world made less than 1 million carats of lab diamonds for jewellery
+
+88
+00:02:48,492 --> 00:02:51,367
+By 2025, it was about 25 million
+
+89
+00:02:51,937 --> 00:02:53,775
+You can't open a new diamond mine in a year
+
+90
+00:02:54,187 --> 00:02:56,187
+You can fill a factory with reactors
+
+91
+00:02:56,587 --> 00:02:57,650
+And once you've paid for them
+
+92
+00:02:58,075 --> 00:02:58,925
+you keep them running
+
+93
+00:02:59,425 --> 00:03:00,650
+even as the price falls
+
+94
+00:03:01,062 --> 00:03:02,275
+So the price kept falling
+
+95
+00:03:02,832 --> 00:03:03,882
+At the factory end
+
+96
+00:03:04,120 --> 00:03:07,545
+prices are down about 90 percent since 2019
+
+97
+00:03:07,932 --> 00:03:10,207
+Early in 2026, a big
+
+98
+00:03:10,595 --> 00:03:16,295
+nearly flawless 3 carat stone was selling to the trade for 126 dollars a carat
+
+99
+00:03:16,865 --> 00:03:18,390
+But the mined ones are still rare
+
+100
+00:03:18,815 --> 00:03:20,277
+So why did they get cheaper as well
+
+101
+00:03:20,847 --> 00:03:22,385
+Because buyers had a choice
+
+102
+00:03:22,760 --> 00:03:28,122
+In 2025, six in ten engagement rings sold in America had a lab-grown stone
+
+103
+00:03:28,692 --> 00:03:29,942
+It wasn't only the labs
+
+104
+00:03:30,355 --> 00:03:31,930
+Shoppers in China bought less
+
+105
+00:03:32,180 --> 00:03:33,217
+and stocks piled up
+
+106
+00:03:33,617 --> 00:03:34,417
+But look at the result
+
+107
+00:03:34,817 --> 00:03:38,605
+The biggest name in mined diamonds tracks its prices with an index
+
+108
+00:03:39,017 --> 00:03:41,767
+In 2006, it stood at 100
+
+109
+00:03:42,167 --> 00:03:44,542
+In 2026, it was 69.
+
+110
+00:03:45,112 --> 00:03:47,437
+It even tried selling lab diamonds itself
+
+111
+00:03:47,837 --> 00:03:51,525
+It started in 2018, and gave up in 2025.
+
+112
+00:03:52,095 --> 00:03:54,120
+Now follow either stone backwards
+
+113
+00:03:54,357 --> 00:03:55,982
+and you end up in the same place
+
+114
+00:03:56,395 --> 00:03:56,832
+Surat
+
+115
+00:03:57,095 --> 00:03:58,470
+on the west coast of India
+
+116
+00:03:58,857 --> 00:04:01,595
+Of every fifteen natural diamonds mined on Earth
+
+117
+00:04:02,007 --> 00:04:04,670
+about fourteen are cut and polished here
+
+118
+00:04:05,240 --> 00:04:06,540
+And in the last financial year
+
+119
+00:04:06,765 --> 00:04:07,815
+trade reports say
+
+120
+00:04:08,227 --> 00:04:09,127
+something flipped
+
+121
+00:04:09,527 --> 00:04:13,465
+India exported more carats of lab diamonds than mined ones
+
+122
+00:04:13,865 --> 00:04:15,227
+But count the money instead
+
+123
+00:04:15,640 --> 00:04:18,602
+The mined stones earned about 12 billion dollars
+
+124
+00:04:19,015 --> 00:04:20,527
+The lab ones earned 1
+
+125
+00:04:20,927 --> 00:04:22,202
+More than half the carats
+
+126
+00:04:22,602 --> 00:04:23,865
+About a twelfth of the money
+
+127
+00:04:24,435 --> 00:04:25,635
+The diamond didn't change
+
+128
+00:04:26,022 --> 00:04:28,122
+What changed is how many of them there can be
+
+129
+00:04:28,522 --> 00:04:29,785
+Next time you look at a price tag
+
+130
+00:04:30,285 --> 00:04:31,622
+ask what it's really measuring
+
+131
+00:04:32,035 --> 00:04:32,972
+The thing itself
+
+132
+00:04:33,385 --> 00:04:35,010
+or how hard it is to get another one
+
+133
+00:04:35,580 --> 00:04:37,455
+And if you think diamonds fell fast
+
+134
+00:04:37,880 --> 00:04:40,342
+the bulb above your head has the same story
+
+135
+00:04:40,730 --> 00:04:41,355
+I'm Tik
+
+136
+00:04:41,780 --> 00:04:42,730
+That one's up next

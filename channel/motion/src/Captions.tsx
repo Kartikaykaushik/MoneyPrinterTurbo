@@ -21,7 +21,7 @@ const toWords = (cues: Cue[]): Word[][] =>
 
 const HIGHLIGHT = /^(₹?\d[\d.,]*|rupees?|percent|ticket|popcorn|snack|business|model|viral|bill|movie)$/i;
 
-export const Captions: React.FC<{cues: Cue[]; group?: number; highlight?: RegExp}> = ({cues, group = 3, highlight = HIGHLIGHT}) => {
+export const Captions: React.FC<{cues: Cue[]; group?: number; highlight?: RegExp; size?: number; bg?: string; hotColor?: string}> = ({cues, group = 3, highlight = HIGHLIGHT, size = 64, bg = C.capBg, hotColor = C.snack}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const lines = toWords(cues);
@@ -33,7 +33,7 @@ export const Captions: React.FC<{cues: Cue[]; group?: number; highlight?: RegExp
   const chunk = words.slice(g0, Math.min(g0 + group, cur + 1));
   return (
     <div style={{position: 'absolute', left: 0, right: 0, bottom: 54, display: 'flex', justifyContent: 'center'}}>
-      <div style={{display: 'flex', gap: 22, background: C.capBg, padding: '14px 34px', borderRadius: 22}}>
+      <div style={{display: 'flex', gap: size * 0.34, background: bg, padding: `${size * 0.22}px ${size * 0.53}px`, borderRadius: size * 0.34}}>
       {chunk.map((w, i) => {
         const idx = g0 + i;
         const shown = idx <= cur;
@@ -41,8 +41,8 @@ export const Captions: React.FC<{cues: Cue[]; group?: number; highlight?: RegExp
         const hot = highlight.test(w.w.replace(/[^\w₹.]/g, ''));
         return (
           <span key={idx} style={{
-            fontFamily: 'Inter', fontWeight: 800, fontSize: 64, letterSpacing: -1,
-            color: hot ? C.snack : C.capFg, opacity: shown ? 1 : 0.0,
+            fontFamily: 'Inter', fontWeight: 800, fontSize: size, letterSpacing: -1,
+            color: hot ? hotColor : C.capFg, opacity: shown ? 1 : 0.0,
             transform: `translateY(${(1 - pop) * 14}px) scale(${0.9 + 0.1 * pop})`,
             textShadow: '0 3px 10px rgba(0,0,0,.35)',
           }}>{w.w}</span>

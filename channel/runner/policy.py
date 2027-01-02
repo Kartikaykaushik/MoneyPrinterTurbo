@@ -129,8 +129,15 @@ def check(cfg: Config, v: Video, videos_root: Path) -> list[Check]:
               for o in others), default=(0.0, "-"))
     add("distinct_hook", hk[0] <= 0.35, f"hook is its own ({hk[0]:.0%} overlap at most)",
         f"hook reuses {hk[0]:.0%} of {hk[1]}'s hook wording; write a new opening", "inauthentic")
-    add("hook_length", hook_words <= 45, f"hook {hook_words} words (≤ 15 s)",
-        f"hook is {hook_words} words, longer than ~15 s", "house", "warn")
+    add("hook_length", hook_words <= 40, f"hook {hook_words} words (≤ 15 s)",
+        f"hook is {hook_words} words, longer than ~15 s (≤ 40)", "house")
+    first = re.split(r"(?<=[.!?])\s", hook.strip())[0]
+    add("hook_first_line", 0 < len(first.split()) <= 12, f"first sentence {len(first.split())} words",
+        f"first sentence is {len(first.split())} words; open with 12 or fewer", "house")
+    weak = [w for w in P.get("weak_openers", []) if re.match(rf"{re.escape(w)}\b", hook.strip().lower())]
+    add("hook_opener", not weak, "opens on the subject itself", f"weak opener: '{weak[0] if weak else ''}'", "house")
+    stale = sorted(set(re.findall(r"\b(?:last|this) (?:year|month|week)\b", vo.lower())))
+    add("dated_wording", not stale, "no wording that goes out of date", f"say the year instead of: {', '.join(stale)}", "house", "warn")
 
     tw = set(tu.words(title))
     tsim = max(((tu.jaccard(tw, set(tu.words(str(o["meta"].get("title", ""))))), o["name"]) for o in others),
@@ -157,11 +164,11 @@ def check(cfg: Config, v: Video, videos_root: Path) -> list[Check]:
         f"format {fmt or '?'} varies from the last two videos", f"third {fmt} video in a row; vary Made/Moved/Priced",
         "inauthentic", "warn")
 
-    mine_th = [h for h in (_dhash(v.f(n)) for n in ("thumb_a.png", "thumb_b.png") if v.f(n).exists()) if h is not None]
+    mine_th = [h for h in (_dhash(v.f(n)) for n in ("thumb_a.png", "thumb_b.png", "thumb_c.png") if v.f(n).exists()) if h is not None]
     if not mine_th:
         out.append(Check("distinct_thumbnail", "warn", "thumbnail similarity not checked (no thumbs or no Pillow)", "inauthentic"))
     else:
-        theirs = [(h, o["name"]) for o in others for n in ("thumb_a.png", "thumb_b.png") if (o["dir"] / n).exists()
+        theirs = [(h, o["name"]) for o in others for n in ("thumb_a.png", "thumb_b.png", "thumb_c.png") if (o["dir"] / n).exists()
                   for h in [_dhash(o["dir"] / n)] if h is not None]
         dist = min(((bin(a ^ b).count("1"), name) for a in mine_th for b, name in theirs), default=(64, "-"))
         out.append(Check("distinct_thumbnail", "fail" if dist[0] <= 6 else "warn" if dist[0] <= 12 else "pass",
@@ -172,10 +179,10 @@ def check(cfg: Config, v: Video, videos_root: Path) -> list[Check]:
     total = sum(len(tu.words(t)) for _, t in secs_vo) or 1
     intro_at = next((i for i, (h, _) in enumerate(secs_vo[:3]) if re.search(r"\bintro", h, re.I)), None)
     intro_words = len(tu.words(secs_vo[intro_at][1])) if intro_at is not None else 0
-    add("intro", intro_at is not None and 0 < intro_words <= 80,
+    add("intro", intro_at is not None and 0 < intro_words <= 50,
         f"intro section after the hook ({intro_words} words)",
-        "needs a short '## Intro' section (≤ 80 words) in the first sections saying what the video explains"
-        if intro_at is None or not intro_words else f"intro is {intro_words} words; keep it short (≤ 80)", "house")
+        "needs a short '## Intro' section (≤ 50 words) in the first sections saying what the video explains"
+        if intro_at is None or not intro_words else f"intro is {intro_words} words; keep it short (≤ 50)", "house")
     starts, pos = [], 0
     for h, t in secs_vo:
         starts.append(pos / total)
@@ -196,12 +203,16 @@ def check(cfg: Config, v: Video, videos_root: Path) -> list[Check]:
     approved = v.f("script.approved").exists()
     add("editorial_input", approved, "script approved by a person", "script.approved missing: a person must approve the script", "inauthentic")
 
+    limit = P.get("max_seconds", 300)
+    est = tu.script_seconds(script_md, P.get("voice_wpm", 172), P.get("end_screen_seconds", 6))
+    add("script_length", est <= limit, f"script runs about {est / 60:.1f} min", f"script runs about {est / 60:.1f} min; cut it to under "
+        f"{limit / 60:g} min", "house")
     dur = _duration(v, meta.get("video_file") or "final.mp4")
     if dur is None:
         out.append(Check("length", "warn", "duration unknown (no video or captions)", "house"))
     else:
-        add("length", 360 <= dur <= 840, f"{dur / 60:.1f} min", f"{dur / 60:.1f} min, outside the 6–14 min long-form range",
-            "house", "warn")
+        add("length", dur <= limit, f"{dur / 60:.1f} min", f"{dur / 60:.1f} min; videos stay under {limit / 60:g} min", "house")
+        add("length_min", dur >= 180, "long enough for a full story", f"only {dur / 60:.1f} min", "house", "warn")
 
     advice = _hits(vo, P.get("advice_terms", []))
     add("ai_persona_sensitive", not advice, "no medical / legal / investment advice phrasing",
@@ -309,7 +320,12 @@ def check(cfg: Config, v: Video, videos_root: Path) -> list[Check]:
             f"publish time {pa} has passed; the upload stage will move it to the next free slot", "house", "warn")
 
     # ---- packaging files ----
-    for n in ("thumb_a.png", "thumb_b.png"):
+    ideas = meta.get("thumbnail_ideas", [])
+    long_text = [str(t.get("text")) for t in ideas if len(str(t.get("text", "")).split()) > 4]
+    add("thumbnail_ideas", len({str(t.get("idea", "")).strip().lower() for t in ideas}) >= 3 and not long_text,
+        "three different thumbnail ideas, ≤ 4 words each", f"too many words on a thumbnail: {long_text}" if long_text else
+        "metadata.thumbnail_ideas needs 3 different ideas [{file, idea, text}]", "house", "warn")
+    for n in ("thumb_a.png", "thumb_b.png", "thumb_c.png"):
         f = v.f(n)
         size = _image_size(f) if f.exists() else None
         ok = bool(size) and size[0] >= 1280 and abs(size[0] / size[1] - 16 / 9) < 0.02 and f.stat().st_size <= 2_000_000

@@ -75,7 +75,9 @@ approval.
 appears in a tagged paragraph (`numbers_tagged`); derived figures say "our calculation" (⚠️); the description
 links at least one research source. `house`: title 1–60 characters, description ≤ 5,000, ≥ 3 chapters from
 0:00 each ≥ 10 s and matching `metadata.chapters`, made-for-kids set, privacy `private`, publish time in the
-future, two 16:9 thumbnails ≥ 1280 wide and ≤ 2 MB, captions present, the video file present, 6–14 min (⚠️).
+future, three 16:9 thumbnails ≥ 1280 wide and ≤ 2 MB, captions present, the video file present, under 5 min with the end screen (❌), hook
+≤ 40 words with a first sentence ≤ 12 and no stock opener (❌), no "last year" wording (⚠️), three different
+thumbnail ideas of ≤ 4 words (⚠️). The reasons are in `channel/config/virality.md` (kk, 2027-01-01).
 
 ## Channel structure rule (kk, 2026-12-09)
 

@@ -1,0 +1,59 @@
+{
+  "video_file": "final.mp4",
+  "title": "Why Diamonds Are Suddenly So Cheap",
+  "title_alternatives": [
+    "This Machine Broke the Price of Diamonds",
+    "Can You Tell Which Diamond Is $423?"
+  ],
+  "description": "A real 1-carat diamond that cost about $5,450 ten years ago sells for about $423 today. Nothing is wrong with it, and nobody found a giant new mine. A machine did this. We go inside the machine that grows diamonds in weeks, see why it kept running while prices crashed, why mined diamonds fell too, and why it all meets in one Indian city, Surat.\n\nChapters\n0:00 A diamond loses 92% of its price\n\nKey sources\n• StoneAlgo price index (24 Dec 2026): https://www.stonealgo.com/lab-grown-diamond-prices/\n• Paul Zimnisky price data, via Draco Diamond: https://www.dracodiamond.com/blogs/news/diamond-price-chart\n• GIA: man-made diamonds Q&A: https://www.gia.edu/gia-news-research/manmade-diamonds-questions-answers\n• GIA: laboratory-grown diamonds: https://4cs.gia.edu/en-us/laboratory-grown-diamond/\n• GIA lab-grown update, summer 2024: https://www.gia.edu/gia-news-research/summer-2024-gia-update-on-laboratory-grown-diamonds\n• Brilliant Earth: how lab diamonds are made: https://www.brilliantearth.com/news/how-lab-created-diamonds-are-made/\n• The Diamond Collective: how diamonds are formed: https://thediamondcollective.world/science-of-diamonds/how-are-diamonds-formed/\n• Al Jazeera: how the diamond ring was sold to the world (Sep 2025): https://www.aljazeera.com/features/2025/9/14/how-the-diamond-engagement-ring-was-invented-and-sold-around-the-world\n• Business Standard, citing the IMF (Jul 2026): https://www.business-standard.com/industry/news/lab-grown-diamonds-putting-natural-diamond-miners-under-pressure-126071500599_1.html\n• JCK: lab-grown wholesale prices (Aug 2026): https://www.jckonline.com/editorial-article/lab-grown-wholesale-freefall/\n• Axios, citing The Knot (Dec 2026): https://axios.com/2026/12/24/diamond-engagement-ring-size-lab-grown-trends\n• Rapaport: rough price index (2026): https://rapaport.com/news/de-beers-trims-losses-amid-price-stabilization-cost-cuts/\n• Rapaport: lab-grown brand closed (May 2025): https://rapaport.com/news/de-beers-to-close-lightbox-lab-grown-diamond-brand/\n• Al Jazeera: Surat (Aug 2025): https://www.aljazeera.com/features/2025/8/13/will-trumps-india-tariffs-shut-down-worlds-biggest-cut-diamond-supplier\n• AIDI: India's export volumes, FY 2025-26: https://aidi.org/india-lab-grown-diamonds-surpass-natural-exports-fy25-26/\n• DeshGujarat, citing GJEPC: export values, FY 2025-26: https://deshgujarat.com/?p=279130\nThe 92% fall and the shares of carats and money are our own arithmetic. Prices from 2016 and 2026 come from two different price series. This video explains prices; it isn't advice on what to buy.\n\nCredits\nAll animation and the mascot Tik are our own. Sound effects are CC0. Narration uses a synthetic voice.\n\n#diamonds #labgrowndiamonds #howitworks",
+  "tags": [
+    "why are diamonds so cheap",
+    "lab grown diamonds",
+    "lab grown vs natural diamond",
+    "diamond prices falling",
+    "how lab diamonds are made",
+    "cvd diamond",
+    "diamond price crash",
+    "surat diamond industry",
+    "diamond engagement ring",
+    "how diamonds are formed"
+  ],
+  "category": "Education",
+  "default_language": "en",
+  "captions": {
+    "file": "captions.srt",
+    "language": "en",
+    "name": "English"
+  },
+  "thumbnails": [
+    "thumb_a.png",
+    "thumb_b.png",
+    "thumb_c.png"
+  ],
+  "thumbnail_pick": "thumb_a.png",
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "synthetic_media_note": "Synthetic narration voice that imitates no real person; stylised 3D animation that shows no real person, place or event, so YouTube's altered-content disclosure is not required.",
+  "privacy_status": "private",
+  "publish_at_ist": "2027-01-05T19:30:00+05:30",
+  "chapters": [],
+  "_note": "Chapter times are filled in from the voice's captions.",
+  "thumbnail_ideas": [
+    {
+      "file": "thumb_a.png",
+      "idea": "paradox: a diamond with a clearance sticker",
+      "text": "−92%"
+    },
+    {
+      "file": "thumb_b.png",
+      "idea": "comparison: same stone, two prices",
+      "text": "BOTH REAL"
+    },
+    {
+      "file": "thumb_c.png",
+      "idea": "culprit: the machine",
+      "text": "IT MAKES DIAMONDS"
+    }
+  ],
+  "end_screen_video": "K82ISFdT3dA"
+}

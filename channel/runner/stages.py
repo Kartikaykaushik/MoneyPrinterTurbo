@@ -143,7 +143,7 @@ def approval_marker_ok(v: Video, marker: str, files: list[str]) -> bool:
 
 
 SCRIPT_APPROVAL_FILES = ["script.md"]
-PACKAGE_APPROVAL_FILES = ["metadata.json", "thumb_a.png", "thumb_b.png"]
+PACKAGE_APPROVAL_FILES = ["metadata.json", "thumb_a.png", "thumb_b.png", "thumb_c.png"]
 
 
 def approve(v: Video, what: str, who: str) -> None:
@@ -157,6 +157,11 @@ def approve(v: Video, what: str, who: str) -> None:
 
 
 def script_approval(ctx: Ctx, v: Video) -> str:
+    P = ctx.cfg.get("policy", {})
+    limit = P.get("max_seconds", 300)
+    secs = tu.script_seconds(v.f("script.md").read_text(), P.get("voice_wpm", 172), P.get("end_screen_seconds", 6)) if v.has("script.md") else 0
+    if secs > limit:  # caught here, before a voice or a render is spent on it
+        raise Waiting(f"script.md runs about {secs / 60:.1f} min; cut it to under {limit / 60:g} min (channel/config/virality.md)")
     if approval_marker_ok(v, "script.approved", SCRIPT_APPROVAL_FILES):
         return "skip"
     stale = " (script changed since it was approved)" if v.f("script.approved").exists() else ""
@@ -212,15 +217,15 @@ def _license_note(ctx: Ctx, v: Video) -> None:
 # ------------------------------------------------------------------ stage 7
 
 def thumbnails(ctx: Ctx, v: Video) -> str:
-    if v.has("thumb_a.png", "thumb_b.png"):
+    if v.has("thumb_a.png", "thumb_b.png", "thumb_c.png"):
         return "skip"
     if not (_motion_has(ctx, f"{v.id}ThumbA") and _motion_has(ctx, f"{v.id}ThumbB")):
-        raise Waiting(f"thumbnails: add {v.id}ThumbA/{v.id}ThumbB stills in {ctx.cfg['motion_dir']} "
-                      "(or drop thumb_a.png/thumb_b.png in the folder)")
+        raise Waiting(f"thumbnails: add {v.id}ThumbA/B/C stills in {ctx.cfg['motion_dir']} "
+                      "(or drop thumb_a/b/c.png in the folder)")
     if ctx.dry:
-        return "would render two thumbnails"
+        return "would render three thumbnails"
     _commands(ctx, v, "thumbnails")
-    return "thumb_a.png + thumb_b.png"
+    return "thumb_a.png + thumb_b.png + thumb_c.png"
 
 
 def metadata(ctx: Ctx, v: Video) -> str:
@@ -269,7 +274,7 @@ def metadata(ctx: Ctx, v: Video) -> str:
         "category": "Education",
         "default_language": "en",
         "captions": {"file": "captions.srt", "language": "en", "name": "English"},
-        "thumbnails": ["thumb_a.png", "thumb_b.png"],
+        "thumbnails": ["thumb_a.png", "thumb_b.png", "thumb_c.png"],
         "thumbnail_pick": "thumb_a.png",
         "made_for_kids": False,
         "contains_synthetic_media": disc["default_contains_synthetic_media"],
@@ -288,7 +293,7 @@ def package_approval(ctx: Ctx, v: Video) -> str:
     if approval_marker_ok(v, "metadata.approved", PACKAGE_APPROVAL_FILES):
         return "skip"
     stale = " (changed since approval)" if v.f("metadata.approved").exists() else ""
-    raise Waiting(f"approve title + thumbnail{stale}: check metadata.json and thumb_a/b.png, then "
+    raise Waiting(f"approve title + thumbnail{stale}: check metadata.json and thumb_a/b/c.png, then "
                   f"`python channel/run.py approve metadata {v.id}`")
 
 
@@ -351,9 +356,12 @@ def upload(ctx: Ctx, v: Video) -> str:
     stage = v.f("upload")
     stage.mkdir(exist_ok=True)
     meta = v.f("metadata.json")
-    video_file = json.loads(meta.read_text()).get("video_file") or "final.mp4"
+    info = json.loads(meta.read_text())
+    video_file = info.get("video_file") or "final.mp4"
+    pick = info.get("thumbnail_pick") or "thumb_a.png"  # YAA takes two: the pick goes first, then a spare
+    spare = next(n for n in ("thumb_b.png", "thumb_a.png") if n != pick)
     for src, dst in ((video_file, "final.mp4"), ("voice.mp3", "voice.mp3"), ("script.md", "script.md"),
-                     ("captions.srt", "captions.srt"), ("thumb_a.png", "thumb_a.png"), ("thumb_b.png", "thumb_b.png"),
+                     ("captions.srt", "captions.srt"), (pick, "thumb_a.png"), (spare, "thumb_b.png"),
                      ("assets_licenses.md", "assets_licenses.md")):
         if v.has(src):
             _link_or_copy(v.f(src), stage / dst)
@@ -372,11 +380,10 @@ def upload(ctx: Ctx, v: Video) -> str:
         v.save_state(state)
     if not ctx.cfg["yaa"]["approve_after_import"]:
         raise Waiting(f"imported as {pid}: approve & schedule it in YAA Review Studio")
-    pick = json.loads(meta.read_text()).get("thumbnail_pick", "thumb_a.png")
     try:
         res = yaa.approve(pid, {"factChecked": True, "rightsConfirmed": True, "privacyStatus": "private",
                                 "publishTime": pa.isoformat(),
-                                "selectedThumbnailVariant": 1 if pick == "thumb_b.png" else 0})
+                                "selectedThumbnailVariant": 0})
     except QuotaExceeded:
         raise Waiting("YouTube quota spent for today; rerun after 13:30 IST (quota resets midnight Pacific)")
     except Permanent as exc:

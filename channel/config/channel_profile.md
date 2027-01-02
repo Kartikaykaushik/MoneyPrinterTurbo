@@ -7,7 +7,7 @@ every later stage reads the new value.
 |---|---|
 | Niche | **Everyday things, explained**: how ordinary products and systems are made, moved and priced (engineering + economics). |
 | Language & audience | English. Global audience (US/UK/CA/AU + India). Indian examples where they are genuinely the best case. |
-| Format | Long-form 8–12 min. 2–3 Shorts cut from each long video. |
+| Format | Under 5 min, end screen included (kk, 2027-01-01; standard in `virality.md`). 2–3 Shorts cut from each long video. |
 | Cadence | Weeks 1–8: 2 long-form + 4 Shorts per week. After that: 3 long-form + 5 Shorts, if quality holds. |
 | Voice | Edge TTS `en-US-AndrewMultilingualNeural` (free) for pilots. Compare with a stock (never cloned) ElevenLabs voice before scaling; any paid voice needs kk's OK. |
 | Faceless / on-camera | Faceless. |

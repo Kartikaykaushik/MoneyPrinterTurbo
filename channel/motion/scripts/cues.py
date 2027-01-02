@@ -37,6 +37,11 @@ def from_srt(srt: str) -> list[dict]:
 
 
 def _split(text: str) -> list[str]:
+    # a full stop after a number ends the sentence too ("about 420. Nothing …"); both splitters below would miss it
+    return [piece for sentence in re.split(r"(?<=\d)[.]\s+(?=[A-Z])", text) for piece in _split_sentence(sentence)]
+
+
+def _split_sentence(text: str) -> list[str]:
     try:  # the exact splitter MPT uses for its subtitles
         sys.path.insert(0, str(REPO))
         from app.utils.utils import split_string_by_punctuations  # type: ignore

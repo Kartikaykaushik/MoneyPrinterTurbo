@@ -90,6 +90,11 @@ def narration(script_md: str) -> str:
     return "\n\n".join(vo_paragraphs(script_md)) + "\n"
 
 
+def script_seconds(script_md: str, wpm: float = 172, tail: float = 6) -> float:
+    """Expected length of the finished video: spoken words at the voice's measured pace, plus the end screen."""
+    return len(narration(script_md).split()) / wpm * 60 + tail
+
+
 def script_claim_ids(script_md: str) -> set[str]:
     ids: set[str] = set()
     for m in CLAIM_TAG.finditer(script_md):
